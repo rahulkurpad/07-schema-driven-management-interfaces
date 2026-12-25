@@ -1,0 +1,121 @@
+{
+ "format": {
+  "all_dependentRequired": true,
+  "all_empty_string": true,
+  "cases": [
+   {
+    "dropped_paths": [
+     "('network', 'address')"
+    ],
+    "instance_error": "format",
+    "instance_path": [
+     "network",
+     "address"
+    ],
+    "instance_value": "",
+    "step": 8,
+    "stored_error": "dependentRequired",
+    "stored_message": "'address' is a dependency of 'ports'",
+    "unit": "device_config#10"
+   },
+   {
+    "dropped_paths": [
+     "('birthDate',)"
+    ],
+    "instance_error": "format",
+    "instance_path": [
+     "birthDate"
+    ],
+    "instance_value": "",
+    "step": 6,
+    "stored_error": "dependentRequired",
+    "stored_message": "'birthDate' is a dependency of 'notifications'",
+    "unit": "user_profile#6"
+   },
+   {
+    "dropped_paths": [
+     "('birthDate',)"
+    ],
+    "instance_error": "format",
+    "instance_path": [
+     "birthDate"
+    ],
+    "instance_value": "",
+    "step": 7,
+    "stored_error": "dependentRequired",
+    "stored_message": "'birthDate' is a dependency of 'notifications'",
+    "unit": "user_profile#6"
+   },
+   {
+    "dropped_paths": [
+     "('style', 'added58')"
+    ],
+    "instance_error": "format",
+    "instance_path": [
+     "style",
+     "added58"
+    ],
+    "instance_value": "",
+    "step": 6,
+    "stored_error": "dependentRequired",
+    "stored_message": "'added58' is a dependency of 'color'",
+    "unit": "geo_layer#15"
+   }
+  ],
+  "count": 4
+ },
+ "required": {
+  "applicable_forms": 40,
+  "detected": 36,
+  "misses": [
+   {
+    "control_inspected_by_check": false,
+    "covered_required_controls": 5,
+    "dropped_control": "dimensions.height",
+    "step": 0,
+    "unit": "inventory_item#0"
+   },
+   {
+    "control_inspected_by_check": false,
+    "covered_required_controls": 4,
+    "dropped_control": "dimensions.width",
+    "step": 8,
+    "unit": "inventory_item#6"
+   },
+   {
+    "control_inspected_by_check": false,
+    "covered_required_controls": 5,
+    "dropped_control": "dimensions.height",
+    "step": 0,
+    "unit": "inventory_item#12"
+   },
+   {
+    "control_inspected_by_check": false,
+    "covered_required_controls": 5,
+    "dropped_control": "dimensions.height",
+    "step": 8,
+    "unit": "inventory_item#18"
+   }
+  ]
+ },
+ "rjsf": {
+  "accepted_but_changed": 1683,
+  "added_keys_by_cause": {
+   "const value added": 1514,
+   "fixed-length array padded with null": 1953,
+   "other": 349
+  },
+  "rejected": 2111,
+  "valid_instances": 32400
+ },
+ "rjsf_markup": {
+  "dangling": 499,
+  "dangling_by_suffix": {
+   "description": 165,
+   "error": 167,
+   "help": 167
+  },
+  "describedby_tokens": 501,
+  "forms": 12
+ }
+}

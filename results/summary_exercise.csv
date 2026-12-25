@@ -1,0 +1,5 @@
+study,opt_total,opt_omitted,opt_omitted_share,opt_omitted_deep,kw_types,kw_types_exercised,kw_type_share,kw_occ,kw_occ_exercised,kw_occ_share,most_often_unexercised
+chain,9545,25,0.0026191723415400735,6,13859,8904,0.6424705967241504,44280,35871,0.8100948509485095,additionalProperties=554;minItems=518;maxItems=500;minLength=499;minimum=489;maxLength=470
+openapi,29,0,0.0,0,10,9,0.9,43,42,0.9767441860465116,enum=1
+public,110287,81446,0.7384913906444096,76952,1335,579,0.4337078651685393,29841,24915,0.8349251030461445,patternProperties=60;additionalProperties=59;pattern=58;anyOf=57;required=51;minItems=47
+single,5228,1,0.00019127773527161438,0,7627,4903,0.6428477776320966,23255,18729,0.8053751881315846,additionalProperties=320;minimum=296;minLength=276;maxItems=272;minItems=267;maxLength=263

@@ -1,0 +1,15 @@
+test,study,a,b,metric,diff,lo,hi,clusters,models,models_same_sign
+text-vs-typed invalid stored,chain,text,typed,invalid_stored,0.42031250000000003,0.40805555555555556,0.43194531249999996,120,6,6
+typed-vs-constrained invalid stored,chain,typed,constrained,invalid_stored,0.2636458333333333,0.25288194444444445,0.27455034722222216,120,6,6
+constrained-vs-composed invalid stored,chain,constrained,composed,invalid_stored,0.14118055555555556,0.12604166666666666,0.15660243055555553,120,6,6
+composed-vs-full invalid stored,chain,composed,full,invalid_stored,0.0,0.0,0.0,120,6,0
+typed-vs-full valid exact,chain,typed,full,valid_exact,0.0,0.0,0.0,120,6,0
+composed-vs-full extra exact,chain,composed,full,extra_exact,-1.0,-1.0,-1.0,120,6,6
+frozen-vs-full valid exact,chain,frozen,full,valid_exact,-0.4052430555555555,-0.4473654513888889,-0.3627977430555556,120,6,6
+lag3-vs-full valid exact,chain,lag3,full,valid_exact,-0.12385416666666671,-0.1402447916666667,-0.1073263888888889,120,6,6
+frozen-vs-lag3 valid exact,chain,frozen,lag3,valid_exact,-0.2813888888888888,-0.3163585069444445,-0.24534722222222227,120,6,6
+frozen-vs-full invalid stored,chain,frozen,full,invalid_stored,0.04541666666666667,0.036423611111111115,0.05517361111111111,120,6,6
+lag3-vs-full invalid stored,chain,lag3,full,invalid_stored,0.017326388888888888,0.013888888888888888,0.021041666666666667,120,6,6
+typed-vs-full migrated-bad stored,chain,typed,full,migrated_bad_stored,0.4417744916820702,0.3902927631811645,0.4996446305410929,120,6,6
+rjsf-vs-full invalid stored,chain,rjsf,full,invalid_stored,-0.002361111111111111,-0.0037847222222222223,-0.0011458333333333333,120,6,6
+rjsf-vs-full valid exact,chain,rjsf,full,valid_exact,-0.11864583333333334,-0.15159809027777782,-0.08770746527777784,120,6,5

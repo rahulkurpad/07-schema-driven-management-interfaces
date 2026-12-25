@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+node_modules/
+results/timing.local.json
+baselines/browser/dist/
+baselines/browser/.browsers/
+paper/.ieeeaccess/
+paper/supplement.pdf
+!submission/source/paper_access.bbl

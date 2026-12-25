@@ -1,0 +1,66 @@
+% IEEE Access submission. Needs the IEEE Access LaTeX template (ieeeaccess.cls and its fonts) and pdflatex;
+% scripts/package_submission.py fetches the pinned template and builds submission/manuscript.pdf from this file.
+\documentclass{ieeeaccess}
+% ieeeaccess.cls redefines \year as a macro; PGF seeds its random generator from the primitive while TikZ loads.
+\let\accessyear\year
+\def\year{\pdfprimitive\year}
+\input{preamble.tex}
+\let\year\accessyear
+% PGF replaces the page /ColorSpace resource that spotcolor.sty set for the template's PANTONE blue; add it back to PGF's list.
+\makeatletter
+\xdef\pgf@sys@pgf@resource@list@colorspaces{\pgf@sys@pgf@resource@list@colorspaces\the\PANTONE}
+\makeatother
+
+% Pre-publication metadata. IEEE assigns the publication dates, the DOI, the volume and the year on acceptance, so none of
+% the template's sample values is used: no \history line (the class leaves it empty), an empty \doi (the class requires
+% the macro), and the class's fixed "Digital Object Identifier" label and its sample volume and year footer are not printed.
+\makeatletter
+\let\access@doifont\doifont
+\def\doifont{\access@doifont\futurelet\access@next\access@dropdoi}
+\def\access@dropdoi{\ifx\access@next D\expandafter\access@gobbledoi\fi}
+\def\access@gobbledoi Digital Object Identifier\space\@doi{}
+\let\access@volfont\footervolfont
+\def\footervolfont{\access@volfont\futurelet\access@next\access@dropvol}
+\def\access@dropvol{\ifx\access@next V\expandafter\access@gobblevol\fi}
+\def\access@gobblevol VOLUME\ \thevol, \theyear{}
+\makeatother
+
+\begin{document}
+\doi{}
+
+\title{Measuring Silent Failures in Schema-Generated Forms: An Outcome Taxonomy and Replay Method for Schema Evolution}
+\author{\uppercase{Rahul Kurpad}\authorrefmark{1}}
+\address[1]{Independent researcher (e-mail: rahul.kurpad@gmail.com)}
+
+\markboth
+{Kurpad: Measuring Silent Failures in Schema-Generated Forms}
+{Kurpad: Measuring Silent Failures in Schema-Generated Forms}
+
+\corresp{Corresponding author: Rahul Kurpad (e-mail: rahul.kurpad@gmail.com).}
+
+\begin{abstract}
+\input{abstract.tex}
+\end{abstract}
+
+\begin{keywords}
+\input{keywords.tex}
+\end{keywords}
+
+\titlepgskip=-21pt
+
+\maketitle
+
+\input{body.tex}
+
+\input{back.tex}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\begin{IEEEbiographynophoto}{Rahul Kurpad}
+is an independent researcher. The research interests reflected in this article are schema evolution, generated user interfaces and reproducible measurement of software behavior.
+\end{IEEEbiographynophoto}
+
+\EOD
+
+\end{document}

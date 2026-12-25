@@ -1,0 +1,14 @@
+{
+ "patternProperties": 393,
+ "minProperties": 19,
+ "anyOf(constraint-only)": 12,
+ "oneOf(constraint-only)": 12,
+ "not": 10,
+ "if": 5,
+ "then": 5,
+ "else": 4,
+ "dependencies": 2,
+ "propertyNames": 2,
+ "contains": 1,
+ "additionalItems": 1
+}

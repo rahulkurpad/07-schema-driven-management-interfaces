@@ -1,0 +1,43 @@
+{
+ "base_models": [
+  "inventory_item",
+  "device_config",
+  "job_template",
+  "user_profile",
+  "geo_layer",
+  "pipeline_spec"
+ ],
+ "chain_length": 8,
+ "chain_versions": 1080,
+ "chains": 120,
+ "operators": {
+  "add_dependent_required": "unsupported",
+  "add_enum_value": "loosening",
+  "add_format": "tightening",
+  "add_oneof_branch": "composition",
+  "add_optional_property": "additive",
+  "add_required_property": "tightening",
+  "allow_additional": "loosening",
+  "edit_annotation": "annotation",
+  "extract_ref": "refactor",
+  "forbid_additional": "tightening",
+  "inline_ref": "refactor",
+  "loosen_range": "loosening",
+  "make_optional": "loosening",
+  "make_required": "tightening",
+  "narrow_type": "tightening",
+  "nest_properties": "structural",
+  "remove_enum_value": "tightening",
+  "remove_property": "structural",
+  "rename_property": "structural",
+  "tighten_array": "tightening",
+  "tighten_length": "tightening",
+  "tighten_range": "tightening",
+  "widen_to_oneof": "composition",
+  "widen_type": "loosening"
+ },
+ "seeds": 20,
+ "sha256": "16529b6d56cc56ad4625693951e835c5981e0aa04d21f57e721dd5751d9e7e8a",
+ "single_op_pairs": 300,
+ "single_seeds": 3
+}

@@ -1,0 +1,8 @@
+{
+ "browser": "161.0.8219.4",
+ "generator": "rjsf",
+ "node": "v24.14.0",
+ "playwright": "1.66.1",
+ "replays": 1778,
+ "version": "6.11.1"
+}

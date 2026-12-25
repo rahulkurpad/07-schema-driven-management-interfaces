@@ -1,0 +1,18 @@
+{
+ "limit": 0,
+ "python": "3.13.13",
+ "rows": {
+  "compat": 1382,
+  "coverage": 9130,
+  "exercise": 1826,
+  "generation": 1826,
+  "instances": 1093594,
+  "markup": 73440
+ },
+ "units": {
+  "chain": 120,
+  "openapi": 6,
+  "public": 18,
+  "single": 300
+ }
+}

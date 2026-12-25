@@ -1,0 +1,9 @@
+defect,check,applicable_forms,detected,detection_rate
+drop-label,name,40,40,1.0
+dup-id,ids,40,40,1.0
+drop-legend,groups,40,40,1.0
+unname-form,form,40,40,1.0
+drop-required,required,40,36,0.9
+drop-required-covered,required,40,40,1.0
+drop-describedby,errors,21,21,1.0
+drop-invalid,errors,21,21,1.0

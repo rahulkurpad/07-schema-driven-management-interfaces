@@ -1,0 +1,204 @@
+{
+ "changed_between_generator_outcomes": 1,
+ "changes": [
+  {
+   "first": "exact",
+   "replays": 1,
+   "second": "runtime_failure"
+  },
+  {
+   "first": "rejected_valid",
+   "replays": 1,
+   "second": "altered"
+  },
+  {
+   "first": "rejected_valid",
+   "replays": 2,
+   "second": "runtime_failure"
+  },
+  {
+   "first": "rejected_valid",
+   "replays": 14,
+   "second": "timeout"
+  },
+  {
+   "first": "runtime_failure",
+   "replays": 6,
+   "second": "exact"
+  }
+ ],
+ "examples": [
+  {
+   "first": "rejected_valid",
+   "first_error": "",
+   "replay": "cargo/25/old/0@new",
+   "second": "timeout",
+   "second_error": "timeout: cargo/25/old/0@new"
+  },
+  {
+   "first": "rejected_valid",
+   "first_error": "",
+   "replay": "cargo/39/old/2@new",
+   "second": "timeout",
+   "second_error": "timeout: cargo/39/old/2@new"
+  },
+  {
+   "first": "rejected_valid",
+   "first_error": "",
+   "replay": "cloudbuild/7/new/1@old",
+   "second": "runtime_failure",
+   "second_error": "locator.click: Timeout 3000ms exceeded."
+  },
+  {
+   "first": "rejected_valid",
+   "first_error": "",
+   "replay": "dependabot-2.0/13/old/4@old",
+   "second": "timeout",
+   "second_error": "timeout: dependabot-2.0/13/old/4@old"
+  },
+  {
+   "first": "rejected_valid",
+   "first_error": "",
+   "replay": "eslintrc/1/new/1@old",
+   "second": "timeout",
+   "second_error": "timeout: eslintrc/1/new/1@old"
+  },
+  {
+   "first": "rejected_valid",
+   "first_error": "",
+   "replay": "eslintrc/1/new/2@old",
+   "second": "altered",
+   "second_error": ""
+  },
+  {
+   "first": "rejected_valid",
+   "first_error": "",
+   "replay": "eslintrc/1/old/1@new",
+   "second": "runtime_failure",
+   "second_error": "locator.click: Timeout 3000ms exceeded."
+  },
+  {
+   "first": "exact",
+   "first_error": "",
+   "replay": "github-action/9/new/1@new",
+   "second": "runtime_failure",
+   "second_error": "locator.click: Timeout 3000ms exceeded."
+  },
+  {
+   "first": "rejected_valid",
+   "first_error": "",
+   "replay": "github-workflow/22/old/0@new",
+   "second": "timeout",
+   "second_error": "timeout: github-workflow/22/old/0@new"
+  },
+  {
+   "first": "rejected_valid",
+   "first_error": "",
+   "replay": "github-workflow/31/old/1@new",
+   "second": "timeout",
+   "second_error": "timeout: github-workflow/31/old/1@new"
+  },
+  {
+   "first": "rejected_valid",
+   "first_error": "",
+   "replay": "github-workflow/33/old/0@new",
+   "second": "timeout",
+   "second_error": "timeout: github-workflow/33/old/0@new"
+  },
+  {
+   "first": "rejected_valid",
+   "first_error": "",
+   "replay": "github-workflow/4/new/2@new",
+   "second": "timeout",
+   "second_error": "timeout: github-workflow/4/new/2@new"
+  },
+  {
+   "first": "rejected_valid",
+   "first_error": "",
+   "replay": "github-workflow/41/new/3@new",
+   "second": "timeout",
+   "second_error": "timeout: github-workflow/41/new/3@new"
+  },
+  {
+   "first": "rejected_valid",
+   "first_error": "",
+   "replay": "github-workflow/43/new/3@old",
+   "second": "timeout",
+   "second_error": "timeout: github-workflow/43/new/3@old"
+  },
+  {
+   "first": "rejected_valid",
+   "first_error": "",
+   "replay": "github-workflow/54/old/0@new",
+   "second": "timeout",
+   "second_error": "timeout: github-workflow/54/old/0@new"
+  },
+  {
+   "first": "rejected_valid",
+   "first_error": "",
+   "replay": "github-workflow/55/old/0@new",
+   "second": "timeout",
+   "second_error": "timeout: github-workflow/55/old/0@new"
+  },
+  {
+   "first": "rejected_valid",
+   "first_error": "",
+   "replay": "github-workflow/56/old/0@new",
+   "second": "timeout",
+   "second_error": "timeout: github-workflow/56/old/0@new"
+  },
+  {
+   "first": "rejected_valid",
+   "first_error": "",
+   "replay": "github-workflow/57/old/1@new",
+   "second": "timeout",
+   "second_error": "timeout: github-workflow/57/old/1@new"
+  },
+  {
+   "first": "runtime_failure",
+   "first_error": "locator.click: Timeout 3000ms exceeded.",
+   "replay": "github-workflow/65/old/0@old",
+   "second": "exact",
+   "second_error": ""
+  },
+  {
+   "first": "runtime_failure",
+   "first_error": "locator.click: Timeout 3000ms exceeded.",
+   "replay": "github-workflow/84/new/1@new",
+   "second": "exact",
+   "second_error": ""
+  },
+  {
+   "first": "runtime_failure",
+   "first_error": "locator.click: Timeout 3000ms exceeded.",
+   "replay": "github-workflow/89/old/0@new",
+   "second": "exact",
+   "second_error": ""
+  },
+  {
+   "first": "runtime_failure",
+   "first_error": "locator.click: Timeout 3000ms exceeded.",
+   "replay": "github-workflow/90/old/0@new",
+   "second": "exact",
+   "second_error": ""
+  },
+  {
+   "first": "runtime_failure",
+   "first_error": "locator.click: Timeout 3000ms exceeded.",
+   "replay": "github-workflow/92/old/0@new",
+   "second": "exact",
+   "second_error": ""
+  },
+  {
+   "first": "runtime_failure",
+   "first_error": "locator.click: Timeout 3000ms exceeded.",
+   "replay": "lerna/1/old/1@old",
+   "second": "exact",
+   "second_error": ""
+  }
+ ],
+ "generator": "rjsf",
+ "max_valid_rate_shift": 0.005170287536973683,
+ "outcome_changed": 24,
+ "replays": 5222
+}

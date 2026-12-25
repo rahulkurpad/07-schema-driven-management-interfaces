@@ -1,0 +1,3 @@
+Main file: paper_access.tex. Build with the IEEE Access LaTeX template ACCESS_latex_template_20260513 (SHA-256 60c7efc9db8ac9e8bdb31c550ad4e03cb6f258a878ececc0bc690b6203e45a67),
+downloaded from https://ieeeaccess.ieee.org/authors/preparing-your-article/ and unzipped next to these files:
+pdflatex paper_access; bibtex paper_access; pdflatex paper_access; pdflatex paper_access. paper_access.bbl is included for builds without BibTeX.

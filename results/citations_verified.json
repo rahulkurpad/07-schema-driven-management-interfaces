@@ -1,0 +1,300 @@
+{
+ "doi": [
+  {
+   "doi": "10.1007/978-3-030-65847-2_20",
+   "title": "Challenges in Checking JSON Schema Containment over Evolving Real-World Schemas",
+   "year": 2020,
+   "container": "Lecture Notes in Computer Science",
+   "volume": null,
+   "issue": null,
+   "page": "220-230",
+   "authors": [
+    "Michael Fruth",
+    "Mohamed-Amine Baazizi",
+    "Dario Colazzo",
+    "Giorgio Ghelli",
+    "Carlo Sartiani",
+    "Stefanie Scherzinger"
+   ],
+   "ok": true
+  },
+  {
+   "doi": "10.1016/j.artint.2010.05.005",
+   "title": "Automatically generating personalized user interfaces with Supple",
+   "year": 2010,
+   "container": "Artificial Intelligence",
+   "volume": "174",
+   "issue": "12-13",
+   "page": "910-950",
+   "authors": [
+    "Krzysztof Z. Gajos",
+    "Daniel S. Weld",
+    "Jacob O. Wobbrock"
+   ],
+   "ok": true
+  },
+  {
+   "doi": "10.1016/s0953-5438(03)00010-9",
+   "title": "A Unifying Reference Framework for multi-target user interfaces",
+   "year": 2003,
+   "container": "Interacting with Computers",
+   "volume": "15",
+   "issue": "3",
+   "page": "289-308",
+   "authors": [
+    "Ga\u00eblle Calvary",
+    "Jo\u00eblle Coutaz",
+    "David Thevenin",
+    "Quentin Limbourg",
+    "Laurent Bouillon",
+    "Jean Vanderdonckt"
+   ],
+   "ok": true
+  },
+  {
+   "doi": "10.1080/01621459.1927.10502953",
+   "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+   "year": 1927,
+   "container": "Journal of the American Statistical Association",
+   "volume": "22",
+   "issue": "158",
+   "page": "209-212",
+   "authors": [
+    "Edwin B. Wilson"
+   ],
+   "ok": true
+  },
+  {
+   "doi": "10.1109/wcre.2013.6671302",
+   "title": "Capture-replay vs. programmable web testing: An empirical assessment during test case evolution",
+   "year": 2013,
+   "container": "2013 20th Working Conference on Reverse Engineering (WCRE)",
+   "volume": null,
+   "issue": null,
+   "page": "272-281",
+   "authors": [
+    "Maurizio Leotta",
+    "Diego Clerissi",
+    "Filippo Ricca",
+    "Paolo Tonella"
+   ],
+   "ok": true
+  },
+  {
+   "doi": "10.1145/2461121.2461124",
+   "title": "Benchmarking web accessibility evaluation tools",
+   "year": 2013,
+   "container": "Proceedings of the 10th International Cross-Disciplinary Conference on Web Accessibility",
+   "volume": null,
+   "issue": null,
+   "page": "1-10",
+   "authors": [
+    "Markel Vigo",
+    "Justin Brown",
+    "Vivienne Conway"
+   ],
+   "ok": true
+  },
+  {
+   "doi": "10.1145/2491411.2491431",
+   "title": "An empirical analysis of the co-evolution of schema and code in database applications",
+   "year": 2013,
+   "container": "Proceedings of the 2013 9th Joint Meeting on Foundations of Software Engineering",
+   "volume": null,
+   "issue": null,
+   "page": "125-135",
+   "authors": [
+    "Dong Qiu",
+    "Bixin Li",
+    "Zhendong Su"
+   ],
+   "ok": true
+  },
+  {
+   "doi": "10.1145/2872427.2883029",
+   "title": "Foundations of JSON Schema",
+   "year": 2016,
+   "container": "Proceedings of the 25th International Conference on World Wide Web",
+   "volume": null,
+   "issue": null,
+   "page": "263-273",
+   "authors": [
+    "Felipe Pezoa",
+    "Juan L. Reutter",
+    "Fernando Suarez",
+    "Mart\u00edn Ugarte",
+    "Domagoj Vrgo\u010d"
+   ],
+   "ok": true
+  },
+  {
+   "doi": "10.1145/3034786.3056120",
+   "title": "JSON",
+   "year": 2017,
+   "container": "Proceedings of the 36th ACM SIGMOD-SIGACT-SIGAI Symposium on Principles of Database Systems",
+   "volume": null,
+   "issue": null,
+   "page": "123-135",
+   "authors": [
+    "Pierre Bourhis",
+    "Juan L. Reutter",
+    "Fernando Su\u00e1rez",
+    "Domagoj Vrgo\u010d"
+   ],
+   "ok": true
+  },
+  {
+   "doi": "10.1145/3299869.3314032",
+   "title": "Schemas and Types for JSON Data",
+   "year": 2019,
+   "container": "Proceedings of the 2019 International Conference on Management of Data",
+   "volume": null,
+   "issue": null,
+   "page": "2060-2063",
+   "authors": [
+    "Mohamed-Amine Baazizi",
+    "Dario Colazzo",
+    "Giorgio Ghelli",
+    "Carlo Sartiani"
+   ],
+   "ok": true
+  },
+  {
+   "doi": "10.1145/3460319.3464796",
+   "title": "Finding data compatibility bugs with JSON subschema checking",
+   "year": 2021,
+   "container": "Proceedings of the 30th ACM SIGSOFT International Symposium on Software Testing and Analysis",
+   "volume": null,
+   "issue": null,
+   "page": "620-632",
+   "authors": [
+    "Andrew Habib",
+    "Avraham Shinnar",
+    "Martin Hirzel",
+    "Michael Pradel"
+   ],
+   "ok": true
+  },
+  {
+   "doi": "10.1145/351240.351266",
+   "title": "QuickCheck",
+   "year": 2000,
+   "container": "Proceedings of the fifth ACM SIGPLAN international conference on Functional programming",
+   "volume": null,
+   "issue": null,
+   "page": "268-279",
+   "authors": [
+    "Koen Claessen",
+    "John Hughes"
+   ],
+   "ok": true
+  },
+  {
+   "doi": "10.1145/964442.964461",
+   "title": "SUPPLE",
+   "year": 2004,
+   "container": "Proceedings of the 9th international conference on Intelligent user interfaces",
+   "volume": null,
+   "issue": null,
+   "page": "93-100",
+   "authors": [
+    "Krzysztof Gajos",
+    "Daniel S. Weld"
+   ],
+   "ok": true
+  },
+  {
+   "doi": "10.1214/aos/1176344552",
+   "title": "Bootstrap Methods: Another Look at the Jackknife",
+   "year": 1979,
+   "container": "The Annals of Statistics",
+   "volume": "7",
+   "issue": "1",
+   "page": "1-26",
+   "authors": [
+    "B. Efron"
+   ],
+   "ok": true
+  },
+  {
+   "doi": "10.14778/1453856.1453939",
+   "title": "Graceful database schema evolution",
+   "year": 2008,
+   "container": "Proceedings of the VLDB Endowment",
+   "volume": "1",
+   "issue": "1",
+   "page": "761-772",
+   "authors": [
+    "Carlo A. Curino",
+    "Hyun J. Moon",
+    "Carlo Zaniolo"
+   ],
+   "ok": true
+  },
+  {
+   "doi": "10.14778/3565838.3565852",
+   "title": "Witness Generation for JSON Schema",
+   "year": 2022,
+   "container": "Proceedings of the VLDB Endowment",
+   "volume": "15",
+   "issue": "13",
+   "page": "4002-4014",
+   "authors": [
+    "Lyes Attouche",
+    "Mohamed-Amine Baazizi",
+    "Dario Colazzo",
+    "Giorgio Ghelli",
+    "Carlo Sartiani",
+    "Stefanie Scherzinger"
+   ],
+   "ok": true
+  }
+ ],
+ "url": [
+  {
+   "url": "https://github.com/SchemaStore/schemastore",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "url": "https://github.com/json-editor/json-editor",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "url": "https://github.com/swagger-api/swagger-petstore",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "url": "https://json-schema.org/draft/2020-12/json-schema-core",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "url": "https://kiro.dev",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "url": "https://playwright.dev/docs/intro",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "url": "https://spec.openapis.org/oas/v3.1.0",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "url": "https://www.w3.org/TR/WCAG22/",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "url": "https://www.w3.org/TR/wai-aria-1.2/",
+   "status": 200,
+   "ok": true
+  }
+ ]
+}

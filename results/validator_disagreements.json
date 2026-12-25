@@ -1,0 +1,38 @@
+{
+ "by_cause": [
+  {
+   "cause": "appveyor: ref_valid, ajv format:ipv4",
+   "examples": [
+    {
+     "instance_path": "/hosts/key1",
+     "schema_path": "#/properties/hosts/additionalProperties/anyOf/0/format",
+     "version": 0
+    },
+    {
+     "instance_path": "/matrix/exclude/0/hosts/key1",
+     "schema_path": "#/properties/hosts/additionalProperties/anyOf/0/format",
+     "version": 0
+    }
+   ],
+   "n": 145
+  },
+  {
+   "cause": "cloudbuild: ref_valid, ajv format:byte",
+   "examples": [
+    {
+     "instance_path": "/secrets/0/secretEnv/key1",
+     "schema_path": "#/definitions/Secret/properties/secretEnv/additionalProperties/format",
+     "version": 2
+    },
+    {
+     "instance_path": "/secrets/1/secretEnv/key1",
+     "schema_path": "#/definitions/Secret/properties/secretEnv/additionalProperties/format",
+     "version": 2
+    }
+   ],
+   "n": 62
+  }
+ ],
+ "disagreements": 207,
+ "instances_compared": 6780
+}

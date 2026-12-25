@@ -1,0 +1,5 @@
+generator,kind,records,exact,altered,rejected_valid,rejected_invalid,altered_to_valid,stored_invalid,not_entered,runtime_failure,silent_loss,native_blocked,steps,select_steps,trusted_events
+jsoneditor,invalid,79,0,0,0,48,6,5,20,0,9,0,802,135,14055
+jsoneditor,valid,76,19,16,32,0,0,0,9,0,6,0,694,162,12134
+rjsf,invalid,79,0,0,0,58,6,0,15,0,14,43,802,99,14126
+rjsf,valid,76,40,21,15,0,0,0,0,0,20,10,694,122,12544

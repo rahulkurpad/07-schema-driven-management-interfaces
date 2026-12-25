@@ -1,0 +1,43 @@
+{
+ "cases": 20,
+ "cases_sha256": "5392978fed2b616ed3f7b177396ce23e412731bbe6ec3327363a233aed567400",
+ "generators": {
+  "jsoneditor": {
+   "browser": "161.0.8219.4",
+   "generator": "jsoneditor",
+   "playwright": "1.66.1",
+   "version": "2.17.4"
+  },
+  "rjsf": {
+   "browser": "161.0.8219.4",
+   "generator": "rjsf",
+   "playwright": "1.66.1",
+   "version": "6.11.1"
+  }
+ },
+ "plan_steps": 1496,
+ "public_render": {
+  "jsoneditor": {
+   "rendered": 19,
+   "schemas": 24,
+   "with_console_errors": 0,
+   "with_runtime_error": 5
+  },
+  "rjsf": {
+   "rendered": 20,
+   "schemas": 24,
+   "with_console_errors": 0,
+   "with_runtime_error": 4
+  }
+ },
+ "records": 155,
+ "replays": 310,
+ "schemas": {
+  "base_model": 6,
+  "probe": 14
+ },
+ "trace_sha256": {
+  "jsoneditor": "54350d21dc464551bef5ca20d37bd56cd0641b5d1e504991e5110bd999d1f41e",
+  "rjsf": "64de069ee63553e5ce521cbf9c8a81cb8877f7c2e5b496a967c7cafcdf741959"
+ }
+}

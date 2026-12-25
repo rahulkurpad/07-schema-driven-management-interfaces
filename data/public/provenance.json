@@ -1,0 +1,159 @@
+{
+ "petstore": {
+  "commit": "5cb909fc7780bc708151bce0014939acba8b212a",
+  "path": "data/public/petstore-openapi.yaml",
+  "sha256": "65cfe2e8826c81db0eea34c51d18da3a305ae4840f1a778cd63b89d396efb687",
+  "url": "https://github.com/swagger-api/swagger-petstore/blob/5cb909fc7780bc708151bce0014939acba8b212a/src/main/resources/openapi.yaml"
+ },
+ "plan": {
+  "head": "24c7f36717a59a7474d824ff57b0c981bcc9c575",
+  "since": "2021-01-01",
+  "until": "2025-12-01"
+ },
+ "schemastore": [
+  {
+   "bundle": "data/public/history/appveyor.jsonl.gz",
+   "bundle_sha256": "95033dbfb8197909bf6433b09c980414fbedfdeaacdb1fc11b5cc20f4d7f0f4b",
+   "commits": 13,
+   "file": "appveyor.json",
+   "first_commit": "4adbd376b5132ce8e0da1a7e6bbc78ae2cc7c226",
+   "last_commit": "86333d355f13802d03b394e4f1883a6b14a6b54d"
+  },
+  {
+   "bundle": "data/public/history/cargo.jsonl.gz",
+   "bundle_sha256": "7a57fe3704200ede6a4c6de070d4137854628aae20a27b8a8c0c4a462ba67030",
+   "commits": 43,
+   "file": "cargo.json",
+   "first_commit": "67e535d6845c9d07b7cf2a6aea9bf9c27940aa1d",
+   "last_commit": "9828892a888fe2fe5a0d696317ee7e8bc9065ac7"
+  },
+  {
+   "bundle": "data/public/history/cloudbuild.jsonl.gz",
+   "bundle_sha256": "8a4343fae9b6783b7c315d9c3eb2f119ed7f88cfd8f82ac1e4e5bd912d408cec",
+   "commits": 15,
+   "file": "cloudbuild.json",
+   "first_commit": "44606df9684428727666ff4d94781faf2f630bf2",
+   "last_commit": "cfbf6ac8fffd39aff8847c632d922838d6fdb073"
+  },
+  {
+   "bundle": "data/public/history/codecov.jsonl.gz",
+   "bundle_sha256": "2619ce0fadd9ba6bf459c373ba79cd4c3d59e179c99da82105ddddfac65366a8",
+   "commits": 8,
+   "file": "codecov.json",
+   "first_commit": "44606df9684428727666ff4d94781faf2f630bf2",
+   "last_commit": "734c0e50105228741c0b76853efdd81b5f93487c"
+  },
+  {
+   "bundle": "data/public/history/compilerconfig.jsonl.gz",
+   "bundle_sha256": "bb1fb576ce859cb1043fa3e91a0c454ee6c8fc14c8843808f6a177c875821708",
+   "commits": 5,
+   "file": "compilerconfig.json",
+   "first_commit": "bf77e5fce47bbb30f0897d5cc89af8c43a2ce9bf",
+   "last_commit": "d06a5c8760315c15c6a281206fae3dfcef80bb5d"
+  },
+  {
+   "bundle": "data/public/history/dependabot-2.0.jsonl.gz",
+   "bundle_sha256": "fef58bec46a564348c4588324364ff2264219d65b1110a642e2ccc3f9f1ff453",
+   "commits": 42,
+   "file": "dependabot-2.0.json",
+   "first_commit": "5c8254a81914cf3d08ac36174a4e3429d28e7b84",
+   "last_commit": "3d2bed4c34b34121fb1ca1a5c710963855d4f03d"
+  },
+  {
+   "bundle": "data/public/history/eslintrc.jsonl.gz",
+   "bundle_sha256": "40bc8826c7ab81c83d334ffff03872641d1d788ed01fa6f37cc92803b34ca0df",
+   "commits": 15,
+   "file": "eslintrc.json",
+   "first_commit": "631f4e73b02225989cabb6391619ad560b5e7ef9",
+   "last_commit": "7c7e759616de7de0b87422b87772928a6fbde9f1"
+  },
+  {
+   "bundle": "data/public/history/github-action.jsonl.gz",
+   "bundle_sha256": "7213631282c16a0cde18dc6ecd631fde041c22b03a8699c58be89d7dbde747b3",
+   "commits": 18,
+   "file": "github-action.json",
+   "first_commit": "ed45aac29f216d93da2acef7349d11b9f2f42e0d",
+   "last_commit": "5aa34c1dacab5b1afb045788f4004a61832495c0"
+  },
+  {
+   "bundle": "data/public/history/github-workflow.jsonl.gz",
+   "bundle_sha256": "cb541ccbb5423f7ead50009c5b29c9f4c974b258f3c9159da391d1d17591fd6e",
+   "commits": 97,
+   "file": "github-workflow.json",
+   "first_commit": "60d645b573bf3be757bc6dc46028597ca1471c24",
+   "last_commit": "a75ed20b3baa5161f4a9cde3c1201884bfc4a3f5"
+  },
+  {
+   "bundle": "data/public/history/helmfile.jsonl.gz",
+   "bundle_sha256": "c22191238a0cc79b446e75c13ebee46b93a41858ceda931a7267d2a3b07decbb",
+   "commits": 13,
+   "file": "helmfile.json",
+   "first_commit": "3ee0bbe338103982bfa095ae80f2f668297499ee",
+   "last_commit": "aec65866196c8b40587a2b3a22708bc0376c9a31"
+  },
+  {
+   "bundle": "data/public/history/lerna.jsonl.gz",
+   "bundle_sha256": "53fd1f5bcd210c47cd73686b10c8903579641dd01fc2075807357472ef55b4f4",
+   "commits": 3,
+   "file": "lerna.json",
+   "first_commit": "44606df9684428727666ff4d94781faf2f630bf2",
+   "last_commit": "734c0e50105228741c0b76853efdd81b5f93487c"
+  },
+  {
+   "bundle": "data/public/history/package.jsonl.gz",
+   "bundle_sha256": "983e71c5ebf72619df9bc8d6bc6d4a35e6b3621e6d637d0919002acf1aa6963c",
+   "commits": 51,
+   "file": "package.json",
+   "first_commit": "c229f0552ff17552d3d77169fbbfe3ef89bbb493",
+   "last_commit": "6e341808e92cd2bb637f488de9040034b017f341"
+  },
+  {
+   "bundle": "data/public/history/pre-commit-config.jsonl.gz",
+   "bundle_sha256": "78db64bff0f644df273ee5b385f4c549fb0b08ede6bc64cfbc7a56765b6a0400",
+   "commits": 18,
+   "file": "pre-commit-config.json",
+   "first_commit": "282c243842c981e1ac5b7569df218f6b7addbf34",
+   "last_commit": "09e1fa9ef0bb1f77e156b06251388ae490e8ce14"
+  },
+  {
+   "bundle": "data/public/history/prettierrc.jsonl.gz",
+   "bundle_sha256": "d25b6ebbff30ba0d809ae56b37938387abfcb1482d314bc5a025218e805e18fe",
+   "commits": 17,
+   "file": "prettierrc.json",
+   "first_commit": "f08004270e635dff3f5074f31191a24d306ae00c",
+   "last_commit": "b4bfcdae10c39c691a10e19da19c36bde6da0933"
+  },
+  {
+   "bundle": "data/public/history/pyproject.jsonl.gz",
+   "bundle_sha256": "6b2980fcea017829fcb09e286682f8c6ae689ce02fa07cc39141470f3d8dd06c",
+   "commits": 53,
+   "file": "pyproject.json",
+   "first_commit": "67e535d6845c9d07b7cf2a6aea9bf9c27940aa1d",
+   "last_commit": "1a405e7b4b5a683da39cdc57166237db4bf4fcd8"
+  },
+  {
+   "bundle": "data/public/history/stylelintrc.jsonl.gz",
+   "bundle_sha256": "ef6960e95c3d9ed79c4ede08d2758e8f164721f5fe8ddaf6a4d7328aaa544c44",
+   "commits": 14,
+   "file": "stylelintrc.json",
+   "first_commit": "5aa663104abf84cee5d1dd7d815e30d26af47724",
+   "last_commit": "a3795b437ffe9fdb82d6b23345dd804faf3dc9c2"
+  },
+  {
+   "bundle": "data/public/history/travis.jsonl.gz",
+   "bundle_sha256": "d19b4c9eeda4e31e4337bb1330c8cb81a898f6b71c9d216b79d57e74e8a7a278",
+   "commits": 15,
+   "file": "travis.json",
+   "first_commit": "1419cc385bff4ce9a1d3f9b95976bd1b6e086123",
+   "last_commit": "39b3c4bd136571d448e3bda1020b22e11967e83a"
+  },
+  {
+   "bundle": "data/public/history/tsconfig.jsonl.gz",
+   "bundle_sha256": "eb7f6d811818742d99c0f3c20bcceae2a1c6c9febfd4ece48cf16215d5b28311",
+   "commits": 58,
+   "file": "tsconfig.json",
+   "first_commit": "39b537bdf49f746b6b0f5c3794db567754f2eb95",
+   "last_commit": "00b2542c005f061b449f9ac567b1bbcc989901cc"
+  }
+ ]
+}

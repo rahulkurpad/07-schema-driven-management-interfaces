@@ -1,0 +1,448 @@
+% Main text shared by paper.tex and paper_access.tex.
+\section{Introduction}
+\IEEEPARstart{A}{dministrative} interfaces for configuration, catalogs and job definitions change whenever the data model changes. A common way to avoid hand edits is to generate the form from a machine-readable model, usually JSON Schema or an OpenAPI document \cite{jsonschema2020,openapi31}, and to regenerate it on every change. Practitioner tools such as react-jsonschema-form (rjsf) \cite{rjsf}, JSON Forms \cite{jsonforms} and the Django admin \cite{djangoadmin} rest on the argument that a generated form cannot drift from the schema. In the literature I searched I found no measurement of how much of that argument holds. Existing work formalises the schema language \cite{pezoa2016,bourhis2017,baazizi2019}, decides subschema relations \cite{habib2021}, checks containment between versions of real schemas \cite{fruth2020}, generates witness documents \cite{attouche2022}, and follows how database schemas and application code co-evolve \cite{curino2008,qiu2013}. Model-based interface generation is older still \cite{gajos2004,gajos2010,calvary2003}. None of these measures what a generated form does with data when the schema changes.
+
+A form can be wrong in ways that a single pass/fail rate hides. It can refuse a record the schema allows, store a record the schema forbids, or accept a record and quietly change it. The last two are silent: nobody sees an error. This article therefore makes the method and the outcome vocabulary the main contribution. A prototype generator, two existing generators and public schema histories show what the method reveals; their numbers are evidence about those subjects, not about generated forms in general.
+
+\textbf{Contributions.}
+\begin{enumerate}
+\item An outcome taxonomy for forms driven by a schema (Section~\ref{sec:taxonomy}). It separates rejecting valid data, altering data, and storing invalid data, and it names the stale record that appears after a schema change.
+\item A replay method (Section~\ref{sec:method}): seeded valid sampling, single-fault mutation, a reference validator as oracle, migration replay between consecutive versions, and an agreement check of the oracle against a second validator.
+\item Evidence from two sources of schema change: a seeded synthetic corpus of \NChains{} chains and \NSinglePairs{} single-edit pairs, and \HistTransitions{} real commit transitions of \HistSchemas{} SchemaStore files \cite{schemastore}. The real histories also test whether the synthetic edit mix and a rule-based compatibility classifier hold up.
+\item An application to a prototype generator with an ablation ladder, to idealised hand maintenance, and to rjsf with Ajv, on both corpora (\NInstanceEvals{} form submissions in all), with a sampler that reaches \PublicSchemasContributing{} of \NPublicUnits{} public schemas.
+\item A browser interaction replay in rjsf and JSON Editor \cite{jsoneditor}, with every action recorded: \BrowserRecords{} records on \BrowserCases{} small schemas entered through input events (Section~\ref{sec:browser}), and a replay across all \TrTransitions{} real transitions (Section~\ref{sec:transitions}) that opens \TrLoadRecords{} sampled records in the forms of both versions and enters \TrTypedRecords{} of them through input events, with a plan frozen before the replay.
+\item A replication package with the corpus, pinned public histories, raw results, generated tables and one-command reproduction.
+\end{enumerate}
+
+\textbf{Research questions.}
+\begin{itemize}
+\item \textbf{RQ1.} Which outcomes do generated forms produce, and which of them are silent? How does the prototype's feature ladder change them?
+\item \textbf{RQ2.} How do existing generators (rjsf headless, rjsf and JSON Editor in a browser) compare, and how far can the reference validator be trusted?
+\item \textbf{RQ3.} How quickly does a hand-maintained form diverge as the schema evolves, and what happens to records saved under the previous version, in the prototype and in browser forms on real schema histories?
+\item \textbf{RQ4.} Do the synthetic edits resemble real schema commits, and how well do cheap compatibility rules predict sampled breakage on them?
+\end{itemize}
+A secondary question, how much of a schema reaches the form's static markup, is answered briefly in Section~\ref{sec:markup}. It is not an accessibility evaluation.
+
+\section{Background and Related Work}
+JSON Schema 2020-12 describes JSON documents with keywords for types, ranges, patterns, references and composition \cite{jsonschema2020}; OpenAPI 3.1 embeds the same vocabulary \cite{openapi31}. Pezoa et al.\ formalised the language \cite{pezoa2016}, Bourhis et al.\ placed it next to JSON query languages \cite{bourhis2017}, and Baazizi et al.\ surveyed schemas and types for JSON \cite{baazizi2019}. Habib et al.\ built a subschema checker and used it to find data compatibility bugs \cite{habib2021}; Attouche et al.\ generate witnesses for a schema \cite{attouche2022}. Fruth et al.\ applied two containment checkers to over 230 real-world schemas and about 1,000 of their historic versions and reported where the tools fail on real schemas \cite{fruth2020}. The classifier in Section~\ref{sec:classifier} is much simpler than such checkers, and I score it against sampled instances rather than against a checker; I use it to ask how far cheap rules go. Curino et al.\ express database schema changes as operators \cite{curino2008}, which is the model for my edit operators, and Qiu et al.\ analysed schema and application co-evolution in open-source applications \cite{qiu2013}. SUPPLE \cite{gajos2004,gajos2010} and the CAMELEON framework \cite{calvary2003} generate interfaces from abstract models. Drawing instances from a schema and judging them with an oracle follows property-based testing \cite{claessen2000}. Web test automation distinguishes tests recorded from a person's session (capture-replay) from tests written as programs \cite{leotta2013}; the browser replay here is of the second kind, with actions planned from the schema and the record.
+
+rjsf renders React forms from JSON Schema and validates with Ajv \cite{rjsf,ajv}; JSON Editor builds a form from a schema without a framework and validates with its own validator \cite{jsoneditor}; JSON Forms separates schema and UI schema \cite{jsonforms}; the Django admin builds forms from model definitions \cite{djangoadmin}. I measure rjsf and JSON Editor from their documentation, source and behavior, and I did not review issue trackers. The Web Content Accessibility Guidelines (WCAG) 2.2 and Accessible Rich Internet Applications (WAI-ARIA) supply vocabulary for the static markup checks \cite{wcag22,ariaw3c}. Automated tools miss many accessibility barriers \cite{vigo2013}, so the checks are not an accessibility evaluation.
+
+\section{Outcome Taxonomy}\label{sec:taxonomy}
+A form accepts a submission when assembling its fields into a JSON value reports no parse error and its checks report no constraint error. Each instance is entered into the form (the form \emph{fills} from the instance), submitted, and compared with the reference validator, which is the oracle. Figure~\ref{fig:taxonomy} shows the classes.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[node distance=0.35cm and 0.45cm]
+\node[box] (v) {oracle: instance\\valid};
+\node[box, below left=0.55cm and 0.0cm of v, xshift=-0.2cm] (va) {form\\accepts?};
+\node[bad, below=0.55cm of va, xshift=-0.9cm] (rv) {rejected\\valid};
+\node[box, below=0.55cm of va, xshift=0.85cm] (eq) {value\\equal?};
+\node[good, below=0.5cm of eq, xshift=-0.8cm] (ex) {exact};
+\node[warn, below=0.5cm of eq, xshift=0.8cm] (al) {altered};
+\draw[arr] (v) -| (va);
+\draw[arr] (va) -- node[lab, left]{no} (rv);
+\draw[arr] (va) -- node[lab, right]{yes} (eq);
+\draw[arr] (eq) -- node[lab, left]{yes} (ex);
+\draw[arr] (eq) -- node[lab, right]{no} (al);
+\node[box, right=5.5cm of v] (i) {oracle: instance\\invalid};
+\node[box, below=0.55cm of i, xshift=0.0cm] (ia) {form\\accepts?};
+\node[good, below=0.55cm of ia, xshift=-0.85cm] (ri) {rejected\\invalid};
+\node[box, below=0.55cm of ia, xshift=0.95cm] (sv) {stored value\\valid?};
+\node[bad, below=0.5cm of sv, xshift=-0.8cm] (st) {stored\\invalid};
+\node[warn, below=0.5cm of sv, xshift=0.85cm] (hl) {altered into\\valid value};
+\draw[arr] (i) -- (ia);
+\draw[arr] (ia) -- node[lab, left]{no} (ri);
+\draw[arr] (ia) -- node[lab, right]{yes} (sv);
+\draw[arr] (sv) -- node[lab, left]{no} (st);
+\draw[arr] (sv) -- node[lab, right]{yes} (hl);
+\end{tikzpicture}
+\caption{Outcome taxonomy. Red classes are failures; orange classes are silent changes of the data; green classes are correct.}\label{fig:taxonomy}
+\end{figure*}
+
+\textbf{Exact} means accepted and the submitted value equals the instance. \textbf{Rejected valid} means the oracle says valid and the form refuses it. \textbf{Altered} means accepted with a submitted value that differs from the instance, for example a dropped property or a number turned into a string. \textbf{Stored invalid} means the instance is invalid, the form accepts it, and the submitted value is still invalid under the oracle. An invalid instance that the form changes into a valid value counts as altered, not stored; this matters for type faults, because a text box cannot hold a number where a string is expected. \textbf{Rejected invalid} is the correct refusal.
+
+After a schema change, a record saved under version $k-1$ that is valid under $k$ \emph{survives}; one that is no longer valid is \emph{stale}. The correct outcome for a stale record is rejection. A form that stores it, or accepts it after changing it, fails without any visible error. The taxonomy keeps these cases apart because they have different consequences and different fixes: rejected valid input is visible and annoying, stored invalid input corrupts data, and altered input loses data.
+
+\section{Method}\label{sec:method}
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[node distance=0.55cm]
+\node[box] (sch) {schema\\versions $v_0\ldots v_n$};
+\node[box, right=of sch] (smp) {seeded sampler:\\valid instances};
+\node[box, right=of smp] (mut) {single-fault\\mutants};
+\node[box, right=of mut] (orc) {oracle:\\jsonschema\\(kept only if it agrees)};
+\node[box, right=of orc] (frm) {form under test\\fill $\to$ assemble\\$\to$ check};
+\node[box, right=of frm] (cls) {outcome\\classifier};
+\node[box, below=0.7cm of orc] (ajv) {second validator:\\Ajv agreement};
+\node[box, below=0.7cm of smp] (mig) {replay $v_{k-1}$ records\\into form $v_k$};
+\node[box, below=0.7cm of cls] (log) {rows:\\unit, step, form, outcome};
+\draw[arr] (sch) -- (smp);
+\draw[arr] (smp) -- (mut);
+\draw[arr] (mut) -- (orc);
+\draw[arr] (orc) -- (frm);
+\draw[arr] (frm) -- (cls);
+\draw[arr] (orc) -- (ajv);
+\draw[arr] (smp) -- (mig);
+\draw[arr] (mig.south) -- ++(0,-0.4) -| ($(frm.south)+(0.3,0)$);
+\draw[arr] (cls) -- (log);
+\end{tikzpicture}
+\caption{Replay method. Every instance is accepted into the study only after the oracle agrees with how it was made. Records of the previous version are replayed into the next version's form to expose stale records.}\label{fig:method}
+\end{figure*}
+
+\subsection{Instances and oracle}
+For each schema version I sample \NValid{} valid instances with a seeded sampler and \NExtra{} valid instances that carry properties unknown to the schema where the schema allows them. I make \NInvalid{} single-fault invalid instances by one mutation of a valid instance (delete a key, change a type, push a number out of range, lengthen or empty a string, clear or grow an array, add an unknown key and similar). The oracle is the Python \texttt{jsonschema} library, version 4.26.0, which implements the drafts up to 2020-12 \cite{jsonschema2020}, with the validator class chosen from \texttt{\$schema} and with local references only. An instance is kept only when the oracle agrees (valid for sampled instances, invalid for mutants), and the violated keyword of each mutant is recorded. Format keywords use six format functions shared by the oracle and the generator (\texttt{date}, \texttt{date-time}, \texttt{email}, \texttt{uuid}, \texttt{uri}, \texttt{ipv4}); every other format passes, as JSON Schema allows. The study therefore does not measure format parsing, and Table~\ref{tab:validators} lists where the validators differ.
+
+The sampler handles references, composition, patterns, \texttt{minProperties} and \texttt{patternProperties}. It generates strings for regular expressions by walking the parse tree of Python's regular expression parser, and it re-checks each candidate. For \texttt{oneOf} and \texttt{anyOf} it retries a branch until the value satisfies the composition, which avoids empty objects that match several \texttt{oneOf} branches. Empty strings are never sampled, because a text box cannot tell an empty string from an unset one.
+
+\subsection{Migration and drift}
+For migration I load the \NValid{} valid instances of version $k-1$ into the form of version $k$. Those still valid under $k$ survive; the rest are stale. For drift I compare three forms of the same schema version: the form regenerated from version $k$, a form compiled at version 0 and never updated (\uil{frozen}), and a form recompiled at versions 0, 3 and 6 (\uil{every 3}). Both baselines are idealised: they are correct when they were written and cost nothing to refresh.
+
+\subsection{Validator agreement}
+rjsf validates with Ajv. The same worker validates the raw instance with Ajv alone, with the draft chosen from \texttt{\$schema}, so every instance in the rjsf runs has a second verdict next to the oracle's. Disagreements are traced to the Ajv error keyword and, for formats, the format name. A schema that Ajv fails to compile is dropped from the comparison and counted.
+
+Three validators appear in the study, and they do not judge the same record the same way. Table~\ref{tab:validators} summarises the differences that matter here, taken from the libraries' source and confirmed by the disagreements reported in Sections~\ref{sec:rq2} and~\ref{sec:browser}. Every rate in this article is classified by the reference validator, so its leniency on formats and its Unicode reading of \texttt{\textbackslash d} and \texttt{\textbackslash w} are part of the definition of a correct outcome.
+
+\begin{table}[t]
+\caption{Validators used in the study and where they differ. Ajv runs with \texttt{ajv-formats}, which \texttt{@rjsf/validator-ajv8} registers by default.}\label{tab:validators}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.35cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
+\toprule
+ & Reference & Ajv (rjsf) & JSON Editor\\
+\midrule
+Library & Python \texttt{jsonschema} 4.26.0 & Ajv \AjvVersion{} & built-in, \BrowserJsonEditorVersion{}\\
+Draft & from \texttt{\$schema} & from \texttt{\$schema} (headless); 2020-12 class for 2020-12 schemas, default class otherwise (browser) & no draft option\\
+Formats asserted & six: \texttt{date}, \texttt{date-time}, \texttt{email}, \texttt{uuid}, \texttt{uri}, \texttt{ipv4} & the \texttt{ajv-formats} set, including \texttt{ipv6}, \texttt{hostname}, \texttt{time}, \texttt{byte}, \texttt{uri-reference} & \texttt{date} and \texttt{time} by pattern, \texttt{uuid} versions 1 to 5 only, \texttt{hostname}, \texttt{ipv6}; no \texttt{email}, \texttt{uri} or \texttt{date-time} check observed\\
+Exclusive bounds & as the draft defines & as the draft defines & draft-04 boolean reading\\
+\texttt{pattern} & Python \texttt{re}: \texttt{\textbackslash d}, \texttt{\textbackslash w} match Unicode & ECMAScript: \texttt{\textbackslash d}, \texttt{\textbackslash w} match ASCII & ECMAScript\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Browser interaction replay}\label{sec:browser-method}
+The headless rjsf run hands each instance to the form as data. To test what a person can actually enter, I replay records through the rendered form in a browser. This first replay is a small, targeted complement to the data-level runs: it covers \BrowserCases{} schemas and \BrowserRecords{} records, one version of each schema. Section~\ref{sec:transition-method} extends the same harness to the real commit histories. Both generators are bundled into static pages and loaded from \texttt{file://} into the headless Chromium shell \BrowserChromiumVersion{} that Playwright \BrowserPlaywrightVersion{} installs locally \cite{playwright}; every request that is not a \texttt{file:} URL is aborted, \texttt{Math.random}, \texttt{Date.now} and \texttt{performance.now} are pinned, and the time zone and locale are fixed. A repeated run of the replay reproduced the traces byte for byte (their SHA-256 hashes are in \texttt{results/browser\_meta.json}).
+
+For each record a planner derives a generator-neutral list of actions from the schema and the record alone: choose a \texttt{oneOf} or \texttt{anyOf} branch (the first branch the record satisfies, or the one with fewest errors), set the item count of an array, add a property name under \texttt{patternProperties} or \texttt{additionalProperties}, and set a scalar, following \texttt{if}/\texttt{then}/\texttt{else} to the branch the record takes. A small adapter per generator turns each action into input: clicks on add and remove buttons and checkboxes, typed characters with one animation frame between keys, a press of Tab after each field, the date and time segments of native pickers typed as a person would, and Submit. Native \texttt{select} elements are set with Playwright's \texttt{selectOption}, which dispatches \texttt{input} and \texttt{change} from script; these are the only untrusted events, and every step that used it is marked. The page counts trusted and untrusted events, page errors and console errors. Each step records \emph{ok}, \emph{approx} (null entered as an empty field), \emph{widget changed} (the control holds a different value than typed), \emph{unenterable} or \emph{no control}. A record whose plan cannot be completed is \emph{not entered}; a replay with a page error or no submit result is a \emph{runtime failure}. Submit returns the value and the errors the generator reports, and the reference validator classifies the result as in Figure~\ref{fig:taxonomy}. When the browser's own constraint validation blocks the submit event, the blocking controls and their validity flags are recorded as the rejection. The same page also runs each generator's validator on the raw record, which separates what the validator says from what the form lets through.
+
+The replay set has \BrowserCases{} schemas: \BrowserProbeSchemas{} small probes for conditional fields (\texttt{if}/\texttt{then}/\texttt{else}, \texttt{dependentRequired}), arrays of scalars and of objects, \texttt{oneOf} over objects and scalars, \texttt{patternProperties} and map-valued \texttt{additionalProperties}, the six asserted formats, four other formats, regular-expression dialect, nullable unions, numeric keywords and \texttt{const} with \texttt{default}; and the first version of each of the \BrowserBaseSchemas{} base models with eight sampled valid and eight single-fault invalid instances. That gives \BrowserRecords{} records (\BrowserValidRecords{} valid, \BrowserInvalidRecords{} invalid), \BrowserPlanSteps{} planned actions per generator and \BrowserReplays{} replays. Both generators run with default settings, except that rjsf gets Ajv's 2020-12 class for 2020-12 schemas, as its documentation describes; JSON Editor has no draft option. A render probe mounts the last pinned snapshot of every SchemaStore file and the Petstore schemas in an empty form and records whether it renders, how many controls it shows, the ``Unsupported field'' notices and runtime errors.
+
+\subsection{Transition replay in the browser}\label{sec:transition-method}
+To see what browser forms do when a real schema changes, I replay records across all \TrTransitions{} SchemaStore transitions of Section~\ref{sec:history}, with the same pages, browser and adapters. The plan was written to a file with its SHA-256 before the first transition replay, and the rules below were fixed in the scripts before then (\texttt{docs/PROTOCOL.md}). The mechanism labels used in the text were written after the first traces; they name causes and change no outcome (\texttt{docs/DEVLOG.md}).
+
+\emph{Records.} For each transition the sampler draws 20 valid instances of the old version and 20 of the new version, with the seeds of the compatibility check in Section~\ref{sec:history}. The reference validator labels each one under both versions: \emph{both} (valid under both), \emph{stale} (an old record that the new version rejects) or \emph{new-only} (a new record that the old version rejects). The label depends on the two schemas only, never on a generator. The load set takes, per side, the first three records of each class (\TrLoadRecords{} records: \TrLoadBoth{} both, \TrLoadStale{} stale, \TrLoadNewOnly{} new-only); the typed set takes the first record of each class (\TrTypedRecords{} records).
+
+\emph{Replays.} Every record goes into the form of its own version, as a control, and into the form of the other version: old records into the new form (\emph{backward}, a stored record opened after the schema changed) and new records into the old form (\emph{forward}, a form that was not regenerated). In the \emph{load} mode the record is the form's initial data (rjsf's \texttt{formData}, JSON Editor's \texttt{startval}) and the only input is a trusted click on Submit; this is how an application opens a saved record. In the \emph{typed} mode the planner and the adapters of Section~\ref{sec:browser-method}, unchanged, enter the record through input events. A version is supported by a generator when it mounts in an empty form without a page error within 15~s, and a transition is replayed only when both of its versions are supported. A replay that exceeds the harness budget (60~s per load replay, 180~s per typed replay) is a \emph{timeout}, which is not a generator outcome.
+
+\emph{Measures.} Outcomes follow Figure~\ref{fig:taxonomy}, judged by the reference validator under the version of the form. \emph{Silent loss} is an accepted record whose stored value lost or changed at least one value of the record. For \emph{both} records the migration failure rate is the share handled exactly in their own version's form and not exactly in the other version's form; the asymmetry is the backward rate minus the forward rate. Intervals resample whole schema histories (\TrSchemas{} clusters). A second Python validator, jsonschema \TrPyJsonschema{} with its draft 2020-12 format checker and the optional format libraries of its \texttt{format-nongpl} extra, asserts all 19 formats of draft 2020-12 in every draft. It is not a complete format grammar (\texttt{email} only needs an ``@'', \texttt{regex} is Python syntax), and it classifies nothing: I report its agreement with the reference and with each generator's own validator, and the reference is left as it is.
+
+\subsection{Static markup checks}\label{sec:markup-method}
+The renderer writes HTML for a form filled with one valid instance. The checks inspect the markup only. Structural checks: every control has a name, ids are unique and references resolve, every fieldset has a legend, the form and its buttons have names, and in an error view every error with a control sets \texttt{aria-invalid} and points to a message through \texttt{aria-describedby}. Four reference checks compare the form with the \uil{full} model of the same version, leaf by leaf: a control exists, the widget class matches, required state is exposed, and each constraint appears as an attribute or in hint text. No accessibility tool was run. The checks do not cover keyboard use, focus order, contrast, zoom or screen-reader output, and passing them is not WCAG conformance. I injected seven known defects into 40 correct forms, the two error-view defects only into the 21 forms with an inspectable error view, to see whether the checks can fail; detection was \SensDropLabel{} for labels, \SensDupId{} for duplicate ids, \SensDropLegend{} for legends, \SensUnnameForm{} for the form name, \SensDropRequired{} for \texttt{required}, \SensDropDescribedby{} for error links and \SensDropInvalid{} for \texttt{aria-invalid}. The four misses on \texttt{required} are controls inside optional objects that the filled instance does not contain; the check never inspects them (\SensDropRequiredCovered{} detected when the injection targets an inspected control).
+
+\subsection{Compatibility classifier}\label{sec:classifier}
+For consecutive versions I inline references and \texttt{allOf} and compare the trees with hand-written rules. A change is \emph{backward breaking} when data valid under the old schema can become invalid, and \emph{forward breaking} for the reverse direction. The observed label is empirical: backward breaking when at least one of \NValid{} sampled old instances is invalid under the new schema, forward breaking for the reverse. A sample can miss a breaking change that it does not exercise, so measured precision is a lower bound.
+
+\subsection{Statistics}
+Rates are ratios of sums. Intervals are 95\% percentile bootstrap intervals that resample whole chains, or whole public schemas, because instances of one chain are not independent \cite{efron1979}. Comparisons of two forms are paired by chain: I report the difference with a bootstrap interval and the number of the six base models whose difference has the pooled sign. I report no $p$ values. Wilson intervals \cite{wilson1927} are used for the drift curve and for classifier precision and recall, where counts are pooled and clusters are not modelled. The analysis seed is in \texttt{results/stats.json}.
+
+\section{Subjects and Data}
+\subsection{Prototype generator}
+The generator takes a model (a JSON document and a pointer to the schema) and builds a tree of nodes: text, string, number, integer, boolean, enum, const, null, object, array, map, choice or raw. A raw node is a JSON text area used when the generator has no better control. \emph{Fill} turns a JSON value into form state, \emph{assemble} turns state back into a value, and \emph{check} validates against the constraints the tree encodes. A feature ladder varies one code path:\par
+{\raggedright
+\begin{itemize}
+\item \uil{text-only}: every property of the root object is a text box. A lower bound, not a competitor.
+\item \uil{typed}: references, types, enums, nesting and \texttt{required}.
+\item \uil{constrained}: typed plus length, range, pattern, format, item-count and uniqueness keywords, and closed objects.
+\item \uil{composed}: constrained plus \texttt{allOf}, \texttt{oneOf}, \texttt{anyOf}, type unions, \texttt{const} and map-valued \texttt{additionalProperties}.
+\item \uil{full}: composed plus preservation of properties the form does not know about.
+\end{itemize}
+Keywords no level supports are \texttt{if}/\texttt{then}/\texttt{else}, \texttt{patternProperties}, \texttt{propertyNames}, \texttt{dependentRequired}, \texttt{not}, \texttt{contains}, \texttt{prefixItems} and \texttt{minProperties}/\texttt{maxProperties}.\par}
+Recursion is cut after four reference hops and a node cap of 4000 stops very large schemas, in both cases with a raw node. The external subject is rjsf \RjsfVersion{} with Ajv \AjvVersion{}, run headless in Node: I compute the form state with \texttt{getDefaultFormState}, validate that state, and treat the form as accepting when there are no errors. There is no document object model (DOM) in this run, so typing is not modelled and each instance is supplied as data; Section~\ref{sec:browser} adds a browser replay of rjsf \BrowserRjsfVersion{} and JSON Editor \BrowserJsonEditorVersion{}.
+
+\subsection{Synthetic evolution corpus}
+Six base models of generic administrative records (inventory item, device configuration, job template, user profile, map layer, pipeline specification), three as bare JSON Schema and three as OpenAPI 3.1. The corpus uses \NOperators{} edit operators in the style of Curino et al.\ \cite{curino2008}, which add, remove, rename, tighten, loosen and restructure. A step is kept only when the result is a valid schema and the sampler still yields 15 of 20 valid instances. A chain applies \NChainSteps{} random steps; there are \NChains{} chains (\NChainVersions{} versions), and a single-edit matrix gives \NSinglePairs{} pairs. Operators are equally likely, so the edit mix is a property of my corpus.
+
+\subsection{Real schema histories}
+For \HistSchemas{} SchemaStore files (workflow, package, TypeScript configuration, Dependabot and others) I pinned every commit that touched the file from 2021-01-01 to 2025-12-01, plus the last commit before it, from a clone of the repository: \NHistCommits{} commits, \HistTransitions{} transitions between consecutive distinct contents. The commit lists and the SHA-256 of each file are committed with the data. The Swagger Petstore \cite{petstore} adds \NPetstoreUnits{} OpenAPI component schemas. Both repositories are Apache-2.0. For the form measurements I use the last pinned commit on or before each of 11 half-year dates, merging identical consecutive contents (\NPublicSnapshots{} versions). Several files use draft-04 or draft-07 vocabulary and external references. I did not rewrite them. External references become raw nodes and the oracle runs without network access.
+
+\section{Results}
+\subsection{Outcomes and the feature ladder (RQ1)}
+Table~\ref{tab:chain} and Figure~\ref{fig:levels} give the outcomes from version 1 onward. On the synthetic chains the text-only form stored \RChainTextInvalidStored{} of invalid instances and changed nearly every valid one, which is expected for a scaffold without types. The typed level handled all valid instances exactly (\RChainTypedValidExact{}) and stored \RChainTypedInvalidStored{} of invalid ones (95\% chain interval \RChainTypedInvalidStoredCI{}). Adding keyword constraints lowered that to \RChainConstrainedInvalidStored{} (\RChainConstrainedInvalidStoredCI{}), and adding composition to \RChainComposedInvalidStored{} (\RChainComposedInvalidStoredCI{}). Each step lowered stored invalid input in every base model (Table~\ref{tab:tests}). The composed and full levels store the same \RChainFullInvalidStoredK{} instances; \DependentRequiredStoredK{} violate \texttt{dependentRequired} and \FormatStoredK{} are format mutants that reach the same keyword: an optional formatted string set to the empty string is treated as unset and dropped, and the stored value then violates a \texttt{dependentRequired} that names that key.
+
+\begin{table}[t]
+\caption{Synthetic chains, versions 1 to 8, rates in percent. Stored: invalid instance accepted and stored invalid. Stale: stale record accepted and stored invalid. Exact: valid instance handled without change. Extra: valid instance with unknown properties, handled exactly. Surv.: surviving record handled exactly. Frozen: compiled at version 0. Every 3: recompiled at versions 0, 3, 6.}\label{tab:chain}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}
+\toprule
+ & Stored & Stale & Exact & Extra & Surv.\\
+ & invalid & stored & valid & exact & exact\\
+\midrule
+\input{generated/tab_chain.tex}
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_levels.pdf}
+\caption{Three outcome rates for every form, on the synthetic chains (solid) and the public histories (hatched), with 95\% intervals resampled by chain or by schema. The middle panel shows one minus the exact rate. rjsf has no stale or invalid records stored on either corpus.}\label{fig:levels}
+\end{figure*}
+
+Dropped unknown properties are a separate cost. Only the full level keeps properties it does not know about: \RChainFullExtraExact{} of instances with such properties are handled exactly, against \RChainComposedExtraExact{} for composed and \RChainConstrainedExtraExact{} for constrained forms. For a team that regenerates but does not extend its form, this is the data-loss path for fields that a newer schema or another client adds.
+
+On the public histories the picture is different (Table~\ref{tab:public}). The full level handled \RPublicFullValidExact{} of valid instances exactly (\RPublicFullValidExactCI{}) and stored \RPublicFullInvalidStored{} of invalid ones (\RPublicFullInvalidStoredCI{}), against \RChainFullInvalidStored{} on the chains. Typed and constrained forms are tied at \RPublicTypedInvalidStored{} and \RPublicConstrainedInvalidStored{}, because public constraint keywords sit under \texttt{allOf}, \texttt{oneOf}, \texttt{anyOf} or references into them, and below \uil{composed} those subtrees are raw controls. Of \PublicKwPresent{} standard constraint keyword occurrences in the last snapshots, the full level enforces \PublicKwEnforced{} (\PublicKwEnforcedShare{}) and does not enforce \PublicKwUnenforced{} (\PublicKwUnenforcedShare{}). Of those, \PublicKwUnsupported{} are keywords it does not support (among them \PublicPatternProps{} \texttt{patternProperties} and \PublicConditional{} \texttt{if}) and \PublicKwOther{} sit on nodes that fell back to raw controls. Vendor extension keywords (\PublicKwExtension{}) are excluded. Leaf coverage is \CovPublicTyped{} for typed forms and \CovPublicFull{} for composed and full forms, with a minimum of \CovPublicFullMin{}.
+
+\begin{table}[t]
+\caption{Public SchemaStore histories (\NPublicUnits{} files), rates in percent, columns as in Table~\ref{tab:chain}. Intervals are wide; see \texttt{results/summary\_correctness.csv}.}\label{tab:public}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}
+\toprule
+ & Stored & Stale & Exact & Extra & Surv.\\
+ & invalid & stored & valid & exact & exact\\
+\midrule
+\input{generated/tab_public.tex}
+\end{tabular}
+\end{table}
+
+\subsection{External generator and validator agreement (RQ2)}\label{sec:rq2}
+On the chain corpus rjsf stored \RChainRjsfInvalidStored{} of invalid input (\RChainRjsfInvalidStoredK{} of \RChainRjsfInvalidStoredN{}) because Ajv enforces keywords that the prototype does not, including \texttt{dependentRequired}. It handled \RChainRjsfValidExact{} of valid instances exactly, rejected \RChainRjsfValidReject{} and changed \RChainRjsfValidAltered{}. In a trace over all \RjsfValidTraced{} valid instances, \RjsfRejectedTraced{} were rejected and \RjsfChangedTraced{} accepted with changes. The keys that rjsf added to the form state were fixed-length arrays padded with nulls (\RjsfCauseFixedLengthArrayPaddedWithNull{}), \texttt{const} values (\RjsfCauseConstValueAdded{}) and other defaults (\RjsfCauseOther{}). The padded arrays are invalid for numeric items, so the state rjsf validates is not the record it was given. On the public histories rjsf stored \RPublicRjsfInvalidStored{} of invalid input, but it handled only \RPublicRjsfValidExact{} of valid instances exactly, rejected \RPublicRjsfValidReject{} and changed \RPublicRjsfValidAltered{}; it could not compile \NBaselineFailed{} of \NBaselineAll{} schema versions, which have external references, and those are excluded. The prototype and rjsf fail in opposite directions: the prototype lacks keyword coverage and rjsf changes the data it validates.
+
+Table~\ref{tab:agree} compares the oracle with Ajv on the same instances. On the synthetic chains they agreed on all \AgreeChainN{} instances. On public schemas they agreed on \AgreePublicRate{} of \AgreePublicN{}, and every disagreement is one where the oracle says valid and Ajv says invalid. Tracing the disagreements on valid instances (\AgreeTraced{} of them) shows that \AgreeTracedFormat{} are \texttt{format} keywords: Ajv asserts formats such as \texttt{ipv6} and \texttt{byte}, and the oracle's checker, which has six formats, ignores them (Figure~\ref{fig:agree}). Most of them come from one schema whose values must match an \texttt{anyOf} of \texttt{ipv4} and \texttt{ipv6}: the oracle accepts any string through the \texttt{ipv6} branch, so Ajv's first error names \texttt{ipv4}. Disagreements on migrated and extra instances were counted but not traced. Ajv never accepted an instance the oracle rejected. The oracle is therefore lenient on formats, so formats are under-counted among stored invalid inputs.
+
+\begin{table}[t]
+\caption{Reference validator against Ajv on all instances of the rjsf runs. Columns: instances, oracle valid and Ajv invalid, oracle invalid and Ajv valid, agreement in percent. Migrated records reuse instances of the previous version.}\label{tab:agree}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Set & n & Ref$+$/Ajv$-$ & Ref$-$/Ajv$+$ & Agree\\
+\midrule
+\input{generated/tab_agree.tex}
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_agree.pdf}
+\caption{Public schemas: agreement of the reference validator and Ajv by instance kind.}\label{fig:agree}
+\end{figure}
+
+\subsection{Browser interaction replay (RQ2)}\label{sec:browser}
+Table~\ref{tab:browser} gives the outcomes. The replays raised no page errors and no console errors on either generator. Over all replays the pages counted \BrRjsfTrustedEvents{} trusted events for rjsf and \BrJsoneditorTrustedEvents{} for JSON Editor; the untrusted ones (\BrRjsfUntrustedEvents{} and \BrJsoneditorUntrustedEvents{}) are dispatched from script, by the \BrRjsfSelectSteps{} and \BrJsoneditorSelectSteps{} \texttt{selectOption} steps and by the generators themselves. JSON Editor's own Edit JSON text area was used in \BrJsoneditorEditJsonSteps{} steps, the only route it shows for new keys when \texttt{additionalProperties} is false and \texttt{patternProperties} names the keys.
+
+\begin{table*}[t]
+\caption{Browser replay outcomes per generator and record kind (counts). NE: not entered (the plan could not be completed through the form). Silent: accepted records whose stored value lost or changed at least one value of the record.}\label{tab:browser}
+\centering\footnotesize
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+Generator & Kind & n & Exact & Altered & Rej.\ valid & NE & Rej.\ invalid & Altered to valid & Stored invalid & Silent\\
+\midrule
+\input{generated/tab_browser.tex}
+\end{tabular}
+\end{table*}
+
+\textbf{rjsf.} \BrRjsfValidExact{} of \BrowserValidRecords{} valid records were stored exactly, \BrRjsfValidAltered{} were altered and \BrRjsfValidRejectedValid{} rejected; no invalid record was stored invalid. The browser shows two mechanisms that the headless run cannot. First, an optional checkbox that is never touched stores nothing, so a record with \texttt{false} loses the key (\BrCauseRjsfAlteredUntouchedCheckboxStoresNoFalse{} records); checking and unchecking stores \texttt{false}, which a person who sees an unchecked box has no reason to do. Optional \texttt{null} values cannot be typed and are dropped (\BrCauseRjsfAlteredNullOrFalseNotStored{}), and a multiple select returns options in schema order rather than the record's order (\BrCauseRjsfAlteredMultiSelectReordersArray{}). Second, rjsf renders \texttt{required} on the inputs of an optional object that the record omits, and the browser's constraint validation then blocks Submit before rjsf runs (\BrCauseRjsfRejectedValidBrowserRequiredCheckOnAnOptionalObject{} records). The native \texttt{datetime-local} widget has minute resolution at its default step, so seconds are lost and the stored value gains milliseconds (\BrCauseRjsfAlteredDateOrTimeWidgetChangesTheValue{} altered, \BrCauseRjsfRejectedValidDateOrTimeWidgetChangesTheValue{} rejected through a \texttt{time} input that cannot hold \texttt{10:00:00Z}). rjsf adds \texttt{const} and \texttt{default} values for fields the record leaves out (\BrCauseRjsfAlteredValuesAddedForUntouchedFields{}). The remaining \BrCauseRjsfRejectedValidValidatorDialectFormatOrPattern{} rejections are validator dialect, discussed below.
+
+\textbf{JSON Editor.} \BrJsoneditorValidExact{} valid records were stored exactly, \BrJsoneditorValidAltered{} altered, \BrJsoneditorValidRejectedValid{} rejected and \BrJsoneditorValidNotEntered{} could not be entered, and \BrJsoneditorInvalidStoredInvalid{} invalid records were stored invalid. JSON Editor puts every declared property into the value, with an empty string, zero or \texttt{false} for fields the person never touched (\BrJsoneditorValidAdded{} added keys over the valid records). That alters \BrCauseJsoneditorAlteredValuesAddedForUntouchedFields{} records and causes \BrCauseJsoneditorRejectedValidValuesAddedForUntouchedFields{} of the rejections, because an empty string then fails a \texttt{pattern} or \texttt{minLength} that the record never had to meet. A \texttt{format: uuid} field is a read-only control holding a generated version-4 identifier, so a record's own identifier cannot be entered (\BrCauseJsoneditorNotEnteredReadOnlyGeneratedValueUuid{} records). JSON Editor reads \texttt{exclusiveMinimum} and \texttt{exclusiveMaximum} as the draft-04 booleans: a 2020-12 numeric bound is not enforced, so \texttt{ratio: 1} under \texttt{exclusiveMaximum: 1} was stored, and in one inventory record the zero it filled into an untouched \texttt{depth} with \texttt{exclusiveMinimum: 0} produced a new violation. Its validator has no \texttt{email} or \texttt{uri} check, so a \texttt{oneOf} whose branches differ in those formats accepted malformed addresses and URLs.
+
+Table~\ref{tab:browserfeature} breaks the outcomes down by probe family. Both generators stored the valid array, \texttt{oneOf} and \texttt{patternProperties} probes exactly. JSON Editor stored two of the four valid conditional probes exactly, because it adds an empty value for the field of the branch the record does not take; under \texttt{dependentRequired} that empty value then fails \texttt{minLength}. The differences are otherwise in what the generators let through and in the base models. No generator reported an unsupported keyword in the replay set. In the render probe rjsf mounted \BrRjsfRenderOk{} of \BrRjsfRenderSchemas{} public schemas and JSON Editor \BrJsoneditorRenderOk{}. All failures are external references: rjsf throws ``Could not find a definition'' (\BrRjsfRenderFailed{} schemas) and JSON Editor stops with ``Must set ajax option to true to load external ref'' and never becomes ready (\BrJsoneditorRenderFailed{}). rjsf showed \BrRjsfUnsupportedFields{} ``Unsupported field schema'' notices on \BrRjsfUnsupportedSchemas{} schemas, all reading ``Unknown field type undefined'', for properties whose type it could not resolve; JSON Editor showed none.
+
+\begin{table}[t]
+\caption{Browser replay by probe family: valid records stored exactly and invalid records accepted (stored invalid or altered into a valid value), over records.}\label{tab:browserfeature}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{rjsf} & \multicolumn{2}{c}{JSON Editor}\\
+Family & Exact & Accepted inv. & Exact & Accepted inv.\\
+\midrule
+\input{generated/tab_browser_feature.tex}
+\end{tabular}
+\end{table}
+
+\textbf{Validator differences.} Table~\ref{tab:browservalidators} compares the reference verdict with each generator's own validator on the raw record. rjsf's Ajv agreed on \BrRjsfValidatorAgree{} of \BrowserRecords{} records and never accepted a record the reference rejects. It rejected \BrRjsfValidatorRefValidRejected{} records the reference accepts, for two reasons. The reference asserts only the six formats it shares with the prototype, while \texttt{@rjsf/validator-ajv8} registers \texttt{ajv-formats}, which also asserts \texttt{hostname}, \texttt{ipv6}, \texttt{time} and \texttt{uri-reference}. And \texttt{\textbackslash d} and \texttt{\textbackslash w} in Python's \texttt{re} match Unicode digits and letters, while ECMAScript matches ASCII only, so \texttt{\textbackslash u0661\textbackslash u0662\textbackslash u0663} and \texttt{caf\'e} pass the reference and fail Ajv. JSON Editor's validator agreed on \BrJsoneditorValidatorAgree{} records. It rejected \BrJsoneditorValidatorRefValidRejected{} records the reference accepts: it accepts only RFC~4122 version 1 to 5 identifiers (\texttt{[1-5]} in the third group and \texttt{[89ab]} in the fourth), which none of the sampler's random hexadecimal identifiers are, and it shares the \texttt{hostname}, \texttt{ipv6}, \texttt{time} and pattern differences above. It accepted \BrJsoneditorValidatorRefInvalidAccepted{} records the reference rejects: no \texttt{email} or \texttt{uri} check, no calendar check on \texttt{date} (\texttt{2023-02-30}), \texttt{2024-02-29 10:00} as a date-time, the draft-04 reading of \texttt{exclusiveMaximum}, and the \texttt{oneOf} cases that follow from the missing format checks. The reference is therefore lenient on formats compared with Ajv, stricter than JSON Editor on formats and on numeric bounds, and wider than both on \texttt{\textbackslash d} and \texttt{\textbackslash w}.
+
+\begin{table}[t]
+\caption{Disagreements between the reference validator and each generator's own validator on the raw browser records, by the keyword that differs. Ref$+$/Gen$-$: reference valid, generator rejects; Ref$-$/Gen$+$: the reverse.}\label{tab:browservalidators}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lllr}
+\toprule
+Generator & Direction & Keyword & n\\
+\midrule
+\input{generated/tab_browser_validators.tex}
+\end{tabular}
+\end{table}
+
+\subsection{Drift and migration (RQ3)}
+A form frozen at the first version handled \DriftFrozenStepOne{} of valid records inexactly after one edit and \DriftFrozenStepEight{} after eight (Figure~\ref{fig:drift}); the least-squares slope is \SlopeFrozen{} percentage points per edit (interval \SlopeFrozenCI{}). Most failures are valid records that the old form rejects (\DriftFrozenStepEightRej{} at step eight). The frozen form also stored \RChainFrozenInvalidStored{} of invalid input, against \RChainFullInvalidStored{} regenerated, and accepted and stored \RChainFrozenMigratedBadStored{} of stale records. Refreshing every three versions removes the accumulation but not the error: the rate returns to zero at versions 3 and 6 and rises between them, with a worst point of \DriftLagThreeMax{} at step \DriftLagThreeMaxStep{}. Across base models the frozen form's step-eight rate ranges from \DriftFrozenModelsMin{} to \DriftFrozenModelsMax{}. On the public histories a frozen form handled \RPublicFrozenValidExact{} of valid records exactly.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_drift.pdf}
+\caption{Valid records not handled exactly, by number of schema edits after version 0, with Wilson 95\% intervals pooled over chains.}\label{fig:drift}
+\end{figure}
+
+Table~\ref{tab:ops} lists the single-edit pairs by operator. A frozen form failed on valid records for \NOpsFrozenHarmful{} operators at a rate of at least 20\% and was unaffected for \NOpsFrozenHarmless{}. The harmful operators loosen or restructure: widening a type (\OpWidenTypeFrozen{}), renaming a property (\OpRenamePropertyFrozen{}), widening a scalar to a \texttt{oneOf} (\OpWidenToOneofFrozen{}) and loosening a range (\OpLoosenRangeFrozen{}). Tightening operators leave valid records fine but make the old form store invalid ones (a new required property: \OpAddRequiredPropertyFrozenStored{} of invalid instances stored). Three operators need no control edit (\ZeroEditOps{}).
+
+In the regenerated form, stale records are mostly rejected: for the full level \RChainFullMigratedBadStored{} were stored invalid, and a further share were accepted after a change. The changed ones come from enum values removed from an optional field: the form cannot show the old value, leaves the field empty and accepts the record without it. Nothing tells the user. I did not implement a warning for this case.
+
+\begin{table*}[t]
+\caption{Single-edit matrix. Frozen not exact: valid instances of the new version that the form frozen at the base version does not handle exactly; Frozen stored: invalid instances it stores (percent). Edits: mean controls added, removed or changed in the full form model. Backward: rule-based prediction and sampled observation that old data can become invalid (percent of pairs).}\label{tab:ops}
+\centering\footnotesize
+\begin{tabular}{llrrrrr}
+\toprule
+Operator & Family & Pairs & Frozen not exact & Frozen stored & Edits & Backward pred./obs.\\
+\midrule
+\input{generated/tab_ops.tex}
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\columnwidth]{fig_ops.pdf}
+\caption{Effect of one edit on a form frozen at the base version, by operator.}\label{fig:ops}
+\end{figure}
+
+\subsection{Real histories: edit mix and compatibility rules (RQ4)}\label{sec:history}
+I classified the changes between consecutive commits of the SchemaStore files (\HistTransitions{} transitions, \HistChanges{} changes) with the rule-based differ and assigned them to the operator families (Table~\ref{tab:history}, Figure~\ref{fig:mix}). Additive changes are the largest family by mean per-transition share (\HistMeanAdditive{}) and appear in \HistAnyAdditive{} of transitions. Unsupported keywords are \HistMeanUnsupported{} of changes against \HistSynthUnsupported{} in the synthetic chains, annotation changes \HistMeanAnnotation{} against \HistSynthAnnotation{}, and tightening \HistMeanTightening{} against \HistSynthTightening{}. Weighting the single-edit results by these mixes gives an expected share of valid records not handled exactly by a form frozen at the base version of \ReweightFneUniform{} (equal weight per operator), \ReweightFneSynth{} (chain mix) and \ReweightFnePublic{} (real mix, interval \ReweightFnePublicCI{}); stored-invalid shares are \ReweightFisUniform{}, \ReweightFisSynth{} and \ReweightFisPublic{}. The headline drift numbers are not sensitive to the mix. The real mix puts \HistMeanUnsupported{} of changes in a family with a single synthetic operator that has no effect on the forms, so it understates the effect of real unsupported keywords.
+
+\begin{table}[t]
+\caption{Operator families. Ops: synthetic operators. Synth.: share of chain steps. Pub.\ mean and pooled: share of changes in real commits, as a mean per transition and pooled (percent). Trans.: real transitions containing the family. Frozen: mean share of valid records not handled exactly after one change of that family.}\label{tab:history}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Family & Ops & Synth. & Pub. mean & Pub. pooled & Trans. & Frozen\\
+\midrule
+\input{generated/tab_history.tex}
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_mix.pdf}
+\caption{Share of changes by operator family in the synthetic chains and in real SchemaStore commits.}\label{fig:mix}
+\end{figure}
+
+Table~\ref{tab:histcompat} replays the rule-based classifier on the real transitions against sampled instances of both versions. For backward-breaking changes recall was \HistCompatBackwardRecall{} (\HistCompatBackwardRecallCI{}) and precision \HistCompatBackwardPrecision{} (\HistCompatBackwardPrecisionCI{}); for forward-breaking changes recall was \HistCompatForwardRecall{} (\HistCompatForwardRecallCI{}) and precision \HistCompatForwardPrecision{} (\HistCompatForwardPrecisionCI{}). On the synthetic single edits the backward precision was higher, \CompatSingleBackwardPrecision{} (\CompatSingleBackwardPrecisionCI{}), and recall was \CompatSingleBackwardRecall{}. Real commits are harder for the rules. They over-predict breakage, and the sampler seldom exercises the new constraint, which also makes measured precision a lower bound. Recall is similar in both directions on real commits and on synthetic edits.
+
+\begin{table}[t]
+\caption{Rule-based classifier against sampled observation on real commit transitions (transitions with at least one sampled instance). Precision and recall in percent with Wilson 95\% intervals.}\label{tab:histcompat}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrcc}
+\toprule
+Direction & n & TP & FP & FN & TN & Prec. & Rec.\\
+\midrule
+\input{generated/tab_histcompat.tex}
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Paired differences over chains (first minus second), in percentage points, with a 95\% chain-resampled interval and the number of base models whose difference has the pooled sign.}\label{tab:tests}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{3.9cm}p{3.0cm}c}
+\toprule
+Comparison & Diff. [CI] & Models\\
+\midrule
+\input{generated/tab_tests.tex}
+\end{tabular}
+\end{table}
+
+\subsection{Real transitions in the browser (RQ2, RQ3)}\label{sec:transitions}
+Table~\ref{tab:transitions} and Figure~\ref{fig:transitions} give the outcomes of the transition replay. Of the \TrTransitions{} transitions, \TrNoChange{} have no change the differ recognises, \TrAnnotationOnly{} change annotations only, \TrAdditive{} only add properties or annotations and \TrOtherChange{} make other changes; \TrWithoutRecords{} transitions yielded no record that the reference accepts under both versions or under its own version only. rjsf mounted \TrRjsfVersionsRendered{} of \TrVersions{} schema versions and JSON Editor \TrJsoneditorVersionsRendered{}; every failure is an external reference or, for \TrJsoneditorRenderTimeouts{} JSON Editor versions of \texttt{package}, a mount that did not finish in 15~s. That leaves \TrRjsfSupported{} supported transitions for rjsf and \TrJsoneditorSupported{} for JSON Editor; the \TrRjsfUnsupported{} and \TrJsoneditorUnsupported{} unsupported ones come from \TrRjsfUnsupportedSchemaList{} (rjsf) and the same files plus \texttt{compilerconfig} (JSON Editor). The load mode made \TrRjsfLoadReplays{} replays for rjsf and \TrJsoneditorLoadReplays{} for JSON Editor, the typed mode \TrRjsfTypedReplays{} and \TrJsoneditorTypedReplays{}. Load replays used \TrRjsfLoadTrustedEvents{} and \TrJsoneditorLoadTrustedEvents{} trusted events and no untrusted one; typed replays used \TrRjsfTypedTrustedEvents{} and \TrJsoneditorTypedTrustedEvents{} trusted events, and the untrusted ones (\TrRjsfTypedUntrustedEvents{} and \TrJsoneditorTypedUntrustedEvents{}) come from \texttt{selectOption} steps and from the generators.
+
+\begin{table*}[t]
+\caption{Transition replay over the SchemaStore histories (supported transitions only). Valid: records valid under the version of the form; Exact, Altered, Silent (accepted with a lost or changed value), Rej.\ valid and NE (not entered) are percent of them. Invalid: stale records in the new form and new-only records in the old form; Stored and To valid (accepted after a change that makes them valid) are percent of them. Fail: runtime failures and timeouts, excluded from the rates.}\label{tab:transitions}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrrrrrrr}
+\toprule
+Generator, mode & Record and form & Valid & Exact & Altered & Silent & Rej.\ valid & NE & Invalid & Stored & To valid & Fail\\
+\midrule
+\input{generated/tab_transitions.tex}
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_transitions.pdf}
+\caption{Transition replay: outcome shares for records valid under both versions (left) and for stale and new-only records in the other version's form (right).}\label{fig:transitions}
+\end{figure*}
+
+\textbf{Opening a stored record (load mode).} JSON Editor stored \TrJsoneditorLoadOwnOldExact{} of old records exactly in the old form and \TrJsoneditorLoadCrossBackwardExact{} in the new form. The rest were silent: \TrJsoneditorLoadCrossBackwardSilentLoss{} of valid records were accepted with a changed value, almost all in \texttt{github-workflow}, where the sampled \texttt{runs-on} strings contain line breaks inside \texttt{\$\{\{ \}\}} expressions and the value JSON Editor returns has them removed. Stale records show the failure the taxonomy is built for. Of the stale records opened in the new form, JSON Editor stored \TrJsoneditorLoadCrossBackwardStoredInvalid{} as they were and accepted \TrJsoneditorLoadCrossBackwardAlteredToValid{} after changing them into a valid value; of the new-only records opened in the old form it stored \TrJsoneditorLoadCrossForwardStoredInvalid{} and changed \TrJsoneditorLoadCrossForwardAlteredToValid{}. The changes are the editor's own repairs, read from the traces: a value outside an \texttt{enum} becomes another allowed value (\texttt{postgresql11} becomes \texttt{docker} in \texttt{appveyor} services), a number where a string is expected becomes its text, a \texttt{oneOf} or \texttt{anyOf} value is rebuilt in another branch (a string image name becomes \texttt{["macOS"]}, an object becomes its JSON text), and a key that \texttt{additionalProperties: false} forbids is dropped. The record is saved without an error and differs from the one the person opened.
+
+rjsf failed in the other direction. It handled \TrRjsfLoadOwnOldExact{} of old records exactly in their own form and \TrRjsfLoadCrossBackwardExact{} in the new form, and it rejected most of the rest. \TrRjsfLoadCompileErrorSchemas{} of the 18 files declare draft-04 or use the draft-04 \texttt{id} keyword, which the default \texttt{@rjsf/validator-ajv8} cannot compile, so every submit on them fails with an empty error; on the schemas it can compile rjsf handled \TrRjsfLoadOwnOldExactCompiled{} of old records exactly in the old form. Most other rejections are the browser's own \texttt{required} check on inputs of optional objects that the record leaves out (\TrCauseRjsfLoadBrowserRequiredCheckOnAnOmittedOptionalObject{} replays), the mechanism of Section~\ref{sec:browser}. The altered records gained the schema's \texttt{default} values for fields they leave out (\texttt{version: "*"} in \texttt{cargo}, \texttt{false} flags in \texttt{helmfile}), which loses nothing of the record (silent loss \TrRjsfLoadCrossBackwardSilentLoss{}). rjsf accepted no stale record unchanged in the new form, accepted \TrRjsfLoadCrossBackwardAlteredToValid{} after a change, and stored \TrRjsfLoadCrossForwardStoredInvalid{} of new-only records in the old form, a single \texttt{github-workflow} record.
+
+\textbf{Migration asymmetry.} Table~\ref{tab:transitionpairs} pairs each record valid under both versions with itself in the two forms. A record handled exactly in its own form was mishandled in the other form in \TrRjsfLoadFailBackward{} of backward pairs for rjsf (\TrRjsfLoadFailBackwardN{} of \TrRjsfLoadFailBackwardPairs{}, interval \TrRjsfLoadFailBackwardCI{}) and \TrRjsfLoadFailForward{} of forward pairs, and in \TrJsoneditorLoadFailBackward{} and \TrJsoneditorLoadFailForward{} for JSON Editor. The backward-minus-forward difference is \TrRjsfLoadAsym{} percentage points for rjsf (\TrRjsfLoadAsymCI{}) and \TrJsoneditorLoadAsym{} for JSON Editor (\TrJsoneditorLoadAsymCI{}); I find no asymmetry. For records valid under both versions, which version's form opens them hardly matters; whether the form handles the record at all matters far more, and that is decided by the generator and the schema, not by the change. Some of the pairs that differ come from transitions where the differ sees no change, which shows that the differ does not see every change that matters to a form.
+
+\begin{table}[t]
+\caption{Paired migration effect for records valid under both versions: pairs, records exact in their own form and not exact in the other form, rate in percent with a 95\% interval over schema histories, and backward minus forward in percentage points.}\label{tab:transitionpairs}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrrlrrll}
+\toprule
+ & \multicolumn{3}{c}{Backward} & \multicolumn{3}{c}{Forward} & \\
+ & n & Fail & Rate & n & Fail & Rate & B$-$F\\
+\midrule
+\input{generated/tab_transition_pairs.tex}
+\end{tabular}
+\end{table}
+
+\textbf{Typing a record (typed mode).} Real records are hard to enter. rjsf completed the plan for few records: \TrRjsfTypedOwnOldNotEntered{} of old records could not be entered into their own form, because the form offers no way to add a property name under \texttt{additionalProperties} or \texttt{patternProperties} (\TrCauseRjsfTypedPropertyNameCannotBeAdded{} replays) or shows no control for a value (\TrCauseRjsfTypedNoControlForAValue{}). Only \TrRjsfTypedOwnOldExact{} were stored exactly. JSON Editor let more records be entered (\TrJsoneditorTypedOwnOldNotEntered{} not entered) but stored as few exactly (\TrJsoneditorTypedOwnOldExact{}), mostly because it writes values for the fields a record leaves out (\TrJsoneditorTypedOwnOldAltered{} altered); in the new form it stored \TrJsoneditorTypedCrossBackwardStoredInvalid{} of the typed stale records and changed \TrJsoneditorTypedCrossBackwardAlteredToValid{} into valid values, and most of the others could not be entered. The migration failure rates in the typed mode are \TrRjsfTypedFailBackward{} and \TrRjsfTypedFailForward{} for rjsf and \TrJsoneditorTypedFailBackward{} and \TrJsoneditorTypedFailForward{} for JSON Editor. Typed replays of old records in their own form hit the harness budget \TrRjsfTypedOwnOldTimeoutN{} times for rjsf and \TrJsoneditorTypedOwnOldTimeoutN{} times for JSON Editor; these are reported as timeouts and excluded from the rates. In the typed mode the record has to be entered before it can be lost, so the typed results mostly measure what the forms let a person enter.
+
+\textbf{Repeatability.} Unlike the small replay of Section~\ref{sec:browser}, the transition replay is not byte-for-byte repeatable. I ran the \TrRepeatGenerator{} load step a second time: \TrRepeatChanged{} of \TrRepeatReplays{} replays (\TrRepeatChangedShare{}) changed outcome, all but \TrRepeatBetweenOutcomes{} of them between a generator outcome and a timeout or a Submit button that was not clickable within 3~s. Large schemas mount slowly when many replays share the machine, and those replays fall into the excluded classes. The exact, altered and rejected-valid rates of valid records moved by at most \TrRepeatMaxShift{} percentage points, well inside their intervals.
+
+\textbf{Validators.} Table~\ref{tab:transitionvalidators} compares the verdicts on every load replay. The strict format oracle agreed with the reference on \TrStrictAgree{} of the \TrStrictPairs{} record and version pairs of the plan. It never accepted a record the reference rejects, and it rejected \TrStrictRefOnly{} that the reference accepts, all through \TrStrictKeywords{}: \texttt{appveyor} host values that must be \texttt{ipv4} or \texttt{ipv6}, which the reference passes through its unchecked \texttt{ipv6} branch, the same mechanism as the Ajv disagreements of Section~\ref{sec:rq2}. rjsf's Ajv and JSON Editor's validator disagree with the reference and the strict oracle in both directions; the table gives the counts. The reference stays the definition of a correct outcome, so format faults are under-counted here too.
+
+\begin{table}[t]
+\caption{Validator verdicts on the load replays (record, form version): n, valid under the first only, valid under the second only, and agreement in percent. Generator: rjsf's Ajv or JSON Editor's validator on the raw record; replays whose schema the generator's validator cannot compile are excluded.}\label{tab:transitionvalidators}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrr}
+\toprule
+Generator & Pair & n & First & Second & Agree\\
+\midrule
+\input{generated/tab_transition_validators.tex}
+\end{tabular}
+\end{table}
+
+\subsection{What the samples reach}
+Sampling coverage bounds every correctness number. After the sampler changes (Section~\ref{sec:method}) it yields instances for all \PublicSchemasContributing{} public schemas (per-schema yield in Table~S1 of the supplementary material); the exceptions are two versions of \texttt{dependabot-2.0}. Of \PublicFailedAttempts{} failed attempts, \PublicFailOracleRequired{} are samples that the oracle rejects for a missing required property under a constraint-only composition, \PublicFailOracleNot{} violate \texttt{not}, \PublicFailOracleEnum{} violate \texttt{enum} and \PublicFailSamplerBranchExclusivity{} are \texttt{oneOf} branches that could not be made exclusive. Even so, \ExPublicOptOmitted{} of \ExPublicOptTotal{} optional property positions (\ExPublicOptOmittedShare{}) never appear in a kept instance, \ExPublicOptOmittedDeep{} of them below the sampler's depth limit of four, and \ExPublicKwTypeShare{} of keyword types per version are violated by at least one mutant (\ExPublicKwOccShare{} by occurrence). On the chains, \ExChainOptOmittedShare{} of optional positions are omitted and \ExChainKwTypeShare{} of keyword types are exercised. The public results therefore describe the exercised, shallow part of each schema.
+
+
+\subsection{Static markup checks}\label{sec:markup}
+Table~\ref{tab:markup} gives pass rates over the chain corpus. The structural checks (names, ids, legends, form name, error announcement) pass at every level because one renderer produces all markup. This says something about my renderer and nothing about generated forms in general. What changes with the level is how much of the schema reaches the markup. The text-only form has a control for \AChainTextPresent{} of the reference leaves and exposes \AChainTextConstraints{} of constraints; the typed form exposes \AChainTypedConstraints{}, the constrained form \AChainConstrainedConstraints{} and the full form \AChainFullConstraints{}. A form frozen at the first version exposes \AChainFrozenConstraints{}. rjsf's markup exposes \AChainRjsfConstraints{} of the constraints under my definition and fails the id check (\AChainRjsfIds{}) because \RjsfDangling{} of \RjsfDanglingTokens{} \texttt{aria-describedby} tokens in a sample of \RjsfDanglingForms{} forms name elements that are not rendered. I did not trace which constraints rjsf omits.
+
+\begin{table}[t]
+\caption{Static structure and constraint exposure checks on chain forms, pass rate in percent. Control: reference leaf has a control. Widget: widget class matches. Req.: required state exposed. Constr.: constraints exposed. Name, Ids, Group, Err.: structural checks.}\label{tab:markup}
+\centering\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{lcccccccc}
+\toprule
+ & Control & Widget & Req. & Constr. & Name & Ids & Group & Err.\\
+\midrule
+\input{generated/tab_markup.tex}
+\end{tabular}
+\end{table}
+
+\section{Threats to Validity}\label{sec:threats}
+\textbf{Circularity.} I wrote the generator, the sampler and the edit operators, and the sampler encodes what I think the keywords mean. The 100\% exact result of the full level on synthetic chains is a consistency check, not evidence that the generator is correct. The public histories and rjsf are independent evidence. Only the public data and the validator agreement test the oracle against something I did not write.
+
+\textbf{Oracle.} The oracle is one Python library with six format functions that the generator shares (Table~\ref{tab:validators}). Ajv asserts formats the oracle ignores, so format violations are under-counted among stored invalid inputs; the trace covers valid instances only. On the transition records a second Python validator that asserts every draft 2020-12 format rejected \TrStrictRefOnly{} of \TrStrictPairs{} record and version pairs the reference accepts and accepted none it rejects; I report it next to the reference and did not change the reference to match it or Ajv. Python regular expressions are not ECMA-262: \texttt{\textbackslash d} and \texttt{\textbackslash w} match Unicode characters in the oracle and ASCII in both browser generators, so a few records the oracle calls valid are refused by them. The agreement check covers the rjsf runs: \NBaselineAll{} versions, of which \NBaselineFailed{} were not compiled by Ajv.
+
+\textbf{Sampling.} Instances are sampled and mutated, not collected from real systems. Mutants are single faults at random sites, with type faults frequent, and real mistakes differ. The sampler leaves most optional positions of public schemas unvisited, and two versions of \texttt{dependabot-2.0} yield none.
+
+\textbf{Corpora.} Six base models underlie all synthetic results, so differences between models matter more than the chain intervals suggest; I report the number of base models that share the pooled sign. Operators are equally likely. The real histories cover \HistSchemas{} configuration schemas from one repository, chosen because they have long histories, and commit granularity differs from release granularity.
+
+\textbf{Baselines.} Frozen and periodically refreshed forms are idealised stand-ins for hand maintenance; no maintenance effort was measured, and control edits are a proxy. The large rjsf run is headless with data supplied directly. The first browser replay covers \BrowserCases{} schemas and \BrowserRecords{} records per generator, one version each. The transition replay covers the public histories but not the synthetic chains; its records are sampled, not real configuration files, and the shallow, mostly random strings of the sampler drive several mechanisms, such as line breaks inside expressions. It is limited to the transitions whose two versions mount (\TrRjsfSupported{} for rjsf, \TrJsoneditorSupported{} for JSON Editor), so files with external references are missing, and rjsf's default validator cannot compile the draft-04 files, which dominates its rejections; a validator configured for draft-04 would probably change those numbers. The load mode sets the record as initial data, which is how an application opens a saved record but skips typing; the typed mode is limited by what the adapters can enter, and timeouts are excluded rather than counted as failures. Two external generators on default settings are a small sample of existing tools. The adapters are mine: they enter values the way I would, a native \texttt{select} is set from script, and an untouched checkbox is left untouched, which is why rjsf loses explicit \texttt{false}. A different entry policy (toggling every checkbox, typing into the Edit JSON area everywhere) would change some outcome classes. One browser engine was used.
+
+\textbf{Markup checks.} The checks are static and are not an accessibility evaluation. The browser replay uses keyboard and pointer input to enter data; it does not test keyboard-only operation, focus order or assistive technology, and no accessibility tool was run. The \texttt{required} check inspects only leaves present in the filled instance. For rjsf I skip widget class and error view.
+
+\textbf{Analysis plan.} The analysis was not pre-registered. Design changes made during development are listed in \texttt{docs/DEVLOG.md}, and every reported number comes from a complete run of the final code.
+
+\section{Conclusion}
+The outcome taxonomy and the replay method let a reader see failures that a pass rate hides: the typed and constrained levels store invalid input, a frozen form rejects an increasing share of valid input, and a regenerated form can still drop or alter a record without an error. The prototype's full level and rjsf fail in opposite directions on public schemas, in unsupported keywords and in changed valid data, and the reference validator's agreement with Ajv shows where the oracle itself is lenient. On the small browser replay set, entering records through input events adds failures that no data-level run shows: untouched checkboxes, browser-level \texttt{required} on optional objects, native date and time widgets, and empty values that a generator writes for fields nobody touched. Across the real SchemaStore transitions, the two browser generators fail in opposite ways: JSON Editor changes stale records into valid ones without a word, and rjsf refuses most records, valid or not. For records valid under both versions, opening them in the other version's form changed almost nothing in either direction. Real commit histories support the synthetic drift numbers across edit mixes but are harder on cheap compatibility rules. The numbers belong to my prototype, the two external generators at the versions tested and these schemas. The method, the taxonomy and the replication package are what transfer.

@@ -1,0 +1,14 @@
+generator,outcome,cause,records
+jsoneditor,altered,values added for untouched fields,16
+jsoneditor,not_entered,read-only generated value (uuid),9
+jsoneditor,rejected_valid,date or time widget changes the value,2
+jsoneditor,rejected_valid,validator dialect (format or pattern),2
+jsoneditor,rejected_valid,values added for untouched fields,28
+rjsf,altered,date or time widget changes the value,3
+rjsf,altered,multi-select reorders array,3
+rjsf,altered,null or false not stored,3
+rjsf,altered,untouched checkbox stores no false,8
+rjsf,altered,values added for untouched fields,4
+rjsf,rejected_valid,browser required check on an optional object,8
+rjsf,rejected_valid,date or time widget changes the value,2
+rjsf,rejected_valid,validator dialect (format or pattern),5

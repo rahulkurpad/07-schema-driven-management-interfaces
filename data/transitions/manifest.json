@@ -1,0 +1,31 @@
+{
+ "change_class": {
+  "additive": 80,
+  "annotation_only": 26,
+  "no_change": 92,
+  "other_change": 282
+ },
+ "load_per_class": 3,
+ "pool": 20,
+ "records": {
+  "load": {
+   "all": 3276,
+   "both": 2771,
+   "new_only": 388,
+   "stale": 117
+  },
+  "typed": {
+   "all": 1113,
+   "both": 929,
+   "new_only": 139,
+   "stale": 45
+  }
+ },
+ "schemas": 18,
+ "seeds": "hist:<schema>:<k>:old and hist:<schema>:<k>:new, as in scripts/public_history.py",
+ "sha256": "3eecea8cb262c4c29c36abd9701c609888818222298253dc5b3452aabf05ff9c",
+ "transitions": 480,
+ "transitions_without_records": 11,
+ "typed_per_class": 1,
+ "versions": 498
+}

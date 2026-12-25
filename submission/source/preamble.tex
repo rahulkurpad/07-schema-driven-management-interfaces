@@ -1,0 +1,25 @@
+% Packages, generated macros and figure styles shared by paper.tex (preprint layout) and paper_access.tex (IEEE Access).
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[hidelinks]{hyperref}
+\input{generated/macros.tex}
+\graphicspath{{figures/}}
+\newcommand{\uil}[1]{\textit{#1}}
+% Long keyword names in \texttt cannot hyphenate; let lines stretch instead of running into the margin.
+\setlength{\emergencystretch}{3em}
+
+\tikzset{
+  box/.style={draw, rounded corners=1.5pt, align=center, font=\scriptsize, inner sep=3pt, minimum height=0.8cm, fill=white},
+  good/.style={box, fill=green!10},
+  warn/.style={box, fill=orange!15},
+  bad/.style={box, fill=red!12},
+  arr/.style={-{Stealth[length=4pt]}, line width=0.5pt},
+  lab/.style={font=\scriptsize\itshape, inner sep=1pt}
+}

@@ -1,0 +1,12 @@
+{
+ "failed_versions": 25,
+ "failure_messages": [
+  "Could not find a definition for compilerdefaults-schema.json#/definitions/less.",
+  "Could not find a definition for https://json.schemastore.org/compilerdefaults.json#/definitions/less.",
+  "Could not find a definition for https://json.schemastore.org/eslintrc.json.",
+  "Could not find a definition for https://json.schemastore.org/partial-black.json.",
+  "Could not find a definition for https://json.schemastore.org/partial-cibuildwheel.json."
+ ],
+ "units": 138,
+ "versions": 1220
+}

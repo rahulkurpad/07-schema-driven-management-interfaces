@@ -1,0 +1,24 @@
+{
+  "name": "schemaui-browser-replay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser interaction replay for study 07: react-jsonschema-form and JSON Editor driven through a local headless Chromium. No network service is used at run time.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@json-editor/json-editor": "2.17.4",
+    "@rjsf/core": "6.11.1",
+    "@rjsf/utils": "6.11.1",
+    "@rjsf/validator-ajv8": "6.11.1",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

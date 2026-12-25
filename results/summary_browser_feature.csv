@@ -1,0 +1,29 @@
+generator,feature,kind,records,exact,altered,rejected_valid,rejected_invalid,altered_to_valid,stored_invalid,not_entered,runtime_failure,silent_loss,native_blocked,steps,select_steps,trusted_events
+jsoneditor,array,invalid,6,0,0,0,3,1,0,2,0,1,0,16,0,157
+jsoneditor,array,valid,3,3,0,0,0,0,0,0,0,0,0,11,0,140
+jsoneditor,base model,invalid,48,0,0,0,29,0,2,17,0,3,0,751,128,13248
+jsoneditor,base model,valid,48,2,14,24,0,0,0,8,0,5,0,633,153,10957
+jsoneditor,conditional,invalid,4,0,0,0,4,0,0,0,0,0,0,6,3,65
+jsoneditor,conditional,valid,4,2,1,1,0,0,0,0,0,0,0,7,2,116
+jsoneditor,format,invalid,7,0,0,0,6,0,0,1,0,0,0,7,0,165
+jsoneditor,format,valid,9,1,0,7,0,0,0,1,0,1,0,18,0,470
+jsoneditor,oneOf,invalid,4,0,0,0,2,0,2,0,0,0,0,8,4,103
+jsoneditor,oneOf,valid,4,4,0,0,0,0,0,0,0,0,0,8,5,123
+jsoneditor,patternProperties,invalid,3,0,0,0,1,2,0,0,0,2,0,6,0,167
+jsoneditor,patternProperties,valid,3,3,0,0,0,0,0,0,0,0,0,8,0,179
+jsoneditor,type,invalid,7,0,0,0,3,3,1,0,0,3,0,8,0,150
+jsoneditor,type,valid,5,4,1,0,0,0,0,0,0,0,0,9,2,149
+rjsf,array,invalid,6,0,0,0,5,0,0,1,0,1,2,16,0,159
+rjsf,array,valid,3,3,0,0,0,0,0,0,0,0,0,11,0,137
+rjsf,base model,invalid,48,0,0,0,32,3,0,13,0,10,34,751,92,13333
+rjsf,base model,valid,48,22,19,7,0,0,0,0,0,19,7,633,114,11316
+rjsf,conditional,invalid,4,0,0,0,4,0,0,0,0,0,1,6,3,65
+rjsf,conditional,valid,4,4,0,0,0,0,0,0,0,0,0,7,2,115
+rjsf,format,invalid,7,0,0,0,6,1,0,0,0,1,2,7,0,171
+rjsf,format,valid,9,1,1,7,0,0,0,0,0,1,2,18,0,524
+rjsf,oneOf,invalid,4,0,0,0,4,0,0,0,0,0,4,8,4,106
+rjsf,oneOf,valid,4,4,0,0,0,0,0,0,0,0,0,8,5,122
+rjsf,patternProperties,invalid,3,0,0,0,2,0,0,1,0,0,0,6,0,140
+rjsf,patternProperties,valid,3,3,0,0,0,0,0,0,0,0,0,8,0,175
+rjsf,type,invalid,7,0,0,0,5,2,0,0,0,2,0,8,0,152
+rjsf,type,valid,5,3,1,1,0,0,0,0,0,0,1,9,1,155

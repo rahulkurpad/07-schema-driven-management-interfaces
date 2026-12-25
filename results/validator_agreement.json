@@ -1,0 +1,42 @@
+{
+ "causes": {
+  "ref_valid_ajv_invalid": [
+   {
+    "keyword": "format:ipv4",
+    "n": 333,
+    "study": "public"
+   },
+   {
+    "keyword": "format:byte",
+    "n": 153,
+    "study": "public"
+   },
+   {
+    "keyword": "type",
+    "n": 3,
+    "study": "public"
+   }
+  ]
+ },
+ "chain": {
+  "agreement": 1.0,
+  "disagree_ref_invalid_ajv_valid": 0,
+  "disagree_ref_valid_ajv_invalid": 0,
+  "hi": 1.0,
+  "lo": 0.999963676498204,
+  "n": 105753
+ },
+ "drafts": {
+  "chain:2020-12": 105753,
+  "public:draft-04": 5325,
+  "public:draft-07": 5740
+ },
+ "public": {
+  "agreement": 0.9558065973791233,
+  "disagree_ref_invalid_ajv_valid": 0,
+  "disagree_ref_valid_ajv_invalid": 489,
+  "hi": 0.9594804582973732,
+  "lo": 0.9518163596692198,
+  "n": 11065
+ }
+}

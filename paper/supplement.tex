@@ -1,0 +1,38 @@
+% Supplementary material for the IEEE Access submission (IEEEtran, builds with tectonic).
+\documentclass[journal,onecolumn]{IEEEtran}
+\input{preamble.tex}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\begin{document}
+\title{Supplementary Material for ``Measuring Silent Failures in Schema-Generated Forms: An Outcome Taxonomy and Replay Method for Schema Evolution''}
+\author{Rahul~Kurpad}
+\maketitle
+
+This supplement holds the per-schema sampler yield that the main text summarises in the subsection on what the samples reach, and the per-schema results of the transition replay. Like every table in the article, it is generated from \texttt{results/summary\_public\_yield.csv} by \texttt{scripts/make\_macros.py}. The replication package contains the code, the corpus, the pinned public histories and every raw and summary result file.
+
+\begin{table}[h]
+\caption{Sampler yield per public schema. Vers.: versions. Zero: versions with no kept instance. Att.: attempts. Kept: instances kept. Yield: kept over attempts (percent). Cause: most frequent failure.}\label{tab:yield}
+\centering\small
+\begin{tabular}{lrrrrrl}
+\toprule
+Schema & Vers. & Zero & Att. & Kept & Yield & Cause\\
+\midrule
+\input{generated/tab_yield.tex}
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:trschema} breaks the transition replay of the main text down by schema history, the unit the intervals resample. It is generated from \texttt{results/transition\_support.csv} and \texttt{results/raw\_transitions.csv}. Every record, trace and plan step is in the replication package (\texttt{data/transitions/}, \texttt{results/transitions/}).
+
+\begin{table}[h]
+\caption{Transition replay (load mode) per SchemaStore file. Trans.: transitions. Sup.: transitions whose two versions mount in the generator. Exact: valid records handled exactly, percent, over all replays of that generator. Inv.\ acc.: invalid records (stale in the new form, new-only in the old form) accepted, stored invalid or altered to a valid value, over invalid records replayed.}\label{tab:trschema}
+\centering\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{rjsf} & \multicolumn{3}{c}{JSON Editor}\\
+Schema & Trans. & Sup. & Exact & Inv.\ acc. & Sup. & Exact & Inv.\ acc.\\
+\midrule
+\input{generated/tab_transition_schema.tex}
+\end{tabular}
+\end{table}
+
+\end{document}

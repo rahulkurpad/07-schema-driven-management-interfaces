@@ -1,0 +1,18 @@
+{
+  "name": "schemaui-rjsf-baseline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Headless react-jsonschema-form baseline for study 07. No network service is used at run time.",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@rjsf/core": "6.11.1",
+    "@rjsf/utils": "6.11.1",
+    "@rjsf/validator-ajv8": "6.11.1",
+    "ajv": "8.20.0",
+    "ajv-draft-04": "1.0.0",
+    "ajv-formats": "3.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

@@ -1,0 +1,1267 @@
+{
+ "bootstrap": 2000,
+ "cluster": "schema history (SchemaStore file)",
+ "estimates": {
+  "jsoneditor.load": {
+   "asymmetry_backward_minus_forward": [
+    8.409737354558508e-06,
+    -4.133463424619188e-05,
+    5.348941685450046e-05
+   ],
+   "compile_error_replays": 0,
+   "compile_error_schemas": [],
+   "console_error_replays": 0,
+   "cross_backward": {
+    "altered": [
+     0.13249516441005801,
+     0.0,
+     0.2847173761339846
+    ],
+    "altered_to_valid": [
+     0.6428571428571429,
+     0.4963461859920878,
+     0.8018088400900901
+    ],
+    "exact": [
+     0.8452611218568665,
+     0.6849221790450766,
+     0.9970129070737698
+    ],
+    "exact_compiled": [
+     0.8452611218568665,
+     0.6799706798357853,
+     0.9967595888351711
+    ],
+    "invalid": 112,
+    "invalid_silent_loss": [
+     0.6339285714285714,
+     0.47787364798426746,
+     0.793520822420115
+    ],
+    "not_entered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "observed": 1146,
+    "rejected_invalid": [
+     0.30357142857142855,
+     0.17073170731707318,
+     0.4615624999999999
+    ],
+    "rejected_valid": [
+     0.022243713733075435,
+     0.0,
+     0.08875130041613306
+    ],
+    "replays": 1149,
+    "runtime_failure": 3,
+    "silent_loss": [
+     0.13249516441005801,
+     0.0,
+     0.29196742620007554
+    ],
+    "stored_invalid": [
+     0.05357142857142857,
+     0.0,
+     0.1048951048951049
+    ],
+    "timeout": 0,
+    "valid": 1034,
+    "valid_compiled": 1034
+   },
+   "cross_forward": {
+    "altered": [
+     0.12548262548262548,
+     0.0011273957158962795,
+     0.27950662682908123
+    ],
+    "altered_to_valid": [
+     0.8134110787172012,
+     0.7387957365073368,
+     0.8661090724100875
+    ],
+    "exact": [
+     0.8465250965250966,
+     0.695381444406915,
+     0.9967918705199682
+    ],
+    "exact_compiled": [
+     0.8465250965250966,
+     0.6943248388178,
+     0.9969050494031892
+    ],
+    "invalid": 343,
+    "invalid_silent_loss": [
+     0.7813411078717201,
+     0.6740088105726872,
+     0.8490780807534442
+    ],
+    "not_entered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "observed": 1379,
+    "rejected_invalid": [
+     0.16909620991253643,
+     0.11227266639882148,
+     0.2541095380029806
+    ],
+    "rejected_valid": [
+     0.027992277992277992,
+     0.0,
+     0.10903715725859646
+    ],
+    "replays": 1379,
+    "runtime_failure": 0,
+    "silent_loss": [
+     0.12548262548262548,
+     0.001050392612448967,
+     0.28211692853766207
+    ],
+    "stored_invalid": [
+     0.01749271137026239,
+     0.0,
+     0.03605986445783131
+    ],
+    "timeout": 0,
+    "valid": 1036,
+    "valid_compiled": 1036
+   },
+   "migration_fail_backward": {
+    "fail": 3,
+    "fix": 0,
+    "pairs": 1033,
+    "rate": [
+     0.002904162633107454,
+     0.0,
+     0.005934806205375078
+    ],
+    "schemas_with_fail": 2
+   },
+   "migration_fail_backward_no_change": {
+    "fail": 0,
+    "fix": 0,
+    "pairs": 236
+   },
+   "migration_fail_forward": {
+    "fail": 3,
+    "fix": 1,
+    "pairs": 1036,
+    "rate": [
+     0.0028957528957528956,
+     0.0,
+     0.0060332031880223295
+    ],
+    "schemas_with_fail": 2
+   },
+   "migration_fail_forward_no_change": {
+    "fail": 2,
+    "fix": 0,
+    "pairs": 237
+   },
+   "own_new": {
+    "altered": [
+     0.1211022480058013,
+     0.0,
+     0.26926434982149683
+    ],
+    "altered_to_valid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "exact": [
+     0.8498912255257433,
+     0.7083579479749985,
+     0.9976275442026641
+    ],
+    "exact_compiled": [
+     0.8498912255257433,
+     0.7090141485420656,
+     0.9988754534159315
+    ],
+    "invalid": 0,
+    "invalid_silent_loss": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "not_entered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "observed": 1379,
+    "rejected_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "rejected_valid": [
+     0.029006526468455404,
+     0.0,
+     0.10431357570838594
+    ],
+    "replays": 1379,
+    "runtime_failure": 0,
+    "silent_loss": [
+     0.1211022480058013,
+     0.0,
+     0.2643990003852904
+    ],
+    "stored_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "timeout": 0,
+    "valid": 1379,
+    "valid_compiled": 1379
+   },
+   "own_old": {
+    "altered": [
+     0.12369337979094076,
+     0.0,
+     0.27648050938670204
+    ],
+    "altered_to_valid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "exact": [
+     0.8527874564459931,
+     0.7067009411465864,
+     0.9978119356349078
+    ],
+    "exact_compiled": [
+     0.8527874564459931,
+     0.7021511316121593,
+     0.9988375434375835
+    ],
+    "invalid": 0,
+    "invalid_silent_loss": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "not_entered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "observed": 1148,
+    "rejected_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "rejected_valid": [
+     0.023519163763066203,
+     0.0,
+     0.09071572981572298
+    ],
+    "replays": 1149,
+    "runtime_failure": 1,
+    "silent_loss": [
+     0.12369337979094076,
+     0.0,
+     0.2723425572880021
+    ],
+    "stored_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "timeout": 0,
+    "valid": 1148,
+    "valid_compiled": 1148
+   },
+   "page_errors": 0,
+   "select_steps": 0,
+   "transitions_observed": 351,
+   "transitions_with_migration_fail": 4,
+   "trusted_events": 15156,
+   "untrusted_events": 0
+  },
+  "jsoneditor.typed": {
+   "asymmetry_backward_minus_forward": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "compile_error_replays": 0,
+   "compile_error_schemas": [],
+   "console_error_replays": 0,
+   "cross_backward": {
+    "altered": [
+     0.3520710059171598,
+     0.263408215661104,
+     0.4615601503759398
+    ],
+    "altered_to_valid": [
+     0.046511627906976744,
+     0.0,
+     0.08108108108108109
+    ],
+    "exact": [
+     0.020710059171597635,
+     0.0,
+     0.0766121815359327
+    ],
+    "exact_compiled": [
+     0.020710059171597635,
+     0.0,
+     0.07273124834349322
+    ],
+    "invalid": 43,
+    "invalid_silent_loss": [
+     0.06976744186046512,
+     0.0,
+     0.11363636363636363
+    ],
+    "not_entered": [
+     0.5088757396449705,
+     0.35537592358383807,
+     0.6070629398486257
+    ],
+    "observed": 381,
+    "rejected_invalid": [
+     0.13953488372093023,
+     0.0,
+     0.2857142857142857
+    ],
+    "rejected_valid": [
+     0.11834319526627218,
+     0.0546028650367997,
+     0.20930414244186046
+    ],
+    "replays": 391,
+    "runtime_failure": 0,
+    "silent_loss": [
+     0.0621301775147929,
+     0.006863431871604477,
+     0.10394560886414494
+    ],
+    "stored_invalid": [
+     0.023255813953488372,
+     0.0,
+     0.07894736842105263
+    ],
+    "timeout": 10,
+    "valid": 338,
+    "valid_compiled": 338
+   },
+   "cross_forward": {
+    "altered": [
+     0.33136094674556216,
+     0.23278412698412698,
+     0.45736640277090546
+    ],
+    "altered_to_valid": [
+     0.05172413793103448,
+     0.014280684104627767,
+     0.07307111200644635
+    ],
+    "exact": [
+     0.03550295857988166,
+     0.0,
+     0.1301775147928994
+    ],
+    "exact_compiled": [
+     0.03550295857988166,
+     0.0,
+     0.12673168510995933
+    ],
+    "invalid": 116,
+    "invalid_silent_loss": [
+     0.05172413793103448,
+     0.014700554134697357,
+     0.07447205462051443
+    ],
+    "not_entered": [
+     0.5473372781065089,
+     0.40806518250622725,
+     0.6392471479918737
+    ],
+    "observed": 454,
+    "rejected_invalid": [
+     0.08620689655172414,
+     0.0,
+     0.14615497076023393
+    ],
+    "rejected_valid": [
+     0.08579881656804733,
+     0.03458552162354924,
+     0.13854909194763732
+    ],
+    "replays": 470,
+    "runtime_failure": 1,
+    "silent_loss": [
+     0.029585798816568046,
+     0.0,
+     0.05747956946382295
+    ],
+    "stored_invalid": [
+     0.008620689655172414,
+     0.0,
+     0.03296703296703297
+    ],
+    "timeout": 15,
+    "valid": 338,
+    "valid_compiled": 338
+   },
+   "migration_fail_backward": {
+    "fail": 0,
+    "fix": 0,
+    "pairs": 336,
+    "rate": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "schemas_with_fail": 0
+   },
+   "migration_fail_backward_no_change": {
+    "fail": 0,
+    "fix": 0,
+    "pairs": 77
+   },
+   "migration_fail_forward": {
+    "fail": 0,
+    "fix": 0,
+    "pairs": 337,
+    "rate": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "schemas_with_fail": 0
+   },
+   "migration_fail_forward_no_change": {
+    "fail": 0,
+    "fix": 0,
+    "pairs": 77
+   },
+   "own_new": {
+    "altered": [
+     0.33480176211453744,
+     0.2340321973263039,
+     0.47447127401115113
+    ],
+    "altered_to_valid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "exact": [
+     0.02643171806167401,
+     0.0,
+     0.09856443399921654
+    ],
+    "exact_compiled": [
+     0.02643171806167401,
+     0.0,
+     0.1041091822066046
+    ],
+    "invalid": 0,
+    "invalid_silent_loss": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "not_entered": [
+     0.5198237885462555,
+     0.3666530054644809,
+     0.6092940634397128
+    ],
+    "observed": 454,
+    "rejected_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "rejected_valid": [
+     0.11894273127753303,
+     0.04666438356164384,
+     0.19687962890777252
+    ],
+    "replays": 470,
+    "runtime_failure": 0,
+    "silent_loss": [
+     0.030837004405286344,
+     0.0,
+     0.06163242071021953
+    ],
+    "stored_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "timeout": 16,
+    "valid": 454,
+    "valid_compiled": 454
+   },
+   "own_old": {
+    "altered": [
+     0.37730870712401055,
+     0.281939441221438,
+     0.5121230598669623
+    ],
+    "altered_to_valid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "exact": [
+     0.018469656992084433,
+     0.0,
+     0.06522488755622184
+    ],
+    "exact_compiled": [
+     0.018469656992084433,
+     0.0,
+     0.061856509620873766
+    ],
+    "invalid": 0,
+    "invalid_silent_loss": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "not_entered": [
+     0.48548812664907653,
+     0.33764568764568764,
+     0.5783498008279309
+    ],
+    "observed": 379,
+    "rejected_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "rejected_valid": [
+     0.11873350923482849,
+     0.05119588523585869,
+     0.2031754519989814
+    ],
+    "replays": 391,
+    "runtime_failure": 0,
+    "silent_loss": [
+     0.05804749340369393,
+     0.0052746524122657115,
+     0.09656606324203595
+    ],
+    "stored_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "timeout": 12,
+    "valid": 379,
+    "valid_compiled": 379
+   },
+   "page_errors": 0,
+   "select_steps": 94185,
+   "transitions_observed": 346,
+   "transitions_with_migration_fail": 0,
+   "trusted_events": 2245524,
+   "untrusted_events": 230678
+  },
+  "rjsf.load": {
+   "asymmetry_backward_minus_forward": [
+    5.774730512576095e-05,
+    -0.007824807926927621,
+    0.00802089038634698
+   ],
+   "compile_error_replays": 1978,
+   "compile_error_schemas": [
+    "appveyor",
+    "cloudbuild",
+    "compilerconfig",
+    "dependabot-2.0",
+    "eslintrc",
+    "package",
+    "prettierrc",
+    "stylelintrc",
+    "travis",
+    "tsconfig"
+   ],
+   "console_error_replays": 0,
+   "cross_backward": {
+    "altered": [
+     0.11708253358925144,
+     0.056485925703714815,
+     0.2348930542031807
+    ],
+    "altered_to_valid": [
+     0.018018018018018018,
+     0.0,
+     0.061224489795918366
+    ],
+    "exact": [
+     0.21880998080614203,
+     0.07157305000672229,
+     0.36145991171262726
+    ],
+    "exact_compiled": [
+     0.32432432432432434,
+     0.1230708661417323,
+     0.47199322768782076
+    ],
+    "invalid": 111,
+    "invalid_silent_loss": [
+     0.018018018018018018,
+     0.0,
+     0.06453366058906021
+    ],
+    "not_entered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "observed": 1153,
+    "rejected_invalid": [
+     0.9819819819819819,
+     0.936499493414387,
+     1.0
+    ],
+    "rejected_valid": [
+     0.6641074856046065,
+     0.5135037676179361,
+     0.8265795562411008
+    ],
+    "replays": 1187,
+    "runtime_failure": 34,
+    "silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stored_invalid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "timeout": 0,
+    "valid": 1042,
+    "valid_compiled": 666
+   },
+   "cross_forward": {
+    "altered": [
+     0.09142857142857143,
+     0.03580126680147496,
+     0.19114353838743486
+    ],
+    "altered_to_valid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exact": [
+     0.20285714285714285,
+     0.055721578835330715,
+     0.33697910056471103
+    ],
+    "exact_compiled": [
+     0.3251908396946565,
+     0.1170327474224463,
+     0.48364952694364455
+    ],
+    "invalid": 347,
+    "invalid_silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "not_entered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "observed": 1397,
+    "rejected_invalid": [
+     0.9971181556195965,
+     0.9939144980952852,
+     1.0
+    ],
+    "rejected_valid": [
+     0.7057142857142857,
+     0.5458262977286346,
+     0.8751250486113905
+    ],
+    "replays": 1424,
+    "runtime_failure": 27,
+    "silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stored_invalid": [
+     0.002881844380403458,
+     0.0,
+     0.006147856565792573
+    ],
+    "timeout": 0,
+    "valid": 1050,
+    "valid_compiled": 655
+   },
+   "migration_fail_backward": {
+    "fail": 7,
+    "fix": 15,
+    "pairs": 1040,
+    "rate": [
+     0.006730769230769231,
+     0.0029153105055240887,
+     0.012049407306645932
+    ],
+    "schemas_with_fail": 6
+   },
+   "migration_fail_backward_no_change": {
+    "fail": 0,
+    "fix": 2,
+    "pairs": 234
+   },
+   "migration_fail_forward": {
+    "fail": 7,
+    "fix": 6,
+    "pairs": 1049,
+    "rate": [
+     0.00667302192564347,
+     0.0,
+     0.01466084077610101
+    ],
+    "schemas_with_fail": 3
+   },
+   "migration_fail_forward_no_change": {
+    "fail": 3,
+    "fix": 0,
+    "pairs": 236
+   },
+   "own_new": {
+    "altered": [
+     0.1017191977077364,
+     0.03819894243955733,
+     0.2099928876244665
+    ],
+    "altered_to_valid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "exact": [
+     0.20057306590257878,
+     0.05618490286022666,
+     0.3307104434891321
+    ],
+    "exact_compiled": [
+     0.3171007927519819,
+     0.12931027287319422,
+     0.4735611875798345
+    ],
+    "invalid": 0,
+    "invalid_silent_loss": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "not_entered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "observed": 1396,
+    "rejected_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "rejected_valid": [
+     0.6977077363896849,
+     0.5323089435230121,
+     0.8650661639993953
+    ],
+    "replays": 1424,
+    "runtime_failure": 28,
+    "silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stored_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "timeout": 0,
+    "valid": 1396,
+    "valid_compiled": 883
+   },
+   "own_old": {
+    "altered": [
+     0.10207612456747404,
+     0.04119041610998335,
+     0.22108443164731661
+    ],
+    "altered_to_valid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "exact": [
+     0.2093425605536332,
+     0.05869767255538197,
+     0.3472267398351042
+    ],
+    "exact_compiled": [
+     0.32608695652173914,
+     0.12620488807674737,
+     0.46865853460457707
+    ],
+    "invalid": 0,
+    "invalid_silent_loss": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "not_entered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "observed": 1156,
+    "rejected_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "rejected_valid": [
+     0.6885813148788927,
+     0.5285667498440424,
+     0.8537892526970596
+    ],
+    "replays": 1187,
+    "runtime_failure": 31,
+    "silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stored_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "timeout": 0,
+    "valid": 1156,
+    "valid_compiled": 736
+   },
+   "page_errors": 112,
+   "select_steps": 0,
+   "transitions_observed": 359,
+   "transitions_with_migration_fail": 10,
+   "trusted_events": 17654,
+   "untrusted_events": 0
+  },
+  "rjsf.typed": {
+   "asymmetry_backward_minus_forward": [
+    5.1907155401372234e-05,
+    -0.009091393991116628,
+    0.01020879345653066
+   ],
+   "compile_error_replays": 674,
+   "compile_error_schemas": [
+    "appveyor",
+    "cloudbuild",
+    "compilerconfig",
+    "dependabot-2.0",
+    "eslintrc",
+    "package",
+    "prettierrc",
+    "stylelintrc",
+    "travis",
+    "tsconfig"
+   ],
+   "console_error_replays": 0,
+   "cross_backward": {
+    "altered": [
+     0.12389380530973451,
+     0.038308225646695684,
+     0.29131745897479266
+    ],
+    "altered_to_valid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exact": [
+     0.035398230088495575,
+     0.0084697512018809,
+     0.08649269167126307
+    ],
+    "exact_compiled": [
+     0.026905829596412557,
+     0.0043649380587364355,
+     0.088610146998775
+    ],
+    "invalid": 43,
+    "invalid_silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "not_entered": [
+     0.6607669616519174,
+     0.40152994609516346,
+     0.8085123937925707
+    ],
+    "observed": 382,
+    "rejected_invalid": [
+     0.06976744186046512,
+     0.0,
+     0.21212121212121213
+    ],
+    "rejected_valid": [
+     0.17994100294985252,
+     0.10719288777880122,
+     0.2685219734660033
+    ],
+    "replays": 404,
+    "runtime_failure": 4,
+    "silent_loss": [
+     0.05309734513274336,
+     0.019536459233876674,
+     0.12299518292165351
+    ],
+    "stored_invalid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "timeout": 18,
+    "valid": 339,
+    "valid_compiled": 223
+   },
+   "cross_forward": {
+    "altered": [
+     0.07536231884057971,
+     0.009431032462205554,
+     0.21314402810304434
+    ],
+    "altered_to_valid": [
+     0.017391304347826087,
+     0.0,
+     0.053339285714285686
+    ],
+    "exact": [
+     0.011594202898550725,
+     0.0,
+     0.03982300884955752
+    ],
+    "exact_compiled": [
+     0.018518518518518517,
+     0.0,
+     0.08891666666666652
+    ],
+    "invalid": 115,
+    "invalid_silent_loss": [
+     0.017391304347826087,
+     0.0,
+     0.054551681195516774
+    ],
+    "not_entered": [
+     0.7159420289855073,
+     0.5040803610988037,
+     0.8428600944510035
+    ],
+    "observed": 460,
+    "rejected_invalid": [
+     0.05217391304347826,
+     0.009997524752475248,
+     0.1267605633802817
+    ],
+    "rejected_valid": [
+     0.19710144927536233,
+     0.10677561066799601,
+     0.33500265957446806
+    ],
+    "replays": 485,
+    "runtime_failure": 6,
+    "silent_loss": [
+     0.03188405797101449,
+     0.003920995298704277,
+     0.08523623054873049
+    ],
+    "stored_invalid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "timeout": 19,
+    "valid": 345,
+    "valid_compiled": 216
+   },
+   "migration_fail_backward": {
+    "fail": 1,
+    "fix": 6,
+    "pairs": 337,
+    "rate": [
+     0.002967359050445104,
+     0.0,
+     0.012049407306645932
+    ],
+    "schemas_with_fail": 1
+   },
+   "migration_fail_backward_no_change": {
+    "fail": 0,
+    "fix": 2,
+    "pairs": 76
+   },
+   "migration_fail_forward": {
+    "fail": 1,
+    "fix": 0,
+    "pairs": 343,
+    "rate": [
+     0.0029154518950437317,
+     0.0,
+     0.011111111111111112
+    ],
+    "schemas_with_fail": 1
+   },
+   "migration_fail_forward_no_change": {
+    "fail": 0,
+    "fix": 0,
+    "pairs": 76
+   },
+   "own_new": {
+    "altered": [
+     0.09740259740259741,
+     0.016492310292377896,
+     0.25476304945054945
+    ],
+    "altered_to_valid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "exact": [
+     0.012987012987012988,
+     0.0,
+     0.04305044558907691
+    ],
+    "exact_compiled": [
+     0.020066889632107024,
+     0.0,
+     0.08800588235294114
+    ],
+    "invalid": 0,
+    "invalid_silent_loss": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "not_entered": [
+     0.6796536796536796,
+     0.40976516500068466,
+     0.8314701214289313
+    ],
+    "observed": 462,
+    "rejected_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "rejected_valid": [
+     0.20995670995670995,
+     0.09849232856695543,
+     0.3792098654931503
+    ],
+    "replays": 485,
+    "runtime_failure": 5,
+    "silent_loss": [
+     0.04329004329004329,
+     0.008284470170262091,
+     0.10701745425758752
+    ],
+    "stored_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "timeout": 18,
+    "valid": 462,
+    "valid_compiled": 299
+   },
+   "own_old": {
+    "altered": [
+     0.10182767624020887,
+     0.027648180518035914,
+     0.26785714285714285
+    ],
+    "altered_to_valid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "exact": [
+     0.018276762402088774,
+     0.004434344524458921,
+     0.04868216730672895
+    ],
+    "exact_compiled": [
+     0.024193548387096774,
+     0.003949908786865308,
+     0.08492587601078155
+    ],
+    "invalid": 0,
+    "invalid_silent_loss": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "not_entered": [
+     0.6449086161879896,
+     0.3865758468335788,
+     0.8081578895150408
+    ],
+    "observed": 383,
+    "rejected_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "rejected_valid": [
+     0.2349869451697128,
+     0.12179123711340206,
+     0.3878188930653755
+    ],
+    "replays": 404,
+    "runtime_failure": 4,
+    "silent_loss": [
+     0.0391644908616188,
+     0.010150366326126148,
+     0.10153026797763624
+    ],
+    "stored_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "timeout": 17,
+    "valid": 383,
+    "valid_compiled": 248
+   },
+   "page_errors": 18,
+   "select_steps": 50225,
+   "transitions_observed": 352,
+   "transitions_with_migration_fail": 2,
+   "trusted_events": 1705639,
+   "untrusted_events": 101318
+  }
+ },
+ "plan_steps_typed": 315754,
+ "plan_validators": {
+  "both_invalid": 505,
+  "both_valid": 5941,
+  "pairs": 6552,
+  "ref_only": 106,
+  "strict_keywords_on_ref_valid": {
+   "anyOf": 106
+  },
+  "strict_only": 0
+ },
+ "records": {
+  "load": {
+   "both": 2771,
+   "new_only": 388,
+   "stale": 117
+  },
+  "typed": {
+   "both": 929,
+   "new_only": 139,
+   "stale": 45
+  }
+ },
+ "replays": {
+  "jsoneditor.load": 5056,
+  "jsoneditor.typed": 1722,
+  "rjsf.load": 5222,
+  "rjsf.typed": 1778
+ },
+ "seed": 20261225,
+ "transitions": {
+  "change_class": {
+   "additive": 80,
+   "annotation_only": 26,
+   "no_change": 92,
+   "other_change": 282
+  },
+  "render_errors": {
+   "jsoneditor": {
+    "Must set ajax option to true to load external ref compilerde": 1,
+    "Must set ajax option to true to load external ref https://js": 108,
+    "timeout: package@0": 1,
+    "timeout: package@1": 1,
+    "timeout: package@2": 1,
+    "timeout: package@3": 1,
+    "timeout: package@4": 1,
+    "timeout: package@5": 1,
+    "timeout: package@6": 1,
+    "timeout: package@7": 1,
+    "timeout: package@8": 1
+   },
+   "rjsf": {
+    "Could not find a definition for https://json.schemastore.org": 104
+   }
+  },
+  "schemas": 18,
+  "supported": {
+   "jsoneditor": 362,
+   "rjsf": 374
+  },
+  "supported_with_records": {
+   "jsoneditor": 351,
+   "rjsf": 363
+  },
+  "total": 480,
+  "unsupported_by_side": {
+   "jsoneditor": {
+    "both": 111,
+    "new": 5,
+    "old": 2
+   },
+   "rjsf": {
+    "both": 98,
+    "new": 6,
+    "old": 2
+   }
+  },
+  "unsupported_schemas": {
+   "jsoneditor": [
+    "cargo",
+    "compilerconfig",
+    "dependabot-2.0",
+    "eslintrc",
+    "package",
+    "pre-commit-config",
+    "pyproject"
+   ],
+   "rjsf": [
+    "cargo",
+    "dependabot-2.0",
+    "eslintrc",
+    "package",
+    "pre-commit-config",
+    "pyproject"
+   ]
+  },
+  "versions": 498,
+  "versions_rendered": {
+   "jsoneditor": 380,
+   "rjsf": 394
+  },
+  "without_records": 11
+ }
+}
