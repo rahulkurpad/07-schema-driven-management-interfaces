@@ -4,7 +4,10 @@ Reads the frozen plan (data/transitions/plan.json.gz, checked against data/trans
 generator (react-jsonschema-form and JSON Editor):
 
 1. render: mounts every schema version in an empty form. A transition is supported for a generator when both of its
-   versions render without a page error; its records are replayed only then. This rule is fixed in advance.
+   versions render without a page error; its records are replayed only then. This rule is fixed in advance. Every
+   page receives the version with its pinned external documents bundled in (schemaui.external.bundle); nothing is
+   fetched. probe: a version whose mount ran out of the 15 s budget is mounted once more with 120 s, which separates a
+   harness limitation (the budget) from a generator one (no mount at all); the probe never makes a transition supported.
 2. load: opens every load-set record in the form of its own version and of the other version of its transition, as the
    form's initial data, and clicks Submit (a trusted click).
 3. typed: enters every typed-set record into the same two forms through input events with the frozen adapters
@@ -15,7 +18,8 @@ results/transitions/{render,traces_load,traces_typed}_<generator>.jsonl.gz, resu
 summaries and statistics described in docs/PROTOCOL.md (results/transition_*.csv, results/transition_stats.json,
 results/transition_meta.json).
 
-Usage: run_transitions.py [--analyze-only] [--concurrency N] [--generators rjsf,jsoneditor] [--steps render,load,typed] [--no-analysis]
+Usage: run_transitions.py [--analyze-only] [--concurrency N] [--generators rjsf,jsoneditor] [--steps render,probe,load,typed] [--no-analysis]
+                          [--corpus schemastore|compose] [--engine chromium|webkit|firefox] [--sample N]
 (--analyze-only reuses committed traces; the other options split a long run into parallel parts)
 """
 
@@ -41,6 +45,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from schemaui.browser import classify, value_diff  # noqa: E402
 from schemaui.corpus import history_rows  # noqa: E402
+from schemaui.external import bundle  # noqa: E402
 from schemaui.formatoracle import strict_validator  # noqa: E402
 from schemaui.refs import Model, validator_for_model  # noqa: E402
 from schemaui.schema_util import jeq  # noqa: E402
@@ -51,6 +56,27 @@ BROWSER = ROOT / "baselines" / "browser"
 DATA = ROOT / "data" / "transitions"
 OUT = ROOT / "results"
 TR = OUT / "transitions"
+RES = OUT
+CORPUS = "schemastore"
+ENGINE = "chromium"
+SAMPLE = 1
+
+
+def configure(corpus: str = "schemastore", engine: str = "chromium", sample: int = 1) -> None:
+    """Select the corpus (schemastore: data/transitions/, results/; compose: data/transitions/compose/, results/compose/),
+    the browser engine (chromium writes the committed traces; another engine writes results/<engine>/ and its traces
+    under results/transitions/<engine>/) and a transition sample (k mod sample == 1, fixed in advance; 1 keeps all)."""
+    global DATA, RES, TR, CORPUS, ENGINE, SAMPLE
+    CORPUS, ENGINE, SAMPLE = corpus, engine, sample
+    DATA = ROOT / "data" / "transitions" if corpus == "schemastore" else ROOT / "data" / "transitions" / corpus
+    sub = [x for x in (corpus if corpus != "schemastore" else "", engine if engine != "chromium" else "") if x]
+    RES = OUT.joinpath(*sub) if sub else OUT
+    TR = OUT.joinpath("transitions", *sub)
+    RES.mkdir(parents=True, exist_ok=True)
+
+
+def kept(t: dict) -> bool:
+    return SAMPLE == 1 or t["k"] % SAMPLE == 1
 ENTERED = {"ok", "approx", "widget_changed"}
 SEED = 20261225
 BOOT = 2000
@@ -67,17 +93,26 @@ def load_plan() -> dict:
 
 
 def version_models(plan: dict) -> dict[str, Model]:
-    prov = {e["file"][:-5]: e for e in json.loads((ROOT / "data/public/provenance.json").read_text())["schemastore"]}
+    prov = {e["file"][:-5]: e for e in json.loads((ROOT / "data/public/provenance.json").read_text())[CORPUS]}
     out: dict[str, Model] = {}
     for s in plan["schemas"]:
         by_sha = {r["sha256"]: r for r in history_rows(ROOT, prov[s["schema"]])}
         for v in s["versions"]:
-            out[f"{s['schema']}@{v['index']}"] = Model(s["schema"], json.loads(by_sha[v["sha256"]]["text"]), "#")
+            out[f"{s['schema']}@{v['index']}"] = Model(s["schema"], json.loads(by_sha[v["sha256"]]["text"]), "#", f"{s['schema']}@{v['commit']}")
     return out
 
 
-def node(args: list[str]) -> dict:
-    env = dict(os.environ, PLAYWRIGHT_BROWSERS_PATH=str(BROWSER / ".browsers"))
+def mount_schema(model: Model) -> dict:
+    """The schema a generator page receives: the version with its pinned external documents bundled in (harness
+    adapter, schemaui.external.bundle); a version without external references is passed unchanged."""
+    return bundle(model.reference_schema(), model.ext, model.name)
+
+
+PROBE_MS = 120000
+
+
+def node(args: list[str], extra_env: dict | None = None) -> dict:
+    env = dict(os.environ, PLAYWRIGHT_BROWSERS_PATH=str(BROWSER / ".browsers"), BROWSER_ENGINE=ENGINE, **(extra_env or {}))
     proc = subprocess.run(["node", "transition.mjs", *args], cwd=BROWSER, env=env, capture_output=True, text=True)
     if proc.returncode != 0:
         raise SystemExit(f"transition.mjs {args[0]} failed:\n{proc.stderr[-3000:]}")
@@ -101,6 +136,8 @@ def replays(plan: dict) -> list[dict]:
         trs = {t["tid"]: t for t in s["transitions"]}
         for r in s["records"]:
             t = trs[r["transition"]]
+            if not kept(t):
+                continue
             for form in ("old", "new"):
                 out.append({"rec": r, "t": t, "form": form, "vid": f"{s['schema']}@{t[form]}",
                             "replay": f"{r['rid']}@{form}", "relation": "own" if form == r["side"] else "cross"})
@@ -120,13 +157,23 @@ def run_browser(plan: dict, models: dict[str, Model], concurrency: int, generato
     reps = replays(plan)
     with tempfile.TemporaryDirectory(prefix="transitions-") as tmp:
         tmpd = Path(tmp)
-        (tmpd / "versions.json").write_text(json.dumps({"versions": [{"vid": vid, "schema": m.reference_schema()} for vid, m in sorted(models.items())]}))
+        (tmpd / "versions.json").write_text(json.dumps({"versions": [{"vid": vid, "schema": mount_schema(m)} for vid, m in sorted(models.items())]}))
         for g in generators:
             if "render" in steps:
                 m = node(["render", str(tmpd / "versions.json"), g, str(tmpd / f"render_{g}.jsonl"), str(concurrency)])
                 gz_write(TR / f"render_{g}.jsonl.gz", tmpd / f"render_{g}.jsonl")
                 (TR / f"meta_render_{g}.json").write_text(json.dumps(m, indent=1, sort_keys=True) + "\n")
             render = {r["vid"]: r for r in gz_rows(TR / f"render_{g}.jsonl.gz")}
+            if "probe" in steps:
+                # Versions whose mount ran out of the 15 s budget are mounted once more, alone, with an eight times larger
+                # budget. One that mounts then is a harness limitation (time budget); one that does not is the generator's.
+                slow = [{"vid": vid, "schema": mount_schema(models[vid])} for vid, r in sorted(render.items()) if (r["error"] or "").startswith("timeout")]
+                (tmpd / f"probe_{g}.json").write_text(json.dumps({"versions": slow}))
+                m = node(["render", str(tmpd / f"probe_{g}.json"), g, str(tmpd / f"probe_{g}.jsonl"), "4"], {"MOUNT_TIMEOUT_MS": str(PROBE_MS)}) if slow else {}
+                if not slow:
+                    (tmpd / f"probe_{g}.jsonl").write_text("")
+                gz_write(TR / f"render_probe_{g}.jsonl.gz", tmpd / f"probe_{g}.jsonl")
+                (TR / f"meta_probe_{g}.json").write_text(json.dumps({**m, "mount_timeout_ms": PROBE_MS, "versions": len(slow)}, indent=1, sort_keys=True) + "\n")
             for mode in MODES:
                 if mode not in steps:
                     continue
@@ -139,7 +186,7 @@ def run_browser(plan: dict, models: dict[str, Model], concurrency: int, generato
                         rec["plan"] = x["rec"]["plan_old" if x["form"] == "old" else "plan_new"]
                     cases[x["vid"]].append(rec)
                 cj = tmpd / f"cases_{mode}_{g}.json"
-                cj.write_text(json.dumps({"cases": [{"case": vid, "schema": models[vid].reference_schema(), "records": recs}
+                cj.write_text(json.dumps({"cases": [{"case": vid, "schema": mount_schema(models[vid]), "records": recs}
                                                     for vid, recs in sorted(cases.items())]}))
                 m = node([mode, str(cj), g, str(tmpd / f"{mode}_{g}.jsonl"), str(concurrency)])
                 m["replays"] = sum(len(v) for v in cases.values())
@@ -148,12 +195,12 @@ def run_browser(plan: dict, models: dict[str, Model], concurrency: int, generato
 
 
 def write_meta() -> dict:
-    meta: dict = {"generators": {g: {p.stem.split("_")[1]: json.loads(p.read_text()) for p in sorted(TR.glob(f"meta_*_{g}.json"))} for g in GENERATORS}}
+    meta: dict = {"corpus": CORPUS, "engine": ENGINE, "sample": SAMPLE, "generators": {g: {p.stem.split("_")[1]: json.loads(p.read_text()) for p in sorted(TR.glob(f"meta_*_{g}.json"))} for g in GENERATORS}}
     meta["python"] = {p: metadata.version(p) for p in ("jsonschema", "rfc3339-validator", "rfc3986-validator", "fqdn", "idna",
                                                        "isoduration", "jsonpointer", "uri-template", "rfc3987-syntax", "webcolors")}
     meta["plan_sha256"] = json.loads((DATA / "manifest.json").read_text())["sha256"]
     meta["trace_sha256"] = {p.name: hashlib.sha256(gzip.decompress(p.read_bytes())).hexdigest() for p in sorted(TR.glob("*.jsonl.gz"))}
-    (OUT / "transition_meta.json").write_text(json.dumps(meta, indent=1, sort_keys=True) + "\n")
+    (RES / "transition_meta.json").write_text(json.dumps(meta, indent=1, sort_keys=True) + "\n")
     return meta
 
 
@@ -221,10 +268,32 @@ def cause_of(outcome: str, err: str, tr: dict, raw: dict, form_errors: list[str]
     return "stored as entered" if outcome == "stored_invalid" else "other"
 
 
+def limitation(r: dict, probe: dict | None, model: Model) -> str:
+    """Who a failed mount is attributed to, by fixed rules: the schema (a reference to a file absent at the commit),
+    the harness (a mount that finished within the probe's larger budget, or a page that stopped responding) or the
+    generator (any other page error, or a mount that did not finish within the probe's budget either)."""
+    if r["rendered"]:
+        return ""
+    err = ((r["page_errors"] or [r["error"] or ""])[0] or "")
+    from schemaui.external import missing
+    if missing(model.ext) and any(u.rsplit("/", 1)[-1] in err for u in missing(model.ext)):
+        return "schema: reference to a file absent at the commit"
+    if err.startswith("timeout"):
+        if probe and probe.get("rendered"):
+            return "harness: mount time budget"
+        return f"generator: mount did not finish in {PROBE_MS // 1000} s"
+    if err.startswith("page did not respond"):
+        return "harness: page did not respond"
+    if "external ref" in err or "Could not find a definition" in err:
+        return "harness: external document not provided"
+    return "generator: page error"
+
+
 def classify_row(x: dict, tr: dict, mode: str, g: str, model: Model) -> dict:
     rec, t = x["rec"], x["t"]
     ref_f = rec["ref_old"] if x["form"] == "old" else rec["ref_new"]
     strict_f = int(not (rec["strict_errors_old"] if x["form"] == "old" else rec["strict_errors_new"]))
+    standard_f = int(not (rec["standard_errors_old"] if x["form"] == "old" else rec["standard_errors_new"]))
     sub = tr.get("submit") or {}
     steps = tr.get("steps") or []
     err = tr.get("error") or ""
@@ -253,7 +322,7 @@ def classify_row(x: dict, tr: dict, mode: str, g: str, model: Model) -> dict:
         "replay": x["replay"], "generator": g, "mode": mode, "schema": rec["schema"], "transition": t["tid"], "k": t["k"],
         "change_class": t["change_class"], "side": rec["side"], "validity": rec["validity"], "form": x["form"], "relation": x["relation"],
         "direction": "" if x["relation"] == "own" else ("backward" if rec["side"] == "old" else "forward"),
-        "ref_form": ref_f, "strict_form": strict_f, "gen_validator_ok": gen_ok, "outcome": outcome,
+        "ref_form": ref_f, "strict_form": strict_f, "standard_form": standard_f, "gen_validator_ok": gen_ok, "outcome": outcome,
         "accepted": int(accepted), "equal": int(equal), "ref_stored": ref_stored,
         "lost": len(diff["lost"]), "changed": len(diff["changed"]), "added": len(diff["added"]),
         "silent_loss": int(outcome in ("altered", "altered_to_valid", "stored_invalid") and len(diff["lost"]) + len(diff["changed"]) > 0),
@@ -316,7 +385,7 @@ def boot_diff(pairs: list[dict], rng: np.random.Generator) -> tuple[float, float
 def analyse(plan: dict, models: dict[str, Model], meta: dict) -> dict:
     rng = np.random.default_rng(SEED)
     reps = replays(plan)
-    trs = [t for s in plan["schemas"] for t in s["transitions"]]
+    trs = [t for s in plan["schemas"] for t in s["transitions"] if kept(t)]
     rows: list[dict] = []
     render_rows: list[dict] = []
     transition_rows: list[dict] = []
@@ -325,14 +394,19 @@ def analyse(plan: dict, models: dict[str, Model], meta: dict) -> dict:
             print(f"missing render_{g}.jsonl.gz", file=sys.stderr)
             continue
         render = {r["vid"]: r for r in gz_rows(TR / f"render_{g}.jsonl.gz")}
+        probe = {r["vid"]: r for r in gz_rows(TR / f"render_probe_{g}.jsonl.gz")} if (TR / f"render_probe_{g}.jsonl.gz").exists() else {}
         for vid, r in sorted(render.items()):
             render_rows.append({"generator": g, "version": vid, "rendered": int(r["rendered"]), "controls": r["controls"],
-                                "unsupported_fields": r.get("unsupported_fields", 0), "error": ((r["page_errors"] or [r["error"] or ""])[0] or "")[:120]})
+                                "unsupported_fields": r.get("unsupported_fields", 0), "error": ((r["page_errors"] or [r["error"] or ""])[0] or "")[:120],
+                                "limitation": limitation(r, probe.get(vid), models[vid]), "probe_rendered": int(bool(probe.get(vid, {}).get("rendered")))})
         for s in plan["schemas"]:
             for t in s["transitions"]:
+                if not kept(t):
+                    continue
                 ok, why = supported(render, t, s["schema"])
+                lim = sorted({x["limitation"] for x in render_rows if x["generator"] == g and x["version"] in (f"{s['schema']}@{t['old']}", f"{s['schema']}@{t['new']}") and x["limitation"]})
                 transition_rows.append({"generator": g, "transition": t["tid"], "schema": s["schema"], "change_class": t["change_class"],
-                                        "supported": int(ok), "unsupported_side": why,
+                                        "supported": int(ok), "unsupported_side": why, "limitation": "; ".join(lim),
                                         "load_records": t["selected_load"], "typed_records": t["selected_typed"]})
         for mode in MODES:
             path = TR / f"traces_{mode}_{g}.jsonl.gz"
@@ -344,9 +418,9 @@ def analyse(plan: dict, models: dict[str, Model], meta: dict) -> dict:
                 if mode not in x["rec"]["modes"] or x["replay"] not in traces:
                     continue
                 rows.append(classify_row(x, traces[x["replay"]], mode, g, models[x["vid"]]))
-    write(OUT / "raw_transitions.csv", rows)
-    write(OUT / "transition_render.csv", render_rows)
-    write(OUT / "transition_support.csv", transition_rows)
+    write(RES / "raw_transitions.csv", rows)
+    write(RES / "transition_render.csv", render_rows)
+    write(RES / "transition_support.csv", transition_rows)
 
     # Outcome counts per generator, mode, relation, direction and validity class.
     cells: dict[tuple, list[dict]] = defaultdict(list)
@@ -358,7 +432,7 @@ def analyse(plan: dict, models: dict[str, Model], meta: dict) -> dict:
         summary.append({"generator": key[0], "mode": key[1], "relation": key[2], "direction": key[3], "validity": key[4], "replays": len(rs),
                         **{o: c[o] for o in OUTCOMES}, "silent_loss": sum(r["silent_loss"] for r in rs),
                         "schemas": len({r["schema"] for r in rs}), "transitions": len({r["transition"] for r in rs})})
-    write(OUT / "transition_summary.csv", summary)
+    write(RES / "transition_summary.csv", summary)
 
     # Paired migration effect: the same record in its own version's form and in the other version's form.
     by_rec: dict[tuple, dict[str, dict]] = defaultdict(dict)
@@ -378,7 +452,7 @@ def analyse(plan: dict, models: dict[str, Model], meta: dict) -> dict:
                       "own_exact": int(o["outcome"] == "exact"), "cross_exact": int(c["outcome"] == "exact"),
                       "cross_silent_loss": c["silent_loss"], "cross_stored_invalid": int(c["outcome"] == "stored_invalid"),
                       "cross_altered_to_valid": int(c["outcome"] == "altered_to_valid"), "cross_rejected": int(c["outcome"] in ("rejected_valid", "rejected_invalid"))})
-    write(OUT / "transition_pairs.csv", pairs)
+    write(RES / "transition_pairs.csv", pairs)
 
     stats: dict = {"seed": SEED, "bootstrap": BOOT, "cluster": "schema history (SchemaStore file)", "estimates": {}}
     est = stats["estimates"]
@@ -431,12 +505,13 @@ def analyse(plan: dict, models: dict[str, Model], meta: dict) -> dict:
     vrows = []
     for g in GENERATORS:
         rs = [r for r in rows if r["generator"] == g and r["mode"] == "load" and r["gen_validator_ok"] >= 0 and r["ref_form"] >= 0]
-        for a, b in (("ref_form", "strict_form"), ("ref_form", "gen_validator_ok"), ("strict_form", "gen_validator_ok")):
+        for a, b in (("ref_form", "standard_form"), ("ref_form", "strict_form"), ("ref_form", "gen_validator_ok"), ("standard_form", "gen_validator_ok")):
             c = Counter((r[a], r[b]) for r in rs)
             vrows.append({"generator": g, "first": a, "second": b, "n": len(rs), "both_valid": c[(1, 1)], "first_only": c[(1, 0)],
                           "second_only": c[(0, 1)], "both_invalid": c[(0, 0)], "agree": (c[(1, 1)] + c[(0, 0)]) / len(rs) if rs else float("nan")})
-    write(OUT / "transition_validators.csv", vrows)
-    plan_recs = [r for s in plan["schemas"] for r in s["records"]]
+    write(RES / "transition_validators.csv", vrows)
+    kept_t = {t["tid"] for t in trs}
+    plan_recs = [r for s in plan["schemas"] for r in s["records"] if r["transition"] in kept_t]
     pv = Counter()
     for r in plan_recs:
         for f in ("old", "new"):
@@ -446,6 +521,10 @@ def analyse(plan: dict, models: dict[str, Model], meta: dict) -> dict:
     strict_kw = Counter(e for r in plan_recs for f in ("old", "new") if r[f"ref_{f}"] == 1 and r[f"strict_errors_{f}"] for e in r[f"strict_errors_{f}"])
     stats["plan_validators"] = {"pairs": sum(pv.values()), "both_valid": pv[(1, 1)], "ref_only": pv[(1, 0)], "strict_only": pv[(0, 1)],
                                 "both_invalid": pv[(0, 0)], "strict_keywords_on_ref_valid": dict(sorted(strict_kw.items()))}
+    ps = Counter((r[f"ref_{f}"], int(not r[f"standard_errors_{f}"])) for r in plan_recs for f in ("old", "new"))
+    std_kw = Counter(e for r in plan_recs for f in ("old", "new") if r[f"ref_{f}"] == 1 and r[f"standard_errors_{f}"] for e in r[f"standard_errors_{f}"])
+    stats["plan_standard"] = {"pairs": sum(ps.values()), "both_valid": ps[(1, 1)], "ref_only": ps[(1, 0)], "standard_only": ps[(0, 1)],
+                              "both_invalid": ps[(0, 0)], "standard_keywords_on_ref_valid": dict(sorted(std_kw.items()))}
     stats["transitions"] = {
         "total": len(trs), "schemas": len(plan["schemas"]), "versions": sum(len(s["versions"]) for s in plan["schemas"]),
         "without_records": sum(1 for t in trs if t["selected_load"] == 0),
@@ -456,15 +535,17 @@ def analyse(plan: dict, models: dict[str, Model], meta: dict) -> dict:
         "unsupported_schemas": {g: sorted({t["schema"] for t in transition_rows if t["generator"] == g and not t["supported"]}) for g in GENERATORS},
         "versions_rendered": {g: sum(r["rendered"] for r in render_rows if r["generator"] == g) for g in GENERATORS},
         "render_errors": {g: dict(Counter(r["error"][:60] for r in render_rows if r["generator"] == g and not r["rendered"])) for g in GENERATORS},
+        "render_limitations": {g: dict(Counter(r["limitation"] for r in render_rows if r["generator"] == g and not r["rendered"])) for g in GENERATORS},
+        "unsupported_transitions_by_limitation": {g: dict(Counter(t["limitation"] for t in transition_rows if t["generator"] == g and not t["supported"])) for g in GENERATORS},
     }
     stats["records"] = {m: {cls: sum(1 for r in plan_recs if m in r["modes"] and r["validity"] == cls) for cls in ("both", "stale", "new_only")} for m in MODES}
     stats["replays"] = {f"{g}.{m}": sum(1 for r in rows if r["generator"] == g and r["mode"] == m) for g in GENERATORS for m in MODES}
     stats["plan_steps_typed"] = sum(len(r["plan_old"] or []) + len(r["plan_new"] or []) for r in plan_recs if "typed" in r["modes"])
     causes = Counter((r["generator"], r["mode"], r["direction"], r["validity"], r["outcome"], r["form_errors"][:60]) for r in rows
                      if r["relation"] == "cross" and r["outcome"] not in ("exact", "rejected_invalid"))
-    write(OUT / "transition_causes.csv", [{"generator": k[0], "mode": k[1], "direction": k[2], "validity": k[3], "outcome": k[4],
+    write(RES / "transition_causes.csv", [{"generator": k[0], "mode": k[1], "direction": k[2], "validity": k[3], "outcome": k[4],
                                            "form_errors": k[5], "replays": n} for k, n in sorted(causes.items(), key=lambda kv: (-kv[1], kv[0]))[:400]])
-    (OUT / "transition_stats.json").write_text(json.dumps(stats, indent=1, sort_keys=True) + "\n")
+    (RES / "transition_stats.json").write_text(json.dumps(stats, indent=1, sort_keys=True) + "\n")
     return stats
 
 
@@ -473,9 +554,10 @@ def arg(name: str, default: str) -> str:
 
 
 def main() -> int:
+    configure(arg("--corpus", "schemastore"), arg("--engine", "chromium"), int(arg("--sample", "1")))
     concurrency = int(arg("--concurrency", "8"))
     generators = tuple(arg("--generators", ",".join(GENERATORS)).split(","))
-    steps = tuple(arg("--steps", "render,load,typed").split(","))
+    steps = tuple(arg("--steps", "render,probe,load,typed").split(","))
     plan = load_plan()
     models = version_models(plan)
     if "--analyze-only" not in sys.argv:

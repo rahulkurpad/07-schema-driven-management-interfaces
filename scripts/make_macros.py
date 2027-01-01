@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from schemaui.stats import wilson  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "scripts"))
+from profile_macros import compat_v2_macros, compose_transition_macros, engine_macros, external_macros, profile_macros, repeat_macros  # noqa: E402
 from transition_macros import transition_macros  # noqa: E402
 
 RES = ROOT / "results"
@@ -419,6 +420,12 @@ def main() -> None:
     mac("NHistCommits", str(sum(e["commits"] for e in pet["schemastore"])))
     browser_macros()
     transition_macros(mac, camel, num, pct, ci)
+    profile_macros(mac, camel, num, pct, ci)
+    external_macros(mac, num)
+    compat_v2_macros(mac, camel, num, pct, ci)
+    compose_transition_macros(mac, camel, num, pct, ci)
+    engine_macros(mac, camel, num, pct)
+    repeat_macros(mac, camel, num, pct)
     tables(stats)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(lines) + "\n")

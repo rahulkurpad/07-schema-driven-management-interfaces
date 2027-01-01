@@ -257,6 +257,16 @@
    "ok": true
   },
   {
+   "url": "https://github.com/compose-spec/compose-spec",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "url": "https://github.com/crate-py/regress",
+   "status": 200,
+   "ok": true
+  },
+  {
    "url": "https://github.com/json-editor/json-editor",
    "status": 200,
    "ok": true
@@ -283,6 +293,11 @@
   },
   {
    "url": "https://spec.openapis.org/oas/v3.1.0",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "url": "https://tc39.es/ecma262/",
    "status": 200,
    "ok": true
   },

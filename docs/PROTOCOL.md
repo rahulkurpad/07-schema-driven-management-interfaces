@@ -40,3 +40,14 @@ The rules below were fixed in `scripts/build_transition_plan.py` and `scripts/ru
 * **Primary estimands.** For *both* records: the migration failure rate, the share of records handled exactly in their own version's form and not exactly in the other version's form, per direction; and the asymmetry, backward minus forward. For *stale* and *new-only* records: stored invalid, altered to valid and rejected rates in the other version's form.
 * **Statistics.** Ratios of sums with 95% percentile bootstrap intervals that resample whole schema histories (18 clusters, 2000 resamples, seed 20261225). No $p$ values.
 * **Validators.** Every record also carries the verdict of a second Python validator with jsonschema's full format checker and the `format-nongpl` libraries (`schemaui.formatoracle`), and each replay records the generator's own validator on the raw record. Agreement is reported; nothing is classified by them, and the reference validator is not changed to match either.
+
+## Third round (validation profiles, external references, second corpus, second engine)
+
+Fixed in the scripts before the rerun whose results are reported; see `DEVLOG.md` item 19.
+
+* **Profiles.** `six` (reference, classifies every outcome), `standard`, `strict2020`, rjsf native, JSON Editor native (`schemaui.profiles`). Agreement and the cause of every disagreement with the reference are reported per pair (`results/validator_profiles.*`, `results/compose/validator_profiles.*`). Causes come from counterfactual switches applied to the reference, smallest set first.
+* **External references.** Resolved from the pinned copies of the referring commit (`data/public/external/`); the browser receives the bundled schema. No fetch at run time.
+* **Support.** Unchanged rule (mount in an empty form within 15 s without a page error). Each failed mount is labelled schema, harness or generator limitation by fixed rules (`limitation` in `scripts/run_transitions.py`, using the 120 s probe for timeouts).
+* **Second corpus.** compose-spec, same plan rules and seeds scheme, its own 1-cluster results; reported separately.
+* **Second engine.** WebKit, transitions with k mod 4 = 1, every version rendered; replay-by-replay outcome agreement with Chromium.
+* **Classifier.** Original rules and `classify_v2`, each against the sampled label and against sampled-or-witness.

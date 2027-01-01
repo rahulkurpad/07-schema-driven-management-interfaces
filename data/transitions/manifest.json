@@ -5,25 +5,26 @@
   "no_change": 92,
   "other_change": 282
  },
+ "corpus": "schemastore",
  "load_per_class": 3,
  "pool": 20,
  "records": {
   "load": {
-   "all": 3276,
-   "both": 2771,
+   "all": 3289,
+   "both": 2781,
    "new_only": 388,
-   "stale": 117
+   "stale": 120
   },
   "typed": {
-   "all": 1113,
-   "both": 929,
+   "all": 1115,
+   "both": 930,
    "new_only": 139,
-   "stale": 45
+   "stale": 46
   }
  },
  "schemas": 18,
  "seeds": "hist:<schema>:<k>:old and hist:<schema>:<k>:new, as in scripts/public_history.py",
- "sha256": "3eecea8cb262c4c29c36abd9701c609888818222298253dc5b3452aabf05ff9c",
+ "sha256": "fba74f964547cae39de1c283bf67d36db19c7d61d35489ddf4dd942a137c2a78",
  "transitions": 480,
  "transitions_without_records": 11,
  "typed_per_class": 1,

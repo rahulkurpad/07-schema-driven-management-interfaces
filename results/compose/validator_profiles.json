@@ -1,0 +1,314 @@
+{
+ "agreement": {
+  "rjsf|jsoneditor": {
+   "agree": 1.0,
+   "both_invalid": 6,
+   "both_valid": 18,
+   "first_only": 0,
+   "first_unavailable": 1210,
+   "n": 24,
+   "second_only": 0,
+   "second_unavailable": 2
+  },
+  "six|jsoneditor": {
+   "agree": 1.0,
+   "both_invalid": 122,
+   "both_valid": 1110,
+   "first_only": 0,
+   "first_unavailable": 0,
+   "n": 1232,
+   "second_only": 0,
+   "second_unavailable": 2
+  },
+  "six|rjsf": {
+   "agree": 1.0,
+   "both_invalid": 6,
+   "both_valid": 18,
+   "first_only": 0,
+   "first_unavailable": 0,
+   "n": 24,
+   "second_only": 0,
+   "second_unavailable": 1210
+  },
+  "six|standard": {
+   "agree": 0.5696920583468396,
+   "both_invalid": 123,
+   "both_valid": 580,
+   "first_only": 531,
+   "first_unavailable": 0,
+   "n": 1234,
+   "second_only": 0,
+   "second_unavailable": 0
+  },
+  "six|strict2020": {
+   "agree": 0.5696920583468396,
+   "both_invalid": 123,
+   "both_valid": 580,
+   "first_only": 531,
+   "first_unavailable": 0,
+   "n": 1234,
+   "second_only": 0,
+   "second_unavailable": 0
+  },
+  "standard|jsoneditor": {
+   "agree": 0.5689935064935064,
+   "both_invalid": 122,
+   "both_valid": 579,
+   "first_only": 0,
+   "first_unavailable": 0,
+   "n": 1232,
+   "second_only": 531,
+   "second_unavailable": 2
+  },
+  "standard|rjsf": {
+   "agree": 1.0,
+   "both_invalid": 6,
+   "both_valid": 18,
+   "first_only": 0,
+   "first_unavailable": 0,
+   "n": 24,
+   "second_only": 0,
+   "second_unavailable": 1210
+  },
+  "standard|strict2020": {
+   "agree": 1.0,
+   "both_invalid": 654,
+   "both_valid": 580,
+   "first_only": 0,
+   "first_unavailable": 0,
+   "n": 1234,
+   "second_only": 0,
+   "second_unavailable": 0
+  }
+ },
+ "bundle_fidelity": {
+  "differs": 0,
+  "pairs": 0
+ },
+ "causes": {
+  "cause_six_rjsf": {
+   "schema not compiled: $schema http://json-schema.org/draft/2019-09/schema not loaded in the Ajv class": 558,
+   "schema not compiled: $schema https://json-schema.org/draft-07/schema not loaded in the Ajv class": 158,
+   "schema not compiled: $schema https://json-schema.org/draft/2019-09/schema not loaded in the Ajv class": 494
+  },
+  "cause_six_standard": {
+   "format:duration": 531
+  },
+  "cause_six_strict2020": {
+   "format:duration": 531
+  }
+ },
+ "drafts": {
+  "2019-09": 494,
+  "2020-12": 716,
+  "draft-07": 24
+ },
+ "examples": {
+  "cause_six_rjsf": {
+   "schema not compiled: $schema http://json-schema.org/draft/2019-09/schema not loaded in the Ajv class": [
+    {
+     "leaf": [],
+     "pair": "compose-spec/1/old/0@old"
+    },
+    {
+     "leaf": [],
+     "pair": "compose-spec/1/old/0@new"
+    },
+    {
+     "leaf": [],
+     "pair": "compose-spec/1/old/1@old"
+    }
+   ],
+   "schema not compiled: $schema https://json-schema.org/draft-07/schema not loaded in the Ajv class": [
+    {
+     "leaf": [],
+     "pair": "compose-spec/73/old/0@new"
+    },
+    {
+     "leaf": [],
+     "pair": "compose-spec/73/old/18@new"
+    },
+    {
+     "leaf": [],
+     "pair": "compose-spec/73/old/19@new"
+    }
+   ],
+   "schema not compiled: $schema https://json-schema.org/draft/2019-09/schema not loaded in the Ajv class": [
+    {
+     "leaf": [],
+     "pair": "compose-spec/41/old/0@new"
+    },
+    {
+     "leaf": [],
+     "pair": "compose-spec/41/old/1@new"
+    },
+    {
+     "leaf": [],
+     "pair": "compose-spec/41/old/2@new"
+    }
+   ]
+  },
+  "cause_six_standard": {
+   "format:duration": [
+    {
+     "leaf": [
+      {
+       "format": "duration",
+       "instance_path": "services/17dfs/healthcheck/interval",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "properties/services/patternProperties/^[a-zA-Z0-9._-]+$/properties/healthcheck/properties/interval/format",
+       "value": "delta55"
+      },
+      {
+       "format": "duration",
+       "instance_path": "services/17dfs/healthcheck/timeout",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "properties/services/patternProperties/^[a-zA-Z0-9._-]+$/properties/healthcheck/properties/timeout/format",
+       "value": "alpha67"
+      },
+      {
+       "format": "duration",
+       "instance_path": "services/17dfs/stop_grace_period",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "properties/services/patternProperties/^[a-zA-Z0-9._-]+$/properties/stop_grace_period/format",
+       "value": "indigo94"
+      }
+     ],
+     "pair": "compose-spec/1/old/0@old"
+    },
+    {
+     "leaf": [
+      {
+       "format": "duration",
+       "instance_path": "services/17dfs/healthcheck/interval",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "properties/services/patternProperties/^[a-zA-Z0-9._-]+$/properties/healthcheck/properties/interval/format",
+       "value": "delta55"
+      },
+      {
+       "format": "duration",
+       "instance_path": "services/17dfs/healthcheck/timeout",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "properties/services/patternProperties/^[a-zA-Z0-9._-]+$/properties/healthcheck/properties/timeout/format",
+       "value": "alpha67"
+      },
+      {
+       "format": "duration",
+       "instance_path": "services/17dfs/stop_grace_period",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "properties/services/patternProperties/^[a-zA-Z0-9._-]+$/properties/stop_grace_period/format",
+       "value": "indigo94"
+      }
+     ],
+     "pair": "compose-spec/1/old/0@new"
+    },
+    {
+     "leaf": [
+      {
+       "format": "duration",
+       "instance_path": "services/8/stop_grace_period",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "properties/services/patternProperties/^[a-zA-Z0-9._-]+$/properties/stop_grace_period/format",
+       "value": "prairie83"
+      }
+     ],
+     "pair": "compose-spec/1/old/2@old"
+    }
+   ]
+  },
+  "cause_six_strict2020": {
+   "format:duration": [
+    {
+     "leaf": [
+      {
+       "format": "duration",
+       "instance_path": "services/17dfs/healthcheck/interval",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "properties/services/patternProperties/^[a-zA-Z0-9._-]+$/properties/healthcheck/properties/interval/format",
+       "value": "delta55"
+      },
+      {
+       "format": "duration",
+       "instance_path": "services/17dfs/healthcheck/timeout",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "properties/services/patternProperties/^[a-zA-Z0-9._-]+$/properties/healthcheck/properties/timeout/format",
+       "value": "alpha67"
+      },
+      {
+       "format": "duration",
+       "instance_path": "services/17dfs/stop_grace_period",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "properties/services/patternProperties/^[a-zA-Z0-9._-]+$/properties/stop_grace_period/format",
+       "value": "indigo94"
+      }
+     ],
+     "pair": "compose-spec/1/old/0@old"
+    },
+    {
+     "leaf": [
+      {
+       "format": "duration",
+       "instance_path": "services/17dfs/healthcheck/interval",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "properties/services/patternProperties/^[a-zA-Z0-9._-]+$/properties/healthcheck/properties/interval/format",
+       "value": "delta55"
+      },
+      {
+       "format": "duration",
+       "instance_path": "services/17dfs/healthcheck/timeout",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "properties/services/patternProperties/^[a-zA-Z0-9._-]+$/properties/healthcheck/properties/timeout/format",
+       "value": "alpha67"
+      },
+      {
+       "format": "duration",
+       "instance_path": "services/17dfs/stop_grace_period",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "properties/services/patternProperties/^[a-zA-Z0-9._-]+$/properties/stop_grace_period/format",
+       "value": "indigo94"
+      }
+     ],
+     "pair": "compose-spec/1/old/0@new"
+    },
+    {
+     "leaf": [
+      {
+       "format": "duration",
+       "instance_path": "services/8/stop_grace_period",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "properties/services/patternProperties/^[a-zA-Z0-9._-]+$/properties/stop_grace_period/format",
+       "value": "prairie83"
+      }
+     ],
+     "pair": "compose-spec/1/old/2@old"
+    }
+   ]
+  }
+ },
+ "pairs": 1234,
+ "plan_six_matches_six": 1234,
+ "profiles": "Explicit validation profiles. A verdict in this study always names the profile that produced it.",
+ "unavailable": {
+  "jsoneditor": {
+   "-2": 2
+  },
+  "rjsf": {
+   "-1": 1210
+  },
+  "six": {}
+ }
+}

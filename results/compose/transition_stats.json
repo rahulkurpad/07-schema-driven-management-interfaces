@@ -1,0 +1,1230 @@
+{
+ "bootstrap": 2000,
+ "cluster": "schema history (SchemaStore file)",
+ "estimates": {
+  "jsoneditor.load": {
+   "asymmetry_backward_minus_forward": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "compile_error_replays": 0,
+   "compile_error_schemas": [],
+   "console_error_replays": 0,
+   "cross_backward": {
+    "altered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "altered_to_valid": [
+     0.8333333333333334,
+     0.8333333333333334,
+     0.8333333333333334
+    ],
+    "exact": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "exact_compiled": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "invalid": 30,
+    "invalid_silent_loss": [
+     0.6666666666666666,
+     0.6666666666666666,
+     0.6666666666666666
+    ],
+    "not_entered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "observed": 278,
+    "rejected_invalid": [
+     0.16666666666666666,
+     0.16666666666666666,
+     0.16666666666666666
+    ],
+    "rejected_valid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "replays": 280,
+    "runtime_failure": 0,
+    "silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stored_invalid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "timeout": 2,
+    "valid": 248,
+    "valid_compiled": 248
+   },
+   "cross_forward": {
+    "altered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "altered_to_valid": [
+     0.9456521739130435,
+     0.9456521739130435,
+     0.9456521739130435
+    ],
+    "exact": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "exact_compiled": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "invalid": 92,
+    "invalid_silent_loss": [
+     0.9456521739130435,
+     0.9456521739130435,
+     0.9456521739130435
+    ],
+    "not_entered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "observed": 337,
+    "rejected_invalid": [
+     0.05434782608695652,
+     0.05434782608695652,
+     0.05434782608695652
+    ],
+    "rejected_valid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "replays": 337,
+    "runtime_failure": 0,
+    "silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stored_invalid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "timeout": 0,
+    "valid": 245,
+    "valid_compiled": 245
+   },
+   "migration_fail_backward": {
+    "fail": 0,
+    "fix": 0,
+    "pairs": 248,
+    "rate": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "schemas_with_fail": 0
+   },
+   "migration_fail_backward_no_change": {
+    "fail": 0,
+    "fix": 0,
+    "pairs": 204
+   },
+   "migration_fail_forward": {
+    "fail": 0,
+    "fix": 0,
+    "pairs": 245,
+    "rate": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "schemas_with_fail": 0
+   },
+   "migration_fail_forward_no_change": {
+    "fail": 0,
+    "fix": 0,
+    "pairs": 204
+   },
+   "own_new": {
+    "altered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "altered_to_valid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "exact": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "exact_compiled": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "invalid": 0,
+    "invalid_silent_loss": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "not_entered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "observed": 337,
+    "rejected_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "rejected_valid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "replays": 337,
+    "runtime_failure": 0,
+    "silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stored_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "timeout": 0,
+    "valid": 337,
+    "valid_compiled": 337
+   },
+   "own_old": {
+    "altered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "altered_to_valid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "exact": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "exact_compiled": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "invalid": 0,
+    "invalid_silent_loss": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "not_entered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "observed": 280,
+    "rejected_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "rejected_valid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "replays": 280,
+    "runtime_failure": 0,
+    "silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stored_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "timeout": 0,
+    "valid": 280,
+    "valid_compiled": 280
+   },
+   "page_errors": 0,
+   "select_steps": 0,
+   "transitions_observed": 83,
+   "transitions_with_migration_fail": 0,
+   "trusted_events": 3696,
+   "untrusted_events": 0
+  },
+  "jsoneditor.typed": {
+   "asymmetry_backward_minus_forward": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "compile_error_replays": 0,
+   "compile_error_schemas": [],
+   "console_error_replays": 0,
+   "cross_backward": {
+    "altered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "altered_to_valid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exact": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exact_compiled": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "invalid": 11,
+    "invalid_silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "not_entered": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "observed": 92,
+    "rejected_invalid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rejected_valid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "replays": 94,
+    "runtime_failure": 0,
+    "silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stored_invalid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "timeout": 2,
+    "valid": 81,
+    "valid_compiled": 81
+   },
+   "cross_forward": {
+    "altered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "altered_to_valid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exact": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exact_compiled": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "invalid": 31,
+    "invalid_silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "not_entered": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "observed": 109,
+    "rejected_invalid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rejected_valid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "replays": 114,
+    "runtime_failure": 0,
+    "silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stored_invalid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "timeout": 5,
+    "valid": 78,
+    "valid_compiled": 78
+   },
+   "migration_fail_backward": {
+    "fail": 0,
+    "fix": 0,
+    "pairs": 76,
+    "rate": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "schemas_with_fail": 0
+   },
+   "migration_fail_backward_no_change": {
+    "fail": 0,
+    "fix": 0,
+    "pairs": 61
+   },
+   "migration_fail_forward": {
+    "fail": 0,
+    "fix": 0,
+    "pairs": 75,
+    "rate": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "schemas_with_fail": 0
+   },
+   "migration_fail_forward_no_change": {
+    "fail": 0,
+    "fix": 0,
+    "pairs": 61
+   },
+   "own_new": {
+    "altered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "altered_to_valid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "exact": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exact_compiled": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "invalid": 0,
+    "invalid_silent_loss": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "not_entered": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "observed": 105,
+    "rejected_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "rejected_valid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "replays": 114,
+    "runtime_failure": 1,
+    "silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stored_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "timeout": 8,
+    "valid": 105,
+    "valid_compiled": 105
+   },
+   "own_old": {
+    "altered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "altered_to_valid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "exact": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exact_compiled": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "invalid": 0,
+    "invalid_silent_loss": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "not_entered": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "observed": 87,
+    "rejected_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "rejected_valid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "replays": 94,
+    "runtime_failure": 1,
+    "silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stored_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "timeout": 6,
+    "valid": 87,
+    "valid_compiled": 87
+   },
+   "page_errors": 2,
+   "select_steps": 10465,
+   "transitions_observed": 79,
+   "transitions_with_migration_fail": 0,
+   "trusted_events": 1955547,
+   "untrusted_events": 22034
+  },
+  "rjsf.load": {
+   "asymmetry_backward_minus_forward": [
+    -0.00428783844531277,
+    -0.00428783844531277,
+    -0.00428783844531277
+   ],
+   "compile_error_replays": 1052,
+   "compile_error_schemas": [
+    "compose-spec"
+   ],
+   "console_error_replays": 0,
+   "cross_backward": {
+    "altered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "altered_to_valid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exact": [
+     0.11020408163265306,
+     0.11020408163265306,
+     0.11020408163265306
+    ],
+    "exact_compiled": [
+     0.84375,
+     0.84375,
+     0.84375
+    ],
+    "invalid": 28,
+    "invalid_silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "not_entered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "observed": 273,
+    "rejected_invalid": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "rejected_valid": [
+     0.889795918367347,
+     0.889795918367347,
+     0.889795918367347
+    ],
+    "replays": 280,
+    "runtime_failure": 6,
+    "silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stored_invalid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "timeout": 1,
+    "valid": 245,
+    "valid_compiled": 32
+   },
+   "cross_forward": {
+    "altered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "altered_to_valid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exact": [
+     0.10743801652892562,
+     0.10743801652892562,
+     0.10743801652892562
+    ],
+    "exact_compiled": [
+     0.896551724137931,
+     0.896551724137931,
+     0.896551724137931
+    ],
+    "invalid": 89,
+    "invalid_silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "not_entered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "observed": 331,
+    "rejected_invalid": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "rejected_valid": [
+     0.8925619834710744,
+     0.8925619834710744,
+     0.8925619834710744
+    ],
+    "replays": 337,
+    "runtime_failure": 6,
+    "silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stored_invalid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "timeout": 0,
+    "valid": 242,
+    "valid_compiled": 29
+   },
+   "migration_fail_backward": {
+    "fail": 2,
+    "fix": 2,
+    "pairs": 242,
+    "rate": [
+     0.008264462809917356,
+     0.008264462809917356,
+     0.008264462809917356
+    ],
+    "schemas_with_fail": 1
+   },
+   "migration_fail_backward_no_change": {
+    "fail": 0,
+    "fix": 0,
+    "pairs": 204
+   },
+   "migration_fail_forward": {
+    "fail": 3,
+    "fix": 0,
+    "pairs": 239,
+    "rate": [
+     0.012552301255230125,
+     0.012552301255230125,
+     0.012552301255230125
+    ],
+    "schemas_with_fail": 1
+   },
+   "migration_fail_forward_no_change": {
+    "fail": 0,
+    "fix": 0,
+    "pairs": 204
+   },
+   "own_new": {
+    "altered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "altered_to_valid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "exact": [
+     0.12084592145015106,
+     0.12084592145015106,
+     0.12084592145015106
+    ],
+    "exact_compiled": [
+     0.9302325581395349,
+     0.9302325581395349,
+     0.9302325581395349
+    ],
+    "invalid": 0,
+    "invalid_silent_loss": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "not_entered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "observed": 331,
+    "rejected_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "rejected_valid": [
+     0.879154078549849,
+     0.879154078549849,
+     0.879154078549849
+    ],
+    "replays": 337,
+    "runtime_failure": 6,
+    "silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stored_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "timeout": 0,
+    "valid": 331,
+    "valid_compiled": 43
+   },
+   "own_old": {
+    "altered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "altered_to_valid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "exact": [
+     0.12043795620437957,
+     0.12043795620437957,
+     0.12043795620437957
+    ],
+    "exact_compiled": [
+     0.9166666666666666,
+     0.9166666666666666,
+     0.9166666666666666
+    ],
+    "invalid": 0,
+    "invalid_silent_loss": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "not_entered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "observed": 274,
+    "rejected_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "rejected_valid": [
+     0.8795620437956204,
+     0.8795620437956204,
+     0.8795620437956204
+    ],
+    "replays": 280,
+    "runtime_failure": 6,
+    "silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stored_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "timeout": 0,
+    "valid": 274,
+    "valid_compiled": 36
+   },
+   "page_errors": 24,
+   "select_steps": 0,
+   "transitions_observed": 81,
+   "transitions_with_migration_fail": 2,
+   "trusted_events": 4027,
+   "untrusted_events": 0
+  },
+  "rjsf.typed": {
+   "asymmetry_backward_minus_forward": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "compile_error_replays": 357,
+   "compile_error_schemas": [
+    "compose-spec"
+   ],
+   "console_error_replays": 0,
+   "cross_backward": {
+    "altered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "altered_to_valid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exact": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exact_compiled": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "invalid": 9,
+    "invalid_silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "not_entered": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "observed": 89,
+    "rejected_invalid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rejected_valid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "replays": 94,
+    "runtime_failure": 2,
+    "silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stored_invalid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "timeout": 3,
+    "valid": 80,
+    "valid_compiled": 9
+   },
+   "cross_forward": {
+    "altered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "altered_to_valid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exact": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exact_compiled": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "invalid": 28,
+    "invalid_silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "not_entered": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "observed": 106,
+    "rejected_invalid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rejected_valid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "replays": 114,
+    "runtime_failure": 2,
+    "silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stored_invalid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "timeout": 6,
+    "valid": 78,
+    "valid_compiled": 10
+   },
+   "migration_fail_backward": {
+    "fail": 0,
+    "fix": 0,
+    "pairs": 78,
+    "rate": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "schemas_with_fail": 0
+   },
+   "migration_fail_backward_no_change": {
+    "fail": 0,
+    "fix": 0,
+    "pairs": 65
+   },
+   "migration_fail_forward": {
+    "fail": 0,
+    "fix": 0,
+    "pairs": 77,
+    "rate": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "schemas_with_fail": 0
+   },
+   "migration_fail_forward_no_change": {
+    "fail": 0,
+    "fix": 0,
+    "pairs": 66
+   },
+   "own_new": {
+    "altered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "altered_to_valid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "exact": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exact_compiled": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "invalid": 0,
+    "invalid_silent_loss": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "not_entered": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "observed": 109,
+    "rejected_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "rejected_valid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "replays": 114,
+    "runtime_failure": 2,
+    "silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stored_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "timeout": 3,
+    "valid": 109,
+    "valid_compiled": 15
+   },
+   "own_old": {
+    "altered": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "altered_to_valid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "exact": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exact_compiled": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "invalid": 0,
+    "invalid_silent_loss": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "not_entered": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "observed": 88,
+    "rejected_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "rejected_valid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "replays": 94,
+    "runtime_failure": 2,
+    "silent_loss": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stored_invalid": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "timeout": 4,
+    "valid": 88,
+    "valid_compiled": 11
+   },
+   "page_errors": 0,
+   "select_steps": 9493,
+   "transitions_observed": 80,
+   "transitions_with_migration_fail": 0,
+   "trusted_events": 913758,
+   "untrusted_events": 18922
+  }
+ },
+ "plan_standard": {
+  "both_invalid": 123,
+  "both_valid": 580,
+  "pairs": 1234,
+  "ref_only": 531,
+  "standard_keywords_on_ref_valid": {
+   "format:duration": 531
+  },
+  "standard_only": 0
+ },
+ "plan_steps_typed": 85554,
+ "plan_validators": {
+  "both_invalid": 123,
+  "both_valid": 580,
+  "pairs": 1234,
+  "ref_only": 531,
+  "strict_keywords_on_ref_valid": {
+   "format:duration": 531
+  },
+  "strict_only": 0
+ },
+ "records": {
+  "load": {
+   "both": 494,
+   "new_only": 92,
+   "stale": 31
+  },
+  "typed": {
+   "both": 165,
+   "new_only": 32,
+   "stale": 11
+  }
+ },
+ "replays": {
+  "jsoneditor.load": 1234,
+  "jsoneditor.typed": 416,
+  "rjsf.load": 1234,
+  "rjsf.typed": 416
+ },
+ "seed": 20261225,
+ "transitions": {
+  "change_class": {
+   "additive": 3,
+   "annotation_only": 2,
+   "no_change": 68,
+   "other_change": 10
+  },
+  "render_errors": {
+   "jsoneditor": {},
+   "rjsf": {}
+  },
+  "render_limitations": {
+   "jsoneditor": {},
+   "rjsf": {}
+  },
+  "schemas": 1,
+  "supported": {
+   "jsoneditor": 83,
+   "rjsf": 83
+  },
+  "supported_with_records": {
+   "jsoneditor": 83,
+   "rjsf": 83
+  },
+  "total": 83,
+  "unsupported_by_side": {
+   "jsoneditor": {},
+   "rjsf": {}
+  },
+  "unsupported_schemas": {
+   "jsoneditor": [],
+   "rjsf": []
+  },
+  "unsupported_transitions_by_limitation": {
+   "jsoneditor": {},
+   "rjsf": {}
+  },
+  "versions": 84,
+  "versions_rendered": {
+   "jsoneditor": 84,
+   "rjsf": 84
+  },
+  "without_records": 0
+ }
+}

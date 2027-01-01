@@ -1,0 +1,11 @@
+{
+ "blobs_sha256": "63ea3f76ec22c888deadaa3fe46fbe61409026e8825a31cb4e49f6a1e4e7ebd0",
+ "documents": 193,
+ "index_sha256": "9373ebd6ee7d268253f2102a0c2dde84bd47f30eaf28bfe32b113f0825a3258f",
+ "license": "Apache-2.0, data/public/licenses/schemastore-LICENSE",
+ "missing": [
+  "https://json.schemastore.org/compilerdefaults-schema.json"
+ ],
+ "source": "raw.githubusercontent.com/schemastore/schemastore/<referring commit>/src/schemas/json/<name>.json",
+ "versions": 109
+}

@@ -53,7 +53,9 @@ def js_norm(v: Any) -> Any:
 
 
 def schema_for(model: Model) -> dict:
-    return json.loads(json.dumps(model.reference_schema()))
+    """The schema the worker receives: the version with its pinned external documents bundled in (schemaui.external)."""
+    from .external import bundle
+    return json.loads(json.dumps(bundle(model.reference_schema(), model.ext, model.name)))
 
 
 def locate_by_id(root: El):

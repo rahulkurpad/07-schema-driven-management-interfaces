@@ -3,7 +3,7 @@ name = "schemaui"
 version = "1.0.0"
 description = "Headless schema-driven management interface generator and evaluation harness"
 requires-python = ">=3.13"
-dependencies = ["jsonschema[format-nongpl]==4.26.0", "numpy==2.5.5", "matplotlib==3.11.2", "PyYAML==6.0.5"]
+dependencies = ["jsonschema[format-nongpl]==4.26.0", "numpy==2.5.5", "matplotlib==3.11.2", "PyYAML==6.0.5", "regress==2026.9.1"]
 license = { text = "Apache-2.0" }
 
 [tool.pytest.ini_options]

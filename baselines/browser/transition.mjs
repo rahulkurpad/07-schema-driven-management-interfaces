@@ -9,11 +9,16 @@ import { spawn } from "node:child_process";
 import { tmpdir } from "node:os";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
-import { chromium } from "playwright";
+import * as playwright from "playwright";
+
+// Browser engine: chromium (the default and the engine of every committed trace), firefox or webkit (BROWSER_ENGINE).
+const ENGINE = process.env.BROWSER_ENGINE || "chromium";
+const engine = playwright[ENGINE];
 import { run, settle } from "./replay.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const MOUNT_TIMEOUT = 15000;
+// Mount budget per version; MOUNT_TIMEOUT_MS overrides it (the committed runs use the default).
+const MOUNT_TIMEOUT = Number(process.env.MOUNT_TIMEOUT_MS || 15000);
 const RECORD_TIMEOUT = 60000;
 
 async function withTimeout(p, ms, what) {
@@ -49,7 +54,7 @@ async function mountWith(page, fn, schema, data) {
 }
 
 function meta(browser, generator) {
-  return { generator, browser: browser.version(), playwright: JSON.parse(readFileSync(join(HERE, "node_modules/playwright/package.json"), "utf8")).version, node: process.version };
+  return { generator, engine: ENGINE, browser: browser.version(), playwright: JSON.parse(readFileSync(join(HERE, "node_modules/playwright/package.json"), "utf8")).version, node: process.version };
 }
 
 const GOTO_TIMEOUT = 30000;
@@ -78,7 +83,7 @@ async function pool(items, concurrency, browser, fn, onError) {
 export async function render(versionsPath, generator, outPath, concurrency = 8) {
   const { versions } = JSON.parse(readFileSync(versionsPath, "utf8"));
   const url = pathToFileURL(join(HERE, "dist", `${generator}.html`)).href;
-  const browser = await chromium.launch({ headless: true });
+  const browser = await engine.launch({ headless: true });
   const m = meta(browser, generator);
   const rows = [];
   await pool(versions, concurrency, browser, async (page, v) => {
@@ -140,7 +145,7 @@ async function loadRecord(page, schema, rec) {
 export async function load(casesPath, generator, outPath, concurrency = 8) {
   const { cases } = JSON.parse(readFileSync(casesPath, "utf8"));
   const url = pathToFileURL(join(HERE, "dist", `${generator}.html`)).href;
-  const browser = await chromium.launch({ headless: true });
+  const browser = await engine.launch({ headless: true });
   const m = meta(browser, generator);
   const rows = [];
   await pool(cases, concurrency, browser, async (page, c) => {
@@ -219,7 +224,7 @@ export async function typedIsolated(casesPath, generator, outPath, concurrency =
   rmSync(dir, { recursive: true, force: true });
   rows.sort((a, b) => (a.rid < b.rid ? -1 : a.rid > b.rid ? 1 : 0));
   writeFileSync(outPath, rows.map((r) => JSON.stringify(r)).join("\n") + "\n");
-  return { ...(m || {}), orchestration: "one child process per schema version" };
+  return { ...(m || {}), engine: ENGINE, orchestration: "one child process per schema version" };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

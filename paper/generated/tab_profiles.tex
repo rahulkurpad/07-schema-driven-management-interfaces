@@ -1,0 +1,15 @@
+standard & format:ipv4+ipv6 & 106 \\
+\midrule
+strict2020 & format:ipv4+ipv6 & 106 \\
+\midrule
+rjsf native & draft-04 schema not compiled & 2{,}176 \\
+ & draft: \$ref siblings applied & 12 \\
+ & format (outside the draft):byte & 28 \\
+ & schema not compiled: legacy id keyword & 24 \\
+\midrule
+JSON Editor native & composition: closed allOf members, merged by the generator & 6 \\
+ & draft: \$ref siblings applied & 12 \\
+ & format:ipv4+ipv6 & 106 \\
+ & generator: unsupported keyword reported as an error (propertyNames) & 193 \\
+ & generator: validator did not finish (timeout: raw) & 1 \\
+\bottomrule

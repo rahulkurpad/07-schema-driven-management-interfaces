@@ -5,7 +5,8 @@
   template is not redistributed; source/BUILD.txt names the pinned template and its SHA-256.
 * submission/manuscript.pdf: built from source/ with the IEEE Access template and pdflatex + bibtex.
 * submission/supplement.pdf: supplementary tables (paper/supplement.tex, tectonic).
-* submission/SHA256SUMS: hashes of every file in submission/ except source/ and SHA256SUMS itself.
+* submission/SHA256SUMS: hashes of every file in submission/ except source/, SHA256SUMS itself and READINESS_CHECKLIST.md,
+  which scripts/check_readiness.py writes after the package is built.
 
 Needs pdflatex and bibtex (env PDFLATEX, BIBTEX) with the TeX Live packages listed in BUILD_PACKAGES, tectonic
 (env TECTONIC), and the template zip, which is fetched once into paper/.ieeeaccess/ (not tracked) and checked
@@ -15,6 +16,7 @@ against TEMPLATE_SHA256. The build fails on any LaTeX error, undefined reference
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -120,6 +122,16 @@ def build_manuscript() -> None:
         blg = (b / f"{MAIN}.blg").read_text(errors="replace")
         if bad or re.search(r"(?m)^(?:Warning--|I couldn't|Repeated entry)", blg):
             sys.exit("manuscript build problems:\n" + "\n".join(bad) + blg[-1500:])
+        # Overfull boxes over 1 pt in paragraphs; a box whose content is empty ("[]") is the class's own title-page box.
+        over, empty = [], 0
+        for m in re.finditer(r"Overfull \\hbox \((\d+\.\d+)pt too wide\) in paragraph at lines (\d+)--\d+\n(.*)\n", log):
+            if float(m.group(1)) <= 1.0:
+                continue
+            if m.group(3).strip() in ("[]", "[]  "):
+                empty += 1
+            else:
+                over.append(f"{float(m.group(1)):.1f}pt line {m.group(2)}")
+        (ROOT / "results" / "build_overfull.json").write_text(json.dumps({"manuscript": over, "empty_class_boxes": empty}, indent=1) + "\n")
         shutil.copy(b / f"{MAIN}.pdf", SUB / "manuscript.pdf")
         shutil.copy(b / f"{MAIN}.bbl", SRC / f"{MAIN}.bbl")
 
@@ -142,7 +154,7 @@ def write_zip_and_sums() -> None:
                 zi = zipfile.ZipInfo(str(p.relative_to(SRC)), date_time=ZIP_DATE)
                 zi.compress_type = zipfile.ZIP_DEFLATED
                 z.writestr(zi, p.read_bytes())
-    files = sorted(p for p in SUB.iterdir() if p.is_file() and p.name != "SHA256SUMS")
+    files = sorted(p for p in SUB.iterdir() if p.is_file() and p.name not in ("SHA256SUMS", "READINESS_CHECKLIST.md"))
     lines = [f"{sha256(p)}  {p.name}" for p in files]
     (SUB / "SHA256SUMS").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))

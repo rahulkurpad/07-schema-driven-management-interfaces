@@ -1,7 +1,9 @@
 """Models, reference resolution and the reference validator.
 
 A Model is a JSON document plus a JSON pointer to the schema of interest. Bare JSON Schema documents use
-the pointer "#". OpenAPI 3.1 documents use "#/components/schemas/Name". Only local references are resolved.
+the pointer "#". OpenAPI 3.1 documents use "#/components/schemas/Name". The generator and the sampler resolve only
+local references. A SchemaStore version also carries ext, the key of its pinned external documents
+(schemaui.external): the validators resolve its external references from those pinned copies and nothing else.
 """
 
 from __future__ import annotations
@@ -29,12 +31,16 @@ class Model:
     name: str
     doc: dict
     entry: str = "#"
+    ext: str | None = None
 
     def digest_json(self) -> str:
-        return json.dumps({"doc": self.doc, "entry": self.entry}, sort_keys=True, separators=(",", ":"))
+        d: dict[str, Any] = {"doc": self.doc, "entry": self.entry}
+        if self.ext:
+            d["ext"] = self.ext
+        return json.dumps(d, sort_keys=True, separators=(",", ":"))
 
     def copy(self) -> "Model":
-        return Model(self.name, copy.deepcopy(self.doc), self.entry)
+        return Model(self.name, copy.deepcopy(self.doc), self.entry, self.ext)
 
     def root_schema(self) -> dict:
         return resolve_pointer(self.doc, self.entry)
@@ -88,10 +94,31 @@ def deref(doc: dict, schema: Any, limit: int = 12) -> Any:
 _STRICT = referencing.Registry()
 
 
-def make_validator(model: Model):
+def registry_for(model: Model) -> referencing.Registry:
+    """Empty registry (local references only), or the pinned external documents of a SchemaStore version."""
+    if not model.ext:
+        return _STRICT
+    from .external import registry
+    return registry(model.ext)
+
+
+def validation_schema(model: Model) -> Any:
+    """reference_schema(), with the version's site URL as its base URI when it has external documents and no $id, so
+    that relative external references resolve as they do on the SchemaStore site."""
     schema = model.reference_schema()
+    if not model.ext or not isinstance(schema, dict):
+        return schema
+    from .external import _id_of, base_uri
+    if _id_of(schema):
+        return schema
+    key = "id" if "draft-04" in str(schema.get("$schema", "")) else "$id"
+    return {**schema, key: base_uri(schema, model.name)}
+
+
+def make_validator(model: Model):
+    schema = validation_schema(model)
     cls = validator_for(schema, default=Draft202012Validator)
-    return cls(schema, format_checker=reference_format_checker(), registry=_STRICT)
+    return cls(schema, format_checker=reference_format_checker(), registry=registry_for(model))
 
 
 def validator_for_model(model: Model):

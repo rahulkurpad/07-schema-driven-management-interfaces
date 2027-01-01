@@ -1,16 +1,30 @@
 {
+ "corpus": "schemastore",
+ "engine": "chromium",
  "generators": {
   "jsoneditor": {
    "load": {
     "browser": "161.0.8219.4",
+    "engine": "chromium",
     "generator": "jsoneditor",
     "node": "v24.14.0",
     "playwright": "1.66.1",
-    "replays": 5056,
+    "replays": 5908,
     "version": "2.17.4"
+   },
+   "probe": {
+    "browser": "161.0.8219.4",
+    "engine": "chromium",
+    "generator": "jsoneditor",
+    "mount_timeout_ms": 120000,
+    "node": "v24.14.0",
+    "playwright": "1.66.1",
+    "version": "2.17.4",
+    "versions": 51
    },
    "render": {
     "browser": "161.0.8219.4",
+    "engine": "chromium",
     "generator": "jsoneditor",
     "node": "v24.14.0",
     "playwright": "1.66.1",
@@ -18,25 +32,32 @@
    },
    "typed": {
     "browser": "161.0.8219.4",
+    "engine": "chromium",
     "generator": "jsoneditor",
     "node": "v24.14.0",
     "orchestration": "one child process per schema version",
     "playwright": "1.66.1",
-    "replays": 1722,
+    "replays": 2006,
     "version": "2.17.4"
    }
   },
   "rjsf": {
    "load": {
     "browser": "161.0.8219.4",
+    "engine": "chromium",
     "generator": "rjsf",
     "node": "v24.14.0",
     "playwright": "1.66.1",
-    "replays": 5222,
+    "replays": 6578,
     "version": "6.11.1"
+   },
+   "probe": {
+    "mount_timeout_ms": 120000,
+    "versions": 0
    },
    "render": {
     "browser": "161.0.8219.4",
+    "engine": "chromium",
     "generator": "rjsf",
     "node": "v24.14.0",
     "playwright": "1.66.1",
@@ -44,15 +65,17 @@
    },
    "typed": {
     "browser": "161.0.8219.4",
+    "engine": "chromium",
     "generator": "rjsf",
     "node": "v24.14.0",
+    "orchestration": "one child process per schema version",
     "playwright": "1.66.1",
-    "replays": 1778,
+    "replays": 2230,
     "version": "6.11.1"
    }
   }
  },
- "plan_sha256": "3eecea8cb262c4c29c36abd9701c609888818222298253dc5b3452aabf05ff9c",
+ "plan_sha256": "fba74f964547cae39de1c283bf67d36db19c7d61d35489ddf4dd942a137c2a78",
  "python": {
   "fqdn": "1.6.0",
   "idna": "3.22",
@@ -65,13 +88,17 @@
   "uri-template": "1.3.0",
   "webcolors": "25.10.0"
  },
+ "sample": 1,
  "trace_sha256": {
-  "render_jsoneditor.jsonl.gz": "a03326cbf9b82a5c4ab5d589a96db264454760315971b3be3f8a161bc8f81056",
-  "render_rjsf.jsonl.gz": "88644d01f24cc594f9fef5dbe08a795e5317ff9363076ce0fd4c918937cf63f6",
-  "repeat_load_rjsf.jsonl.gz": "3fd21438cff3eefdd2396b15e05b30122683be918905b079e6c253a94cf1e128",
-  "traces_load_jsoneditor.jsonl.gz": "47d88b75080c4c4a95525ce33d8757a70e4ff6d94c7a2084c83d8dfc16720e7b",
-  "traces_load_rjsf.jsonl.gz": "df23f6a1ab180d2a4c339a35a45723d308981bdba1ed5be485d752256a807801",
-  "traces_typed_jsoneditor.jsonl.gz": "3fc723499e70e6737b2c9dd163a5e554f3d10853a2f0c4a31bd318ad0e3531c6",
-  "traces_typed_rjsf.jsonl.gz": "681c995190f8cc29a3851b95a3a1c583b7913c0a6f47d40400524442a883fbf8"
+  "render_jsoneditor.jsonl.gz": "5b958bc8f516b8f6a7b4e11841fa283e99695ab8d2ae5ea6b2ecb5c85bc2a6b6",
+  "render_probe_jsoneditor.jsonl.gz": "8c60eaba0416fb5b49e948fc34971723097ebc0481c4463ff39743aa3211e613",
+  "render_probe_rjsf.jsonl.gz": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "render_rjsf.jsonl.gz": "407edddf979503ebecc8150c33f2fdb9f93773b8a584d3f99ad9b751bd807e88",
+  "repeat_load_jsoneditor.jsonl.gz": "75f35ecc43721cbe31e1e4e358d9566e56f0abee9c218afc016ca23bd894b718",
+  "repeat_load_rjsf.jsonl.gz": "c0b8ace888186334eeb9cb4f6e1cd67aed10d99748d07f9bf9ef70affe7ef5c1",
+  "traces_load_jsoneditor.jsonl.gz": "2a184daeaa92398fbf56cac72970d6cf3b93c63b320f52644c8bc8b55e187561",
+  "traces_load_rjsf.jsonl.gz": "b560f5ccee26db2209ac6a05f2c0fe8ae359f22f62a9e34b3f832607ce44894f",
+  "traces_typed_jsoneditor.jsonl.gz": "a56ed4ae000736dedcd16c75810c3fd4b5ad1ba935e35452d0b8b60e538a98ba",
+  "traces_typed_rjsf.jsonl.gz": "508ce2fed7dc85397d0c3bf5d658d120c457d81708635a153e64d9ed1cd9c58f"
  }
 }

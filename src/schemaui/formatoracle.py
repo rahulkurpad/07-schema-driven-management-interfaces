@@ -18,12 +18,11 @@ import referencing
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.validators import validator_for
 
-from .refs import Model
+from .refs import Model, registry_for, validation_schema
 
 STRICT_FORMATS = ("date", "time", "date-time", "duration", "email", "idn-email", "hostname", "idn-hostname", "ipv4", "ipv6",
                   "uri", "uri-reference", "iri", "iri-reference", "uri-template", "uuid", "json-pointer",
                   "relative-json-pointer", "regex")
-_REGISTRY = referencing.Registry()
 
 
 def strict_checker() -> FormatChecker:
@@ -37,9 +36,9 @@ def strict_checker() -> FormatChecker:
 def strict_validator(model: Model):
     v = model.__dict__.get("_strict")
     if v is None:
-        schema = model.reference_schema()
+        schema = validation_schema(model)
         cls = validator_for(schema, default=Draft202012Validator)
-        v = cls(schema, format_checker=strict_checker(), registry=_REGISTRY)
+        v = cls(schema, format_checker=strict_checker(), registry=registry_for(model))
         model.__dict__["_strict"] = v
     return v
 

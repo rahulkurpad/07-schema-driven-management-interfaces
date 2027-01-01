@@ -1,8 +1,9 @@
 {
  "browser": "161.0.8219.4",
+ "engine": "chromium",
  "generator": "jsoneditor",
  "node": "v24.14.0",
  "playwright": "1.66.1",
- "replays": 5056,
+ "replays": 5908,
  "version": "2.17.4"
 }

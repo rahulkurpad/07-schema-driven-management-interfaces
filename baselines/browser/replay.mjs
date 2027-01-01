@@ -5,7 +5,11 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
-import { chromium } from "playwright";
+import * as playwright from "playwright";
+
+// Browser engine: chromium (the default and the engine of every committed trace), firefox or webkit (BROWSER_ENGINE).
+const ENGINE = process.env.BROWSER_ENGINE || "chromium";
+const engine = playwright[ENGINE];
 import { ADAPTERS } from "./adapters.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -83,7 +87,7 @@ export async function run(casesPath, generator, outPath, concurrency = 4) {
   if (!adapter) throw new Error(`unknown generator ${generator}`);
   const { cases } = JSON.parse(readFileSync(casesPath, "utf8"));
   const url = pathToFileURL(join(HERE, "dist", `${generator}.html`)).href;
-  const browser = await chromium.launch({ headless: true });
+  const browser = await engine.launch({ headless: true });
   const meta = { generator, browser: browser.version(), playwright: JSON.parse(readFileSync(join(HERE, "node_modules/playwright/package.json"), "utf8")).version };
   const queue = cases.slice();
   const rows = [];
@@ -132,7 +136,7 @@ export async function run(casesPath, generator, outPath, concurrency = 4) {
 // runtime error. Used for the public schemas, whose records are not replayed.
 export async function renderAll(schemasPath, generator, outPath) {
   const { schemas } = JSON.parse(readFileSync(schemasPath, "utf8"));
-  const browser = await chromium.launch({ headless: true });
+  const browser = await engine.launch({ headless: true });
   const context = await browser.newContext({ locale: "en-US", timezoneId: "UTC", serviceWorkers: "block" });
   await context.route(/^(?!file:)/, (route) => route.abort());
   await context.clock.setFixedTime(new Date("2026-01-01T00:00:00Z"));

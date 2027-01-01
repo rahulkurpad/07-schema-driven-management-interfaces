@@ -1,0 +1,10 @@
+{
+ "browser": "27.2",
+ "engine": "webkit",
+ "generator": "jsoneditor",
+ "mount_timeout_ms": 120000,
+ "node": "v24.14.0",
+ "playwright": "1.66.1",
+ "version": "2.17.4",
+ "versions": 51
+}

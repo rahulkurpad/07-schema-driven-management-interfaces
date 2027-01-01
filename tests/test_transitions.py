@@ -44,7 +44,7 @@ def test_strict_oracle_asserts_formats_the_reference_ignores():
 
 def _x(side, form, validity="both"):
     rec = {"schema": "s", "side": side, "validity": validity, "value": {"a": 1, "b": False}, "ref_old": 1,
-           "ref_new": 1 if validity == "both" else 0, "strict_errors_old": [], "strict_errors_new": [], "plan_old": [], "plan_new": []}
+           "ref_new": 1 if validity == "both" else 0, "strict_errors_old": [], "strict_errors_new": [], "standard_errors_old": [], "standard_errors_new": [], "plan_old": [], "plan_new": []}
     t = {"tid": "s/1", "k": 1, "change_class": "additive", "old": 0, "new": 1}
     return {"rec": rec, "t": t, "form": form, "vid": f"s@{0 if form == 'old' else 1}", "replay": f"s/1/{side}/0@{form}",
             "relation": "own" if form == side else "cross"}

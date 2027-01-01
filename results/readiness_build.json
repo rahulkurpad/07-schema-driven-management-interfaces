@@ -1,0 +1,18 @@
+{
+ "at": "2026-12-30 23:01Z",
+ "epoch": 1797984000,
+ "first": {
+  "paper/paper.pdf": "1cc1b8e6eeb2d2faa147412b84a89ff9836603a09c2d8fc39f1af057214c33d2",
+  "submission/manuscript.pdf": "d71c87317b36fad7ef6fa7c6a5d9a8b8a5aa8d0006d53ee86bd51f89f8d97331",
+  "submission/source.zip": "101b5062bfc5cedd78a368d6521916d71bbe3c7c60b25cba04ccd4f054578680",
+  "submission/supplement.pdf": "7e45a14b7665e44f3b6405ce559d4fca03f808e0039c79e8a2605ac61e582f07"
+ },
+ "pdflatex": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
+ "second": {
+  "paper/paper.pdf": "1cc1b8e6eeb2d2faa147412b84a89ff9836603a09c2d8fc39f1af057214c33d2",
+  "submission/manuscript.pdf": "d71c87317b36fad7ef6fa7c6a5d9a8b8a5aa8d0006d53ee86bd51f89f8d97331",
+  "submission/source.zip": "101b5062bfc5cedd78a368d6521916d71bbe3c7c60b25cba04ccd4f054578680",
+  "submission/supplement.pdf": "7e45a14b7665e44f3b6405ce559d4fca03f808e0039c79e8a2605ac61e582f07"
+ },
+ "tectonic": "Tectonic 0.17.0"
+}

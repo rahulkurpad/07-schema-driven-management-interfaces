@@ -1,0 +1,13 @@
+{
+ "at": "2026-12-30 23:52Z",
+ "changed_after": [],
+ "command": "TRANSITIONS=analyze SKIP_VENV=1 scripts/reproduce.sh --offline",
+ "completed": true,
+ "exit_code": 0,
+ "gzip_header_only": [
+  "results/raw_baseline_instances.csv.gz",
+  "results/raw_instances.csv.gz"
+ ],
+ "log": "reproduce_offline.log",
+ "tree_state": "9774e738a1896bfe85a1cd37397a16533018bea50f0dd5fee6a5487242c140b4"
+}

@@ -1,0 +1,68 @@
+{
+ "plan_validators": {
+  "both_invalid": 505,
+  "both_valid": 5941,
+  "pairs": 6552,
+  "ref_only": 106,
+  "strict_keywords_on_ref_valid": {
+   "anyOf": 106
+  },
+  "strict_only": 0
+ },
+ "render_errors": {
+  "jsoneditor": {
+   "Must set ajax option to true to load external ref compilerde": 1,
+   "Must set ajax option to true to load external ref https://js": 108,
+   "timeout: package@0": 1,
+   "timeout: package@1": 1,
+   "timeout: package@2": 1,
+   "timeout: package@3": 1,
+   "timeout: package@4": 1,
+   "timeout: package@5": 1,
+   "timeout: package@6": 1,
+   "timeout: package@7": 1,
+   "timeout: package@8": 1
+  },
+  "rjsf": {
+   "Could not find a definition for https://json.schemastore.org": 104
+  }
+ },
+ "replays": {
+  "jsoneditor.load": 5056,
+  "jsoneditor.typed": 1722,
+  "rjsf.load": 5222,
+  "rjsf.typed": 1778
+ },
+ "source": "results/transition_stats.json at commit 2c83a92 (local references only, no bundling)",
+ "supported": {
+  "jsoneditor": 362,
+  "rjsf": 374
+ },
+ "supported_with_records": {
+  "jsoneditor": 351,
+  "rjsf": 363
+ },
+ "unsupported_schemas": {
+  "jsoneditor": [
+   "cargo",
+   "compilerconfig",
+   "dependabot-2.0",
+   "eslintrc",
+   "package",
+   "pre-commit-config",
+   "pyproject"
+  ],
+  "rjsf": [
+   "cargo",
+   "dependabot-2.0",
+   "eslintrc",
+   "package",
+   "pre-commit-config",
+   "pyproject"
+  ]
+ },
+ "versions_rendered": {
+  "jsoneditor": 380,
+  "rjsf": 394
+ }
+}

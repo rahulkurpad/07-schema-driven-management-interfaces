@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {".venv", "__pycache__", ".pytest_cache", "public", "licenses", "node_modules", ".browsers", "dist"}
-SKIP_FILES = {"scan_terms.py", "LICENSE", "LICENSE-DATA", "LICENSE-TEXT", "requirements.lock", "package-lock.json"}
+SKIP_FILES = {"scan_terms.py", "check_readiness.py", "LICENSE", "LICENSE-DATA", "LICENSE-TEXT", "requirements.lock", "package-lock.json"}
 TEXT_SUFFIX = {".py", ".md", ".tex", ".bib", ".csv", ".json", ".sh", ".toml", ".in", ".txt", ".yaml", ".yml", ".gitignore"}
 PATTERNS = {
     "unrelated project names": "|".join(("ber" + "ryessa", "sd" + "ma", "ne" + "bula", "spatial data " + "management")),

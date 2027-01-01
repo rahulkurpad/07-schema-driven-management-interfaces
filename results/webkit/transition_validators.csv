@@ -1,0 +1,9 @@
+generator,first,second,n,both_valid,first_only,second_only,both_invalid,agree
+rjsf,ref_form,standard_form,1124,1041,0,0,83,1.0
+rjsf,ref_form,strict_form,1124,1041,0,0,83,1.0
+rjsf,ref_form,gen_validator_ok,1124,1036,5,3,80,0.9928825622775801
+rjsf,standard_form,gen_validator_ok,1124,1036,5,3,80,0.9928825622775801
+jsoneditor,ref_form,standard_form,1536,1395,26,0,115,0.9830729166666666
+jsoneditor,ref_form,strict_form,1536,1395,26,0,115,0.9830729166666666
+jsoneditor,ref_form,gen_validator_ok,1536,1353,68,3,112,0.9537760416666666
+jsoneditor,standard_form,gen_validator_ok,1536,1353,42,3,138,0.970703125

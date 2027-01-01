@@ -104,13 +104,17 @@ def transition_macros(mac, camel, num, pct, ci) -> None:
         mac("TrPy" + camel(k), v)
     for g in ("rjsf", "jsoneditor"):
         mac(f"Tr{camel(g)}RenderTimeouts", str(sum(1 for r in _rows("transition_render.csv") if r["generator"] == g and r["error"].startswith("timeout"))))
-    rp = json.loads((RES / "transition_repeat.json").read_text())
-    mac("TrRepeatGenerator", GEN_LABEL[rp["generator"]])
-    mac("TrRepeatReplays", num(rp["replays"]))
-    mac("TrRepeatChanged", num(rp["outcome_changed"]))
-    mac("TrRepeatChangedShare", pct(rp["outcome_changed"] / rp["replays"], 1))
-    mac("TrRepeatBetweenOutcomes", num(rp["changed_between_generator_outcomes"]))
-    mac("TrRepeatMaxShift", f"{100 * rp['max_valid_rate_shift']:.1f}")
+    ps = st["plan_standard"]
+    mac("TrStandardPairs", num(ps["pairs"]))
+    mac("TrStandardRefOnly", num(ps["ref_only"]))
+    mac("TrStandardStandardOnly", num(ps["standard_only"]))
+    mac("TrStandardAgree", pct((ps["both_valid"] + ps["both_invalid"]) / ps["pairs"], 1))
+    mac("TrStandardKeywords", ", ".join(f"\\texttt{{{k}}} ({v})" for k, v in ps["standard_keywords_on_ref_valid"].items()) or "none")
+    for g in ("rjsf", "jsoneditor"):
+        for lim, n in tr["render_limitations"][g].items():
+            mac(f"Tr{camel(g)}Limit{camel(lim)}", num(n))
+        for lim, n in tr["unsupported_transitions_by_limitation"][g].items():
+            mac(f"Tr{camel(g)}UnsupportedBy{camel(lim)}", num(n))
     causes: dict[str, int] = {}
     for r in _rows("raw_transitions.csv"):
         if r["cause"]:
@@ -161,7 +165,7 @@ def transition_macros(mac, camel, num, pct, ci) -> None:
         out.append(" & ".join(cells) + " \\\\")
     (GEN / "tab_transition_schema.tex").write_text("\n".join(out) + "\n\\bottomrule\n")
 
-    names = {"ref_form": "reference", "strict_form": "strict", "gen_validator_ok": "generator"}
+    names = {"ref_form": "reference", "strict_form": "strict2020", "standard_form": "standard", "gen_validator_ok": "native"}
     out = []
     for r in _rows("transition_validators.csv"):
         out.append(f"{GEN_LABEL[r['generator']]} & {names[r['first']]} / {names[r['second']]} & {num(int(r['n']))} & "

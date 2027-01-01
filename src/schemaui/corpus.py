@@ -65,7 +65,8 @@ def public_units(root: Path = ROOT) -> list[Unit]:
             if not eligible or eligible[-1]["sha256"] == last:
                 continue
             last = eligible[-1]["sha256"]
-            versions.append(Model(entry["file"][:-5], json.loads(eligible[-1]["text"]), "#"))
+            name = entry["file"][:-5]
+            versions.append(Model(name, json.loads(eligible[-1]["text"]), "#", f"{name}@{eligible[-1]['commit']}"))
         units.append(Unit("public", entry["file"][:-5], versions, [None] * len(versions), [None] * len(versions)))
     pet = prov["petstore"]
     body = (root / pet["path"]).read_bytes()

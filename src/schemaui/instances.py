@@ -16,7 +16,7 @@ import referencing.exceptions
 from jsonschema.exceptions import best_match
 
 from .formats import reference_format_checker
-from .refs import _STRICT, Model, Unresolvable, validator_for_model
+from .refs import Model, Unresolvable, registry_for, validator_for_model
 from .regexgen import generate as regex_generate
 from .schema_util import Unmergeable, flatten_allof, infer_type, merge_schemas
 
@@ -162,7 +162,7 @@ class Sampler:
                 wrapper["$schema"] = self.doc["$schema"]
             if isinstance(branch, dict):
                 wrapper.update(branch)
-            v = validator_for_model(self.model).__class__(wrapper, format_checker=reference_format_checker(), registry=_STRICT)
+            v = validator_for_model(self.model).__class__(wrapper, format_checker=reference_format_checker(), registry=registry_for(self.model))
             hit = cache[id(branch)] = (branch, v)
         return hit[1]
 

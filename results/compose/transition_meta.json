@@ -1,0 +1,96 @@
+{
+ "corpus": "compose",
+ "engine": "chromium",
+ "generators": {
+  "jsoneditor": {
+   "load": {
+    "browser": "161.0.8219.4",
+    "engine": "chromium",
+    "generator": "jsoneditor",
+    "node": "v24.14.0",
+    "playwright": "1.66.1",
+    "replays": 1234,
+    "version": "2.17.4"
+   },
+   "probe": {
+    "mount_timeout_ms": 120000,
+    "versions": 0
+   },
+   "render": {
+    "browser": "161.0.8219.4",
+    "engine": "chromium",
+    "generator": "jsoneditor",
+    "node": "v24.14.0",
+    "playwright": "1.66.1",
+    "version": "2.17.4"
+   },
+   "typed": {
+    "browser": "161.0.8219.4",
+    "engine": "chromium",
+    "generator": "jsoneditor",
+    "node": "v24.14.0",
+    "orchestration": "one child process per schema version",
+    "playwright": "1.66.1",
+    "replays": 416,
+    "version": "2.17.4"
+   }
+  },
+  "rjsf": {
+   "load": {
+    "browser": "161.0.8219.4",
+    "engine": "chromium",
+    "generator": "rjsf",
+    "node": "v24.14.0",
+    "playwright": "1.66.1",
+    "replays": 1234,
+    "version": "6.11.1"
+   },
+   "probe": {
+    "mount_timeout_ms": 120000,
+    "versions": 0
+   },
+   "render": {
+    "browser": "161.0.8219.4",
+    "engine": "chromium",
+    "generator": "rjsf",
+    "node": "v24.14.0",
+    "playwright": "1.66.1",
+    "version": "6.11.1"
+   },
+   "typed": {
+    "browser": "161.0.8219.4",
+    "engine": "chromium",
+    "generator": "rjsf",
+    "node": "v24.14.0",
+    "orchestration": "one child process per schema version",
+    "playwright": "1.66.1",
+    "replays": 416,
+    "version": "6.11.1"
+   }
+  }
+ },
+ "plan_sha256": "0f0bcbab040b0b1d594f20199f76be23844d7328da39769243538726fc0a8ed1",
+ "python": {
+  "fqdn": "1.6.0",
+  "idna": "3.22",
+  "isoduration": "20.11.0",
+  "jsonpointer": "3.13",
+  "jsonschema": "4.26.0",
+  "rfc3339-validator": "0.1.4",
+  "rfc3986-validator": "0.1.1",
+  "rfc3987-syntax": "1.1.0",
+  "uri-template": "1.3.0",
+  "webcolors": "25.10.0"
+ },
+ "sample": 1,
+ "trace_sha256": {
+  "render_jsoneditor.jsonl.gz": "fceb3b0dda75401e03fb1ca2a6a30683caa0234ddc0885cb96bd99a8d5334f55",
+  "render_probe_jsoneditor.jsonl.gz": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "render_probe_rjsf.jsonl.gz": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "render_rjsf.jsonl.gz": "ee7e15abdad9a0d0ea35ba406b8dc57ac1b884d9fc10c34d0da93904bbccc6fd",
+  "traces_load_jsoneditor.jsonl.gz": "0a902d00be28498367a0cc8724c43fa0a3b86d414d25a9d2a46e37da2ae4dae1",
+  "traces_load_rjsf.jsonl.gz": "1595ba39542447d2e2de6da8483494e832b7f70c9454a4cc4dcb59b02332572d",
+  "traces_typed_jsoneditor.jsonl.gz": "8cedab156620612ade82f342c72598afe7cbdea4069ad8e3f66d1130a0ba0e38",
+  "traces_typed_rjsf.jsonl.gz": "af079a9d11f0987df007b04005fe9fbc32bafa1f2d5d7cb6b2d5cc2520f773cc"
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "browser": "27.2",
+ "engine": "webkit",
+ "generator": "jsoneditor",
+ "node": "v24.14.0",
+ "playwright": "1.66.1",
+ "version": "2.17.4"
+}

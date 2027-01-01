@@ -1,0 +1,507 @@
+{
+ "agreement": {
+  "rjsf|jsoneditor": {
+   "agree": 0.9439367745122252,
+   "both_invalid": 316,
+   "both_valid": 3506,
+   "first_only": 193,
+   "first_unavailable": 2200,
+   "n": 4049,
+   "second_only": 34,
+   "second_unavailable": 677
+  },
+  "six|jsoneditor": {
+   "agree": 0.946280291476021,
+   "both_invalid": 467,
+   "both_valid": 5117,
+   "first_only": 305,
+   "first_unavailable": 0,
+   "n": 5901,
+   "second_only": 12,
+   "second_unavailable": 677
+  },
+  "six|rjsf": {
+   "agree": 0.9908634079488351,
+   "both_invalid": 331,
+   "both_valid": 4007,
+   "first_only": 34,
+   "first_unavailable": 0,
+   "n": 4378,
+   "second_only": 6,
+   "second_unavailable": 2200
+  },
+  "six|standard": {
+   "agree": 0.9838856795378534,
+   "both_invalid": 508,
+   "both_valid": 5964,
+   "first_only": 106,
+   "first_unavailable": 0,
+   "n": 6578,
+   "second_only": 0,
+   "second_unavailable": 0
+  },
+  "six|strict2020": {
+   "agree": 0.9838856795378534,
+   "both_invalid": 508,
+   "both_valid": 5964,
+   "first_only": 106,
+   "first_unavailable": 0,
+   "n": 6578,
+   "second_only": 0,
+   "second_unavailable": 0
+  },
+  "standard|jsoneditor": {
+   "agree": 0.9642433485849856,
+   "both_invalid": 573,
+   "both_valid": 5117,
+   "first_only": 199,
+   "first_unavailable": 0,
+   "n": 5901,
+   "second_only": 12,
+   "second_unavailable": 677
+  },
+  "standard|rjsf": {
+   "agree": 0.9908634079488351,
+   "both_invalid": 331,
+   "both_valid": 4007,
+   "first_only": 34,
+   "first_unavailable": 0,
+   "n": 4378,
+   "second_only": 6,
+   "second_unavailable": 2200
+  },
+  "standard|strict2020": {
+   "agree": 1.0,
+   "both_invalid": 614,
+   "both_valid": 5964,
+   "first_only": 0,
+   "first_unavailable": 0,
+   "n": 6578,
+   "second_only": 0,
+   "second_unavailable": 0
+  }
+ },
+ "bundle_fidelity": {
+  "differs": 0,
+  "pairs": 1359
+ },
+ "causes": {
+  "cause_six_jsoneditor": {
+   "composition: closed allOf members, merged by the generator": 6,
+   "draft: $ref siblings applied": 12,
+   "format:ipv4+ipv6": 106,
+   "generator: unsupported keyword reported as an error (propertyNames)": 193,
+   "generator: validator did not finish (timeout: raw)": 1
+  },
+  "cause_six_rjsf": {
+   "draft-04 schema not compiled": 2176,
+   "draft: $ref siblings applied": 12,
+   "format (outside the draft):byte": 28,
+   "schema not compiled: legacy id keyword": 24
+  },
+  "cause_six_standard": {
+   "format:ipv4+ipv6": 106
+  },
+  "cause_six_strict2020": {
+   "format:ipv4+ipv6": 106
+  }
+ },
+ "drafts": {
+  "draft-04": 2176,
+  "draft-07": 4402
+ },
+ "examples": {
+  "cause_six_jsoneditor": {
+   "composition: closed allOf members, merged by the generator": [
+    {
+     "leaf": [
+      {
+       "format": null,
+       "instance_path": "profile/release",
+       "keyword": "additionalProperties",
+       "pattern": null,
+       "schema_path": "properties/profile/properties/release/allOf/0/additionalProperties",
+       "value": null
+      },
+      {
+       "format": null,
+       "instance_path": "profile/release",
+       "keyword": "additionalProperties",
+       "pattern": null,
+       "schema_path": "properties/profile/properties/release/allOf/1/additionalProperties",
+       "value": null
+      },
+      {
+       "format": null,
+       "instance_path": "profile/test",
+       "keyword": "additionalProperties",
+       "pattern": null,
+       "schema_path": "properties/profile/properties/test/allOf/0/additionalProperties",
+       "value": null
+      }
+     ],
+     "pair": "cargo/30/old/0@new"
+    },
+    {
+     "leaf": [
+      {
+       "format": null,
+       "instance_path": "profile/bench",
+       "keyword": "additionalProperties",
+       "pattern": null,
+       "schema_path": "properties/profile/properties/bench/allOf/0/additionalProperties",
+       "value": null
+      },
+      {
+       "format": null,
+       "instance_path": "profile/bench",
+       "keyword": "additionalProperties",
+       "pattern": null,
+       "schema_path": "properties/profile/properties/bench/allOf/1/additionalProperties",
+       "value": null
+      },
+      {
+       "format": null,
+       "instance_path": "profile/dev",
+       "keyword": "additionalProperties",
+       "pattern": null,
+       "schema_path": "properties/profile/properties/dev/allOf/0/additionalProperties",
+       "value": null
+      }
+     ],
+     "pair": "cargo/30/old/2@new"
+    },
+    {
+     "leaf": [
+      {
+       "format": null,
+       "instance_path": "profile/bench",
+       "keyword": "additionalProperties",
+       "pattern": null,
+       "schema_path": "properties/profile/properties/bench/allOf/0/additionalProperties",
+       "value": null
+      },
+      {
+       "format": null,
+       "instance_path": "profile/bench",
+       "keyword": "additionalProperties",
+       "pattern": null,
+       "schema_path": "properties/profile/properties/bench/allOf/1/additionalProperties",
+       "value": null
+      },
+      {
+       "format": null,
+       "instance_path": "profile/release",
+       "keyword": "additionalProperties",
+       "pattern": null,
+       "schema_path": "properties/profile/properties/release/allOf/1/additionalProperties",
+       "value": null
+      }
+     ],
+     "pair": "cargo/30/old/3@new"
+    }
+   ],
+   "draft: $ref siblings applied": [
+    {
+     "leaf": [],
+     "pair": "codecov/5/old/0@new"
+    },
+    {
+     "leaf": [],
+     "pair": "codecov/6/new/1@old"
+    },
+    {
+     "leaf": [],
+     "pair": "github-workflow/8/old/1@new"
+    }
+   ],
+   "format:ipv4+ipv6": [
+    {
+     "leaf": [],
+     "pair": "appveyor/1/old/2@old"
+    },
+    {
+     "leaf": [],
+     "pair": "appveyor/1/old/2@new"
+    },
+    {
+     "leaf": [],
+     "pair": "appveyor/1/new/0@old"
+    }
+   ],
+   "generator: unsupported keyword reported as an error (propertyNames)": [
+    {
+     "leaf": [],
+     "pair": "pyproject/1/new/2@new"
+    },
+    {
+     "leaf": [],
+     "pair": "pyproject/2/old/1@old"
+    },
+    {
+     "leaf": [],
+     "pair": "pyproject/2/old/1@new"
+    }
+   ],
+   "generator: validator did not finish (timeout: raw)": [
+    {
+     "leaf": [],
+     "pair": "dependabot-2.0/4/new/2@new"
+    }
+   ]
+  },
+  "cause_six_rjsf": {
+   "draft-04 schema not compiled": [
+    {
+     "leaf": [],
+     "pair": "appveyor/1/old/0@old"
+    },
+    {
+     "leaf": [],
+     "pair": "appveyor/1/old/0@new"
+    },
+    {
+     "leaf": [],
+     "pair": "appveyor/1/old/1@old"
+    }
+   ],
+   "draft: $ref siblings applied": [
+    {
+     "leaf": [],
+     "pair": "codecov/5/old/0@new"
+    },
+    {
+     "leaf": [],
+     "pair": "codecov/6/new/1@old"
+    },
+    {
+     "leaf": [],
+     "pair": "github-workflow/8/old/1@new"
+    }
+   ],
+   "format (outside the draft):byte": [
+    {
+     "leaf": [],
+     "pair": "cloudbuild/2/old/2@new"
+    },
+    {
+     "leaf": [],
+     "pair": "cloudbuild/2/new/0@new"
+    },
+    {
+     "leaf": [],
+     "pair": "cloudbuild/3/new/0@old"
+    }
+   ],
+   "schema not compiled: legacy id keyword": [
+    {
+     "leaf": [],
+     "pair": "cloudbuild/1/old/0@old"
+    },
+    {
+     "leaf": [],
+     "pair": "cloudbuild/1/old/0@new"
+    },
+    {
+     "leaf": [],
+     "pair": "cloudbuild/1/old/1@old"
+    }
+   ]
+  },
+  "cause_six_standard": {
+   "format:ipv4+ipv6": [
+    {
+     "leaf": [
+      {
+       "format": "ipv4",
+       "instance_path": "matrix/exclude/0/hosts/key1",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "allOf/0/properties/matrix/properties/exclude/items/properties/hosts/additionalProperties/anyOf/0/format",
+       "value": "onyx43"
+      },
+      {
+       "format": "ipv6",
+       "instance_path": "matrix/exclude/0/hosts/key1",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "allOf/0/properties/matrix/properties/exclude/items/properties/hosts/additionalProperties/anyOf/1/format",
+       "value": "onyx43"
+      },
+      {
+       "format": "ipv4",
+       "instance_path": "matrix/exclude/1/hosts/key1",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "allOf/0/properties/matrix/properties/exclude/items/properties/hosts/additionalProperties/anyOf/0/format",
+       "value": "indigo28"
+      }
+     ],
+     "pair": "appveyor/1/old/2@old"
+    },
+    {
+     "leaf": [
+      {
+       "format": "ipv4",
+       "instance_path": "matrix/exclude/0/hosts/key1",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "allOf/0/properties/matrix/properties/exclude/items/properties/hosts/additionalProperties/anyOf/0/format",
+       "value": "onyx43"
+      },
+      {
+       "format": "ipv6",
+       "instance_path": "matrix/exclude/0/hosts/key1",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "allOf/0/properties/matrix/properties/exclude/items/properties/hosts/additionalProperties/anyOf/1/format",
+       "value": "onyx43"
+      },
+      {
+       "format": "ipv4",
+       "instance_path": "matrix/exclude/1/hosts/key1",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "allOf/0/properties/matrix/properties/exclude/items/properties/hosts/additionalProperties/anyOf/0/format",
+       "value": "indigo28"
+      }
+     ],
+     "pair": "appveyor/1/old/2@new"
+    },
+    {
+     "leaf": [
+      {
+       "format": "ipv4",
+       "instance_path": "matrix/exclude/0/hosts/key1",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "allOf/0/properties/matrix/properties/exclude/items/properties/hosts/additionalProperties/anyOf/0/format",
+       "value": "delta13"
+      },
+      {
+       "format": "ipv6",
+       "instance_path": "matrix/exclude/0/hosts/key1",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "allOf/0/properties/matrix/properties/exclude/items/properties/hosts/additionalProperties/anyOf/1/format",
+       "value": "delta13"
+      },
+      {
+       "format": "ipv4",
+       "instance_path": "matrix/exclude/1/hosts/key1",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "allOf/0/properties/matrix/properties/exclude/items/properties/hosts/additionalProperties/anyOf/0/format",
+       "value": "kepler61"
+      }
+     ],
+     "pair": "appveyor/1/new/0@old"
+    }
+   ]
+  },
+  "cause_six_strict2020": {
+   "format:ipv4+ipv6": [
+    {
+     "leaf": [
+      {
+       "format": "ipv4",
+       "instance_path": "matrix/exclude/0/hosts/key1",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "allOf/0/properties/matrix/properties/exclude/items/properties/hosts/additionalProperties/anyOf/0/format",
+       "value": "onyx43"
+      },
+      {
+       "format": "ipv6",
+       "instance_path": "matrix/exclude/0/hosts/key1",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "allOf/0/properties/matrix/properties/exclude/items/properties/hosts/additionalProperties/anyOf/1/format",
+       "value": "onyx43"
+      },
+      {
+       "format": "ipv4",
+       "instance_path": "matrix/exclude/1/hosts/key1",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "allOf/0/properties/matrix/properties/exclude/items/properties/hosts/additionalProperties/anyOf/0/format",
+       "value": "indigo28"
+      }
+     ],
+     "pair": "appveyor/1/old/2@old"
+    },
+    {
+     "leaf": [
+      {
+       "format": "ipv4",
+       "instance_path": "matrix/exclude/0/hosts/key1",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "allOf/0/properties/matrix/properties/exclude/items/properties/hosts/additionalProperties/anyOf/0/format",
+       "value": "onyx43"
+      },
+      {
+       "format": "ipv6",
+       "instance_path": "matrix/exclude/0/hosts/key1",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "allOf/0/properties/matrix/properties/exclude/items/properties/hosts/additionalProperties/anyOf/1/format",
+       "value": "onyx43"
+      },
+      {
+       "format": "ipv4",
+       "instance_path": "matrix/exclude/1/hosts/key1",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "allOf/0/properties/matrix/properties/exclude/items/properties/hosts/additionalProperties/anyOf/0/format",
+       "value": "indigo28"
+      }
+     ],
+     "pair": "appveyor/1/old/2@new"
+    },
+    {
+     "leaf": [
+      {
+       "format": "ipv4",
+       "instance_path": "matrix/exclude/0/hosts/key1",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "allOf/0/properties/matrix/properties/exclude/items/properties/hosts/additionalProperties/anyOf/0/format",
+       "value": "delta13"
+      },
+      {
+       "format": "ipv6",
+       "instance_path": "matrix/exclude/0/hosts/key1",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "allOf/0/properties/matrix/properties/exclude/items/properties/hosts/additionalProperties/anyOf/1/format",
+       "value": "delta13"
+      },
+      {
+       "format": "ipv4",
+       "instance_path": "matrix/exclude/1/hosts/key2",
+       "keyword": "format",
+       "pattern": null,
+       "schema_path": "allOf/0/properties/matrix/properties/exclude/items/properties/hosts/additionalProperties/anyOf/0/format",
+       "value": "nimbus65"
+      }
+     ],
+     "pair": "appveyor/1/new/0@old"
+    }
+   ]
+  }
+ },
+ "pairs": 6578,
+ "plan_six_matches_six": 6578,
+ "profiles": "Explicit validation profiles. A verdict in this study always names the profile that produced it.",
+ "unavailable": {
+  "jsoneditor": {
+   "-2": 676,
+   "-1": 1
+  },
+  "rjsf": {
+   "-1": 2200
+  },
+  "six": {}
+ }
+}

@@ -11,11 +11,13 @@ outcome:
 * typed set: per side, the first record of each of the two classes.
 
 Every selected record is replayed into the form of its own version (control) and of the other version (migration:
-old record into the new form, new record into the old form). Each record also carries its verdict under a second,
-stricter format oracle (schemaui.formatoracle), which is never used to select or classify.
+old record into the new form, new record into the old form). Each record also carries its error keywords under the
+strict2020 and standard validation profiles (schemaui.profiles), which are never used to select or classify. Every
+validator resolves the external references of a version from the pinned copies of data/public/external/.
 
 Writes data/transitions/plan.json.gz (gzip, mtime 0) and data/transitions/manifest.json with the SHA-256 of the
-decompressed plan, the counts and the sampler settings. Usage: build_transition_plan.py
+decompressed plan, the counts and the sampler settings. With --corpus compose, the same plan is built for the
+compose-spec history into data/transitions/compose/. Usage: build_transition_plan.py [--corpus schemastore|compose]
 """
 
 from __future__ import annotations
@@ -37,6 +39,7 @@ from schemaui.browser import build_plan  # noqa: E402
 from schemaui.corpus import history_rows  # noqa: E402
 from schemaui.diff import diff_schemas, normalize  # noqa: E402
 from schemaui.formatoracle import strict_errors  # noqa: E402
+from schemaui.profiles import profile_errors  # noqa: E402
 from schemaui.instances import valid_instances  # noqa: E402
 from schemaui.refs import Model, validator_for_model  # noqa: E402
 
@@ -104,7 +107,8 @@ def plan_or_none(model: Model, value):
 def label(old: Model, new: Model, value) -> dict:
     return {"ref_old": ref_ok(old, value), "ref_new": ref_ok(new, value),
             "ref_errors_old": reference_errors(old, value), "ref_errors_new": reference_errors(new, value),
-            "strict_errors_old": strict_errors(old, value), "strict_errors_new": strict_errors(new, value)}
+            "strict_errors_old": strict_errors(old, value), "strict_errors_new": strict_errors(new, value),
+            "standard_errors_old": profile_errors("standard", old, value), "standard_errors_new": profile_errors("standard", new, value)}
 
 
 def _schema_plan(entry: dict) -> dict:
@@ -117,7 +121,7 @@ def _schema_plan(entry: dict) -> dict:
             continue
         last = r["sha256"]
         versions.append({"index": len(versions), "commit": r["commit"], "date": r["date"], "sha256": r["sha256"],
-                         "model": Model(name, json.loads(r["text"]), "#")})
+                         "model": Model(name, json.loads(r["text"]), "#", f"{name}@{r['commit']}")})
     transitions = []
     records = []
     for k in range(1, len(versions)):
@@ -159,8 +163,12 @@ def _schema_plan(entry: dict) -> dict:
 
 
 def main() -> int:
+    global OUT
+    corpus = sys.argv[sys.argv.index("--corpus") + 1] if "--corpus" in sys.argv else "schemastore"
+    if corpus != "schemastore":
+        OUT = OUT / corpus
     prov = json.loads((ROOT / "data/public/provenance.json").read_text())
-    entries = sorted(prov["schemastore"], key=lambda e: e["file"])
+    entries = sorted(prov[corpus], key=lambda e: e["file"])
     with ProcessPoolExecutor(min(8, os.cpu_count() or 1)) as ex:
         schemas = list(ex.map(_schema_plan, entries))
     plan = {"pool": POOL, "load_per_class": LOAD_PER_CLASS, "typed_per_class": TYPED_PER_CLASS, "schemas": schemas}
@@ -172,6 +180,7 @@ def main() -> int:
     trs = [t for s in schemas for t in s["transitions"]]
     count = lambda mode, cls=None: sum(1 for r in recs if mode in r["modes"] and (cls is None or r["validity"] == cls))  # noqa: E731
     manifest = {
+        "corpus": corpus,
         "sha256": hashlib.sha256(text.encode()).hexdigest(),
         "schemas": len(schemas), "versions": sum(len(s["versions"]) for s in schemas), "transitions": len(trs),
         "change_class": {c: sum(1 for t in trs if t["change_class"] == c) for c in ("no_change", "annotation_only", "additive", "other_change")},

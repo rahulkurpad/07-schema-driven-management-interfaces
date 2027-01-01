@@ -2,7 +2,7 @@
 
 ## What the paper is
 
-A measurement-method paper with a replication package: an outcome taxonomy for schema-driven forms, a replay method, a synthetic corpus, real commit histories of 18 SchemaStore files, one prototype generator, react-jsonschema-form headless, and react-jsonschema-form and JSON Editor driven through a local headless Chromium on a small replay set. The evidence is one prototype and one repository of schemas. It is not a new technique with a human or industrial evaluation, and it makes no accessibility claim. The scientific scope is frozen for this submission: no experiment was added or rerun with changed code in the final preparation.
+A measurement-method paper with a replication package: an outcome taxonomy for schema-driven forms, a replay method, a synthetic corpus, real commit histories of 18 SchemaStore files and of the Compose Specification schema, one prototype generator, react-jsonschema-form headless, and react-jsonschema-form and JSON Editor driven through a local headless Chromium on a small replay set. The evidence is one prototype and one repository of schemas. It is not a new technique with a human or industrial evaluation, and it makes no accessibility claim. The third revision (2026-12-30) added validation profiles, pinned external references, a second public history and a WebKit sample, and reran every transition replay; `docs/DEVLOG.md` item 19 lists the changes.
 
 ## Primary: IEEE Access (Research Article)
 

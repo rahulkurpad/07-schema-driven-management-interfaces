@@ -1,4 +1,21 @@
 {
+ "compose": [
+  {
+   "bundle": "data/public/history/compose-spec.jsonl.gz",
+   "bundle_sha256": "a9c3337a345eed99c1520dba8cd9923f08bb5e0b8702d331e2d411b0bb746fd9",
+   "commits": 86,
+   "file": "compose-spec.json",
+   "first_commit": "ae7e733c1175d6013153e2c5b0957a7f81afbde6",
+   "head": "2109aa20513b6aa60c40c994b7b1496911734187",
+   "invalid_json_commits": [
+    "dc40e3e42614f17815653500714ad3ca58ebcdbc",
+    "61bba5f442461e5af26fb1ce0719cade20008547"
+   ],
+   "last_commit": "a08f8d51631b7127ddac3d2c65537db429d0f1d0",
+   "path": "schema/compose-spec.json",
+   "repository": "compose-spec/compose-spec"
+  }
+ ],
  "petstore": {
   "commit": "5cb909fc7780bc708151bce0014939acba8b212a",
   "path": "data/public/petstore-openapi.yaml",

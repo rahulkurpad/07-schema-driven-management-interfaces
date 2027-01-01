@@ -1002,7 +1002,7 @@ public,eslintrc,1,,,0,1,2,2,enum-values,30,30,30,27,2,2,2
 public,eslintrc,2,,,1,1,13,2,enum-values;items;oneOf-introduced;other:id;property-added;type-untyped,30,30,30,13,732,271,271
 public,eslintrc,3,,,0,1,4,20,enum-values,30,30,30,28,4,5,5
 public,eslintrc,4,,,0,1,4,4,enum-values,30,30,30,20,4,5,5
-public,eslintrc,5,,,1,1,1046,12,enum-values;other:$unresolved;other:id;property-added;property-removed;type-untyped,3,3,30,25,1139,6,6
+public,eslintrc,5,,,1,1,1046,12,enum-values;other:$unresolved;other:id;property-added;property-removed;type-untyped,30,30,30,25,1139,6,6
 public,github-action,1,,,1,1,8,0,const;enum-added;oneOf-introduced;property-added;required-removed,30,30,30,16,6,0,0
 public,github-action,2,,,0,1,1,0,property-added,30,30,30,30,3,0,0
 public,github-action,3,,,1,1,1,0,other:patternProperties,30,30,30,20,0,0,0
@@ -1039,7 +1039,7 @@ public,package,8,,,1,1,38,27,other:patternProperties;property-added,30,30,30,0,2
 public,package,9,,,0,0,0,4,,30,30,30,30,0,0,0
 public,pre-commit-config,1,,,0,1,1,0,enum-values,30,30,30,30,1,1,1
 public,pre-commit-config,2,,,0,0,0,0,,30,30,30,30,0,0,0
-public,pre-commit-config,3,,,1,1,9,0,anyOf-introduced;items;other:$unresolved;property-added;property-removed;type-untyped,8,8,30,22,89,35,35
+public,pre-commit-config,3,,,1,1,9,0,anyOf-introduced;items;other:$unresolved;property-added;property-removed;type-untyped,30,8,30,22,89,35,35
 public,pre-commit-config,4,,,1,0,1,45,type-untyped,30,30,30,30,0,0,0
 public,pre-commit-config,5,,,0,0,1,0,property-added,30,30,30,30,1,1,1
 public,pre-commit-config,6,,,1,1,1,2,pattern,30,30,30,30,1,0,0
@@ -1051,7 +1051,7 @@ public,prettierrc,5,,,0,0,2,2,property-removed,30,30,30,30,8,0,0
 public,prettierrc,6,,,0,1,7,6,anyOf-branches;other:id;property-added;property-removed,30,30,30,30,34,0,0
 public,prettierrc,7,,,0,1,8,2,anyOf-branches;property-added,30,30,30,30,18,0,0
 public,prettierrc,8,,,0,0,0,0,,30,30,30,30,0,0,0
-public,pyproject,1,,,1,1,37,0,additionalProperties;other:$unresolved;pattern;property-added;property-removed;required-removed;type-untyped,15,15,30,23,58,39,39
+public,pyproject,1,,,1,1,37,0,additionalProperties;other:$unresolved;pattern;property-added;property-removed;required-removed;type-untyped,30,30,30,23,58,39,39
 public,pyproject,2,,,0,0,3,0,property-added,30,30,30,30,3,3,3
 public,pyproject,3,,,1,1,30,31,enum-values;other:dependencies;other:x-taplo;property-added,30,30,30,10,34,6,6
 public,pyproject,4,,,1,1,30,0,oneOf-branches;other:patternProperties;other:x-tombi-array-values-order;other:x-tombi-table-keys-order;other:x-tombi-toml-version;pattern;property-added,30,30,30,27,50,20,20

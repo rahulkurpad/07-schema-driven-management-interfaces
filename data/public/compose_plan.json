@@ -1,0 +1,358 @@
+{
+ "files": {
+  "compose-spec": [
+   {
+    "commit": "ae7e733c1175d6013153e2c5b0957a7f81afbde6",
+    "date": "2021-01-04"
+   },
+   {
+    "commit": "dc40e3e42614f17815653500714ad3ca58ebcdbc",
+    "date": "2021-01-28"
+   },
+   {
+    "commit": "d9feb70c3799c219b9d7d9d4a5d180af947711c3",
+    "date": "2021-01-27"
+   },
+   {
+    "commit": "cd6d6ff967c6521e46cea98bb971c5b2d6d71193",
+    "date": "2021-01-27"
+   },
+   {
+    "commit": "61bba5f442461e5af26fb1ce0719cade20008547",
+    "date": "2021-01-28"
+   },
+   {
+    "commit": "323a8e0228b0e6a7ff88219aa85d3c51d298ea80",
+    "date": "2021-01-28"
+   },
+   {
+    "commit": "3b2f68fdbf17a6c2d8c0dd7e5718fbf9c0ef2370",
+    "date": "2020-12-30"
+   },
+   {
+    "commit": "c0e622cf6204d8e66ec8da87228d86fb2a648d57",
+    "date": "2021-01-11"
+   },
+   {
+    "commit": "a1e3060ef2726d23cdfa46ef711c985cbbf386cb",
+    "date": "2021-02-05"
+   },
+   {
+    "commit": "a5ff83b079dbe3f7c532ab37168f4ac0a0aff1fe",
+    "date": "2021-02-05"
+   },
+   {
+    "commit": "04441762d1beb6e7a388ba12502be72c908972aa",
+    "date": "2021-03-22"
+   },
+   {
+    "commit": "3234a03cd3fc47ebb4198b90e422928b7fde3c1e",
+    "date": "2021-04-27"
+   },
+   {
+    "commit": "151c35e73fdc65a1f192d95b548db9c305940d9c",
+    "date": "2021-05-25"
+   },
+   {
+    "commit": "7a8f9eacd1fb5617bf94656d98bfb900653b67bf",
+    "date": "2021-06-19"
+   },
+   {
+    "commit": "1491eafa9344e6fc485c62e3f942fc87e03bf8da",
+    "date": "2021-08-04"
+   },
+   {
+    "commit": "a5414510b05cbaafd80c3c61ba7d4770df0b4c75",
+    "date": "2021-09-29"
+   },
+   {
+    "commit": "e8db8022c0b2e3d5eb007d629ff684cbe49a17a4",
+    "date": "2021-12-03"
+   },
+   {
+    "commit": "95f8b4f9dc3030323b4eb840abb7bc40a81d49b1",
+    "date": "2022-01-03"
+   },
+   {
+    "commit": "ab58eae8d025606198f82e40efc1349cfc6996a8",
+    "date": "2022-01-07"
+   },
+   {
+    "commit": "1f3ec13db94890734b0d80376dd9b6d1223108c2",
+    "date": "2022-01-22"
+   },
+   {
+    "commit": "f8791393815bee0613055fb20d90e26b0aa79815",
+    "date": "2022-03-01"
+   },
+   {
+    "commit": "757324d8076d16231d95908caed553988b17bc7c",
+    "date": "2022-03-09"
+   },
+   {
+    "commit": "08508335e115a4636e65540959c3d61ba32e97c8",
+    "date": "2022-03-09"
+   },
+   {
+    "commit": "239138c26cfe9866e69eb91d1fec16ddede1980e",
+    "date": "2022-03-09"
+   },
+   {
+    "commit": "47572095abf58c885fcdb25d08709e7f041854bf",
+    "date": "2022-03-09"
+   },
+   {
+    "commit": "40f015a5406180cebda989b10469ac6f9109124e",
+    "date": "2022-03-09"
+   },
+   {
+    "commit": "cb27949dd2c7ade2eec5e12519806a1603826397",
+    "date": "2022-04-11"
+   },
+   {
+    "commit": "846cabc70a98139a852d8bbee216ce911f0d6764",
+    "date": "2022-04-11"
+   },
+   {
+    "commit": "e754ead90a12323329b38e019cc7fe357c1d8b7b",
+    "date": "2022-05-02"
+   },
+   {
+    "commit": "f7a1b920abbcf83cb402fd027bf060b9e47d3053",
+    "date": "2022-05-04"
+   },
+   {
+    "commit": "6b017e7b94c575a7629ac84af85590d46f6c75c2",
+    "date": "2022-05-04"
+   },
+   {
+    "commit": "5260c1bc8ee5e93ce88412bb460924e9535d9080",
+    "date": "2022-05-30"
+   },
+   {
+    "commit": "d93fd030367f824c7d78e06cfc897dcc60a1fcb6",
+    "date": "2022-12-20"
+   },
+   {
+    "commit": "81229b935190f0905b7ccc1d48eb39a224a658cf",
+    "date": "2022-12-20"
+   },
+   {
+    "commit": "c0a8366ae7cdef70aa782d3596248e60ad661c8d",
+    "date": "2022-12-20"
+   },
+   {
+    "commit": "302cbc20096fcdb4bd9e814076c0099f179c0b4f",
+    "date": "2022-12-23"
+   },
+   {
+    "commit": "4ccbdd71694d97c3b011daba6f1d713e745c7807",
+    "date": "2023-02-16"
+   },
+   {
+    "commit": "864b24c24f7f24a26aa2c2b8a89a82478ce03a32",
+    "date": "2023-02-25"
+   },
+   {
+    "commit": "3ca6106271735553c5100a2a51c67ce7771d4cdb",
+    "date": "2023-03-13"
+   },
+   {
+    "commit": "2d5fe4b4669e22280404512a01bf6d53c00d8193",
+    "date": "2023-03-13"
+   },
+   {
+    "commit": "451d85001893861c6ec78725beb4a5642ae5b8be",
+    "date": "2023-03-21"
+   },
+   {
+    "commit": "b34d2b7cc23d8b0a6d54b35b17b8a85cce72150c",
+    "date": "2023-05-09"
+   },
+   {
+    "commit": "27008f85ac127e4d91e89bcad8bf7686ffde241f",
+    "date": "2023-06-22"
+   },
+   {
+    "commit": "327dade9e53e386856fcae70a488c27a46397058",
+    "date": "2023-06-26"
+   },
+   {
+    "commit": "6b214b5b119e65907e1dd4a1145bc0538d5fc77e",
+    "date": "2023-07-06"
+   },
+   {
+    "commit": "78b22da5f5c8998fde4c7434f19f3f4d01cde648",
+    "date": "2023-07-06"
+   },
+   {
+    "commit": "720ae3ecb4215492e4cc5bf273bb462a3d8700de",
+    "date": "2023-07-13"
+   },
+   {
+    "commit": "b3080b189946c4b31cbb92b82c71b5c2665a5350",
+    "date": "2023-09-19"
+   },
+   {
+    "commit": "a9fd97cb0eb8918b3d1d22ba3ad5697a18367a26",
+    "date": "2023-09-20"
+   },
+   {
+    "commit": "ff4b3416e1d53dd681cbed490ddf504fddc64903",
+    "date": "2023-10-17"
+   },
+   {
+    "commit": "f56dd5c967fb1391caf4e783c36153e733c26d8e",
+    "date": "2023-11-07"
+   },
+   {
+    "commit": "b02a01910790b1a99f1f3266067210e18dfa3ea1",
+    "date": "2023-11-08"
+   },
+   {
+    "commit": "b0e5a16eaf4438ec9e8a8f25ee8fc0074c3d790c",
+    "date": "2023-11-16"
+   },
+   {
+    "commit": "ec342b4a9c954c2cba8eb72b51f7787aa228501e",
+    "date": "2023-11-20"
+   },
+   {
+    "commit": "77cc0f9575b560c94ca2a3b94db126c54c9e4759",
+    "date": "2023-12-20"
+   },
+   {
+    "commit": "1938efd103f8e0817ca90e5f15177ec0317bbaf8",
+    "date": "2024-02-13"
+   },
+   {
+    "commit": "3da63a6193c5c050853608992707d313ee1ca432",
+    "date": "2024-03-21"
+   },
+   {
+    "commit": "e1b7020286e51d7e04e9b47c1f15457640fb63d3",
+    "date": "2024-04-04"
+   },
+   {
+    "commit": "aff79210ee2a8ed0fb7ad0afd88f1b184329132f",
+    "date": "2024-04-05"
+   },
+   {
+    "commit": "c9480da2ad9670c2e99126f4aad8f1ffbf6d4a9a",
+    "date": "2024-04-22"
+   },
+   {
+    "commit": "cf35e8fc53983a245af31cf8f9b255630bb62a00",
+    "date": "2024-05-15"
+   },
+   {
+    "commit": "7a44e2ff33b03897f91daeac216263da9fce9fca",
+    "date": "2024-05-16"
+   },
+   {
+    "commit": "ccac4e02dd27883a7dd655cde55a92df9eb58eca",
+    "date": "2024-05-16"
+   },
+   {
+    "commit": "ea2666cedaa9e5ebc791881b0b6cd0657d57bcce",
+    "date": "2024-07-09"
+   },
+   {
+    "commit": "3211418411effc3a7101762b286cda0abac34f55",
+    "date": "2024-07-10"
+   },
+   {
+    "commit": "f10eaff427d8c5e313a1219e598b84e1cc8662b8",
+    "date": "2024-07-10"
+   },
+   {
+    "commit": "7168129c9482abb6fb19e2d8cb3250e13ea5f9de",
+    "date": "2024-07-10"
+   },
+   {
+    "commit": "0d029ec8be0894970d08607972242163224fd28e",
+    "date": "2024-07-12"
+   },
+   {
+    "commit": "33ff6a65c6cb77e9dcee931eab90b8115fcce4b6",
+    "date": "2024-08-02"
+   },
+   {
+    "commit": "9896dc63a1f9a3c017f0545c92c1edabb03f55de",
+    "date": "2024-08-07"
+   },
+   {
+    "commit": "6336cc86f121a095e24bf022656c9ff53488667b",
+    "date": "2024-09-24"
+   },
+   {
+    "commit": "65ef9f4a5d713b405a77c45c64263f2543e65267",
+    "date": "2024-11-04"
+   },
+   {
+    "commit": "19357ac74e715fe0bde4753a7a1d1271f4b10585",
+    "date": "2025-01-09"
+   },
+   {
+    "commit": "17cfce5f27be7669ef6d87b61ecea130974054ee",
+    "date": "2025-01-22"
+   },
+   {
+    "commit": "b2835e8acc1e42e7aecbc27a9bc4a1fc66ef21ba",
+    "date": "2025-01-24"
+   },
+   {
+    "commit": "34f746350252d69f7442aba145ba3b1c065db80b",
+    "date": "2025-03-18"
+   },
+   {
+    "commit": "c6b8361ea563aa6375f9c0059358ba761b71f406",
+    "date": "2025-04-09"
+   },
+   {
+    "commit": "40af7cd3e4d72368f82e8dea89e705ebc92edae1",
+    "date": "2025-04-09"
+   },
+   {
+    "commit": "4d5b0693ef52b7946dd8f380a2f7f95fcdaf018b",
+    "date": "2025-04-23"
+   },
+   {
+    "commit": "598750e435c2a14486396e3225c1777daf3f3731",
+    "date": "2025-04-23"
+   },
+   {
+    "commit": "0740c503677dd59e3134e2d6ee4d98319ffbaeee",
+    "date": "2025-04-28"
+   },
+   {
+    "commit": "30f4806379237ea0c2d9bf4028c0eaabbac5e628",
+    "date": "2025-05-06"
+   },
+   {
+    "commit": "00655e2222608fa6eaecdf12ac5195889ca2244a",
+    "date": "2025-06-30"
+   },
+   {
+    "commit": "58a2548c4a5c81454433d91d4da18210d6dc0e46",
+    "date": "2025-07-21"
+   },
+   {
+    "commit": "824fec8d1a3d7f27e92ea8d66456dd1601edbca0",
+    "date": "2025-09-02"
+   },
+   {
+    "commit": "a08f8d51631b7127ddac3d2c65537db429d0f1d0",
+    "date": "2025-10-28"
+   }
+  ]
+ },
+ "head": "2109aa20513b6aa60c40c994b7b1496911734187",
+ "invalid_json": [
+  "dc40e3e42614f17815653500714ad3ca58ebcdbc",
+  "61bba5f442461e5af26fb1ce0719cade20008547"
+ ],
+ "path": "schema/compose-spec.json",
+ "since": "2021-01-01",
+ "until": "2025-12-01"
+}

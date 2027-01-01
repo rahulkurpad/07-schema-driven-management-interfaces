@@ -4,6 +4,13 @@ Each pair of consecutive distinct commits of a SchemaStore file (2021 to 2025) i
 rule-based differ are assigned to the operator families of the synthetic corpus. The single-edit results are then weighted
 by three mixes: equal weight per operator (the corpus), the family mix of the synthetic chains, and the public mix.
 Writes results/summary_history.csv and results/history.json. Run after analyze.py.
+
+The classifier check is also run with the second classifier (schemaui.compat.classify_v2) and against a second ground
+truth: a transition is broken in a direction when the 20 sampled records show it or when the witness search
+(schemaui.compat.witnesses: targeted candidates, then 60 further records) finds a record valid under the source version
+and invalid under the target version. results/summary_history_compat_v2.csv has every classifier x ground truth x
+direction for both corpora: the 18 SchemaStore files and the compose-spec history (the second corpus, which takes no
+part in the edit mix or the reweighting).
 """
 
 from __future__ import annotations
@@ -21,6 +28,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
+from schemaui.compat import classify_v2, witnesses  # noqa: E402
 from schemaui.corpus import history_rows  # noqa: E402
 from schemaui.diff import Change, classify, diff_schemas, normalize  # noqa: E402
 from schemaui.experiment import ref_valid  # noqa: E402
@@ -64,7 +72,7 @@ def _schema_transitions(entry: dict) -> list[dict]:
         if r["sha256"] == last:
             continue
         last = r["sha256"]
-        versions.append((r["commit"], r["date"], Model(name, json.loads(r["text"]), "#")))
+        versions.append((r["commit"], r["date"], Model(name, json.loads(r["text"]), "#", f"{name}@{r['commit']}")))
     out = []
     for k in range(1, len(versions)):
         (_, _, old), (commit, date, new) = versions[k - 1], versions[k]
@@ -79,15 +87,47 @@ def _schema_transitions(entry: dict) -> list[dict]:
         back, fwd = [x for x in back if x >= 0], [x for x in fwd if x >= 0]
         row.update({"pred_backward": int(pred["backward_breaking"]), "pred_forward": int(pred["forward_breaking"]),
                     "back_n": len(back), "back_broken": len(back) - sum(back), "fwd_n": len(fwd), "fwd_broken": len(fwd) - sum(fwd)})
+        pred2 = classify_v2(old, new)
+        w = witnesses(old, new, vo, vn, f"{name}:{k}")
+        row.update({"pred2_backward": int(pred2["backward_breaking"]), "pred2_forward": int(pred2["forward_breaking"]),
+                    "wit_backward": w["backward"]["found"], "wit_forward": w["forward"]["found"],
+                    "wit_backward_how": w["backward"]["how"], "wit_forward_how": w["forward"]["how"],
+                    "wit_backward_kind": w["backward"]["kind"], "wit_forward_kind": w["forward"]["kind"],
+                    "wit_backward_checked": w["backward"]["checked"], "wit_forward_checked": w["forward"]["checked"]})
         out.append(row)
     return out
 
 
-def transitions() -> list[dict]:
+def transitions(corpus: str = "schemastore") -> list[dict]:
     prov = json.loads((ROOT / "data/public/provenance.json").read_text())
-    entries = sorted(prov["schemastore"], key=lambda e: e["file"])
+    entries = sorted(prov[corpus], key=lambda e: e["file"])
     with ProcessPoolExecutor(min(8, os.cpu_count() or 1)) as ex:
-        return [t for res in ex.map(_schema_transitions, entries) for t in res]
+        return [dict(t, corpus=corpus) for res in ex.map(_schema_transitions, entries) for t in res]
+
+
+def compat_v2_table(tr: list[dict], corpus: str) -> list[dict]:
+    """Both classifiers against both ground truths (sampled; sampled or witness), per direction."""
+    rows = []
+    for direction, n in (("backward", "back_n"), ("forward", "fwd_n")):
+        d = direction
+        obs = [t for t in tr if t[n] > 0]
+        for clf, pk in (("rules", f"pred_{d}"), ("rules_v2", f"pred2_{d}")):
+            for truth in ("sampled", "sampled_or_witness"):
+                def broken(t):
+                    return t[("back" if d == "backward" else "fwd") + "_broken"] > 0 or (truth != "sampled" and t[f"wit_{d}"] == 1)
+                tp = sum(1 for t in obs if t[pk] and broken(t))
+                fp = sum(1 for t in obs if t[pk] and not broken(t))
+                fn = sum(1 for t in obs if not t[pk] and broken(t))
+                tn = sum(1 for t in obs if not t[pk] and not broken(t))
+                pp, plo, phi = wilson(tp, tp + fp)
+                rp, rlo, rhi = wilson(tp, tp + fn)
+                rows.append({"corpus": corpus, "direction": d, "classifier": clf, "truth": truth, "transitions": len(tr), "observed": len(obs),
+                             "tp": tp, "fp": fp, "fn": fn, "tn": tn, "precision": pp, "prec_lo": plo, "prec_hi": phi,
+                             "recall": rp, "rec_lo": rlo, "rec_hi": rhi,
+                             "witness_targeted": sum(1 for t in obs if t[f"wit_{d}_how"] == "targeted"),
+                             "witness_extended": sum(1 for t in obs if t[f"wit_{d}_how"] == "extended sample"),
+                             "witness_only": sum(1 for t in obs if t[f"wit_{d}"] and not t[("back" if d == "backward" else "fwd") + "_broken"])})
+    return rows
 
 
 def compat_table(tr: list[dict]) -> list[dict]:
@@ -117,6 +157,16 @@ def main() -> None:
         w = csv.DictWriter(f, fieldnames=list(ct[0]))
         w.writeheader()
         w.writerows(ct)
+    trc = transitions("compose")
+    v2 = compat_v2_table(tr, "schemastore") + compat_v2_table(trc, "compose")
+    with open(RES / "summary_history_compat_v2.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(v2[0]))
+        w.writeheader()
+        w.writerows(v2)
+    compose_fam = Counter()
+    for t in trc:
+        for fam in FAMILIES:
+            compose_fam[fam] += t[fam]
     stats = json.loads((RES / "stats.json").read_text())
     ops = list(csv.DictReader(open(RES / "summary_ops.csv")))
     by_fam: dict[str, list[dict]] = defaultdict(list)
@@ -168,6 +218,10 @@ def main() -> None:
                                   "public_mix": st[0], "public_mix_lo": st[1], "public_mix_hi": st[2]},
         "families_without_public_changes": [f for f in FAMILIES if pooled[f] == 0],
         "transitions_table": [{k: v for k, v in t.items()} for t in tr],
+        "compat_v2": v2,
+        "compose": {"transitions": len(trc), "transitions_with_changes": sum(1 for t in trc if t["changes"] > 0),
+                    "compat": compat_table(trc), "changes_by_family": dict(compose_fam),
+                    "transitions_table": [{k: v for k, v in t.items()} for t in trc]},
     }
     (RES / "history.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
     print(json.dumps({k: v for k, v in out.items() if k != "transitions_table"}, indent=1)[:1800])

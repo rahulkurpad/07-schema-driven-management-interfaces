@@ -1,0 +1,161 @@
+{
+ "browser": {
+  "jsoneditor": [
+   "27.2"
+  ],
+  "rjsf": [
+   "27.2"
+  ]
+ },
+ "engine": "webkit",
+ "render": {
+  "jsoneditor": {
+   "chromium": 446,
+   "differ": [],
+   "versions": 498,
+   "webkit": 446
+  },
+  "rjsf": {
+   "chromium": 498,
+   "differ": [],
+   "versions": 498,
+   "webkit": 498
+  }
+ },
+ "replays": {
+  "jsoneditor.load": {
+   "agreement": 1.0,
+   "both_observed": 1536,
+   "changes": [],
+   "exact_chromium": 1204,
+   "exact_webkit": 1204,
+   "excluded_chromium": 0,
+   "excluded_webkit": 0,
+   "only_in_webkit": 0,
+   "replays": 1536,
+   "same_outcome": 1536,
+   "schemas_with_change": []
+  },
+  "jsoneditor.typed": {
+   "agreement": 1.0,
+   "both_observed": 492,
+   "changes": [
+    {
+     "chromium": "timeout",
+     "replays": 9,
+     "webkit": "not_entered"
+    },
+    {
+     "chromium": "not_entered",
+     "replays": 3,
+     "webkit": "runtime_failure"
+    },
+    {
+     "chromium": "runtime_failure",
+     "replays": 1,
+     "webkit": "not_entered"
+    },
+    {
+     "chromium": "timeout",
+     "replays": 1,
+     "webkit": "runtime_failure"
+    }
+   ],
+   "exact_chromium": 10,
+   "exact_webkit": 10,
+   "excluded_chromium": 23,
+   "excluded_webkit": 16,
+   "only_in_webkit": 0,
+   "replays": 518,
+   "same_outcome": 492,
+   "schemas_with_change": []
+  },
+  "rjsf.load": {
+   "agreement": 0.9976525821596244,
+   "both_observed": 1704,
+   "changes": [
+    {
+     "chromium": "rejected_valid",
+     "replays": 3,
+     "webkit": "altered"
+    },
+    {
+     "chromium": "timeout",
+     "replays": 2,
+     "webkit": "rejected_valid"
+    },
+    {
+     "chromium": "rejected_valid",
+     "replays": 1,
+     "webkit": "exact"
+    },
+    {
+     "chromium": "runtime_failure",
+     "replays": 1,
+     "webkit": "rejected_valid"
+    }
+   ],
+   "exact_chromium": 274,
+   "exact_webkit": 275,
+   "excluded_chromium": 28,
+   "excluded_webkit": 25,
+   "only_in_webkit": 0,
+   "replays": 1732,
+   "same_outcome": 1700,
+   "schemas_with_change": [
+    "appveyor",
+    "dependabot-2.0",
+    "eslintrc",
+    "prettierrc"
+   ]
+  },
+  "rjsf.typed": {
+   "agreement": 0.99609375,
+   "both_observed": 512,
+   "changes": [
+    {
+     "chromium": "not_entered",
+     "replays": 14,
+     "webkit": "timeout"
+    },
+    {
+     "chromium": "timeout",
+     "replays": 12,
+     "webkit": "runtime_failure"
+    },
+    {
+     "chromium": "rejected_valid",
+     "replays": 2,
+     "webkit": "altered"
+    },
+    {
+     "chromium": "runtime_failure",
+     "replays": 2,
+     "webkit": "timeout"
+    },
+    {
+     "chromium": "not_entered",
+     "replays": 1,
+     "webkit": "runtime_failure"
+    },
+    {
+     "chromium": "timeout",
+     "replays": 1,
+     "webkit": "altered"
+    }
+   ],
+   "exact_chromium": 5,
+   "exact_webkit": 5,
+   "excluded_chromium": 57,
+   "excluded_webkit": 71,
+   "only_in_webkit": 0,
+   "replays": 584,
+   "same_outcome": 510,
+   "schemas_with_change": [
+    "appveyor",
+    "dependabot-2.0"
+   ]
+  }
+ },
+ "sample": 4
+}

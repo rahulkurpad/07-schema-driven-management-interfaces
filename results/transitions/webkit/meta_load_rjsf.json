@@ -1,0 +1,9 @@
+{
+ "browser": "27.2",
+ "engine": "webkit",
+ "generator": "rjsf",
+ "node": "v24.14.0",
+ "playwright": "1.66.1",
+ "replays": 1732,
+ "version": "6.11.1"
+}

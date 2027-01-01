@@ -1,0 +1,10 @@
+{
+ "browser": "27.2",
+ "engine": "webkit",
+ "generator": "rjsf",
+ "node": "v24.14.0",
+ "orchestration": "one child process per schema version",
+ "playwright": "1.66.1",
+ "replays": 584,
+ "version": "6.11.1"
+}

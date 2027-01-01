@@ -20,10 +20,10 @@ Path = list[Any]
 
 
 def _sub_model(model: Model, schema: Any) -> Model:
-    doc: dict[str, Any] = {k: copy.deepcopy(model.doc[k]) for k in ("$defs", "definitions", "components") if k in model.doc}
+    doc: dict[str, Any] = {k: copy.deepcopy(model.doc[k]) for k in ("$defs", "definitions", "components", "$id", "id") if k in model.doc}
     doc["$schema"] = model.doc.get("$schema", JSON_SCHEMA_2020)
     doc["allOf"] = [schema]
-    return Model(model.name, doc, "#")
+    return Model(model.name, doc, "#", model.ext)
 
 
 def _errors(model: Model, schema: Any, value: Any) -> int:

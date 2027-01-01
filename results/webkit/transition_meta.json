@@ -1,0 +1,102 @@
+{
+ "corpus": "schemastore",
+ "engine": "webkit",
+ "generators": {
+  "jsoneditor": {
+   "load": {
+    "browser": "27.2",
+    "engine": "webkit",
+    "generator": "jsoneditor",
+    "node": "v24.14.0",
+    "playwright": "1.66.1",
+    "replays": 1536,
+    "version": "2.17.4"
+   },
+   "probe": {
+    "browser": "27.2",
+    "engine": "webkit",
+    "generator": "jsoneditor",
+    "mount_timeout_ms": 120000,
+    "node": "v24.14.0",
+    "playwright": "1.66.1",
+    "version": "2.17.4",
+    "versions": 51
+   },
+   "render": {
+    "browser": "27.2",
+    "engine": "webkit",
+    "generator": "jsoneditor",
+    "node": "v24.14.0",
+    "playwright": "1.66.1",
+    "version": "2.17.4"
+   },
+   "typed": {
+    "browser": "27.2",
+    "engine": "webkit",
+    "generator": "jsoneditor",
+    "node": "v24.14.0",
+    "orchestration": "one child process per schema version",
+    "playwright": "1.66.1",
+    "replays": 518,
+    "version": "2.17.4"
+   }
+  },
+  "rjsf": {
+   "load": {
+    "browser": "27.2",
+    "engine": "webkit",
+    "generator": "rjsf",
+    "node": "v24.14.0",
+    "playwright": "1.66.1",
+    "replays": 1732,
+    "version": "6.11.1"
+   },
+   "probe": {
+    "mount_timeout_ms": 120000,
+    "versions": 0
+   },
+   "render": {
+    "browser": "27.2",
+    "engine": "webkit",
+    "generator": "rjsf",
+    "node": "v24.14.0",
+    "playwright": "1.66.1",
+    "version": "6.11.1"
+   },
+   "typed": {
+    "browser": "27.2",
+    "engine": "webkit",
+    "generator": "rjsf",
+    "node": "v24.14.0",
+    "orchestration": "one child process per schema version",
+    "playwright": "1.66.1",
+    "replays": 584,
+    "version": "6.11.1"
+   }
+  }
+ },
+ "plan_sha256": "fba74f964547cae39de1c283bf67d36db19c7d61d35489ddf4dd942a137c2a78",
+ "python": {
+  "fqdn": "1.6.0",
+  "idna": "3.22",
+  "isoduration": "20.11.0",
+  "jsonpointer": "3.13",
+  "jsonschema": "4.26.0",
+  "rfc3339-validator": "0.1.4",
+  "rfc3986-validator": "0.1.1",
+  "rfc3987-syntax": "1.1.0",
+  "uri-template": "1.3.0",
+  "webcolors": "25.10.0"
+ },
+ "sample": 4,
+ "trace_sha256": {
+  "render_jsoneditor.jsonl.gz": "a4ae0f5a76f3067beba678323526d8873d614761e632780e6b404a3e8b15556c",
+  "render_probe_jsoneditor.jsonl.gz": "8c60eaba0416fb5b49e948fc34971723097ebc0481c4463ff39743aa3211e613",
+  "render_probe_rjsf.jsonl.gz": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "render_rjsf.jsonl.gz": "407edddf979503ebecc8150c33f2fdb9f93773b8a584d3f99ad9b751bd807e88",
+  "traces_load_jsoneditor.jsonl.gz": "d7b095da3b901e030432d03231e59096c39038ba812910576874ebb2e20a5dc7",
+  "traces_load_rjsf.jsonl.gz": "b9664f3c4229c05761ffd189e3250db6a9a7c8d57d1a15dbad62d02f0b40f1af",
+  "traces_typed_jsoneditor.jsonl.gz": "d372f71a481f2ae9a28181d398fd716f3b72a4c1066230f5cd367af4c63e46a4",
+  "traces_typed_rjsf.jsonl.gz": "2679cb4adefbe47b4014db27e97ee7efa5d946dc30d7107751436728afbedbb2"
+ }
+}

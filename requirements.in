@@ -3,3 +3,4 @@ numpy==2.5.5
 matplotlib==3.11.2
 PyYAML==6.0.5
 pytest==9.2.0
+regress==2026.9.1

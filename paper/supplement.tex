@@ -35,4 +35,44 @@ Schema & Trans. & Sup. & Exact & Inv.\ acc. & Sup. & Exact & Inv.\ acc.\\
 \end{tabular}
 \end{table}
 
+Table~\ref{tab:profilecompose} gives the validation-profile disagreements on the compose-spec transition plan, in the format of the main text's table of validation-profile causes, and Table~\ref{tab:trcompose} the transition replay of the compose-spec history in the format of the main text's transition replay table. The compose-spec history is a single cluster, so no interval is given.
+
+\begin{table}[h]
+\caption{Validation profiles on the compose-spec plan: causes of the pairs that a profile judges differently from the reference, found by counterfactual switching.}\label{tab:profilecompose}
+\centering\small
+\begin{tabular}{llr}
+\toprule
+Profile & Cause & Pairs\\
+\midrule
+\input{generated/tab_profiles_compose.tex}
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\caption{Transition replay over the compose-spec history. Columns as in the main text's transition replay table.}\label{tab:trcompose}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrrrrrrr}
+\toprule
+Generator, mode & Record and form & Valid & Exact & Altered & Silent & Rej.\ valid & NE & Invalid & Stored & To valid & Fail\\
+\midrule
+\input{generated/tab_transitions_compose.tex}
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:engines} compares the WebKit replay with the Chromium replay on the same replays (transitions with $k \bmod \EngSample{} = 1$).
+
+\begin{table}[h]
+\caption{Second browser engine (\EngName{} \EngBrowserVersion{}) against Chromium on the same replays. Both obs.: replays observed (no runtime failure or timeout) in both engines. Agree: same outcome, percent of them. Exact: exact outcomes. Excl.: runtime failures and timeouts. Main changes: Chromium outcome $\to$ \EngName{} outcome.}\label{tab:engines}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrp{5.2cm}}
+\toprule
+ & Replays & Both obs. & Agree & \multicolumn{2}{c}{Exact} & \multicolumn{2}{c}{Excl.} & Main changes\\
+ & & & & Chr. & \EngName{} & Chr. & \EngName{} & \\
+\midrule
+\input{generated/tab_engines.tex}
+\end{tabular}
+\end{table}
+
 \end{document}
